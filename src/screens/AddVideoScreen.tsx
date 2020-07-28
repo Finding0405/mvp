@@ -19,7 +19,7 @@ export const mapDispatchToProps = (dispatch: any) => {
   };
 };
 
-export class SearchScreen extends React.Component<IProps, IState> {
+export class AddVideoScreen extends React.Component<IProps, IState> {
 
   public render() {
     return (
@@ -27,7 +27,7 @@ export class SearchScreen extends React.Component<IProps, IState> {
         style={styles.container}
         showsVerticalScrollIndicator={false}
       >
-          <View><Text>Search Screen</Text></View>
+          <View><Text>Add Video Screen</Text></View>
  
       </ScrollView>
     );
@@ -37,7 +37,7 @@ export class SearchScreen extends React.Component<IProps, IState> {
 export default connect(
   mapStateToProps,
   mapDispatchToProps,
-)(SearchScreen);
+)(AddVideoScreen);
 
 const styles = StyleSheet.create({
   container: {
