@@ -1,0 +1,15 @@
+const images = {
+  logo: require('./img/logo.png'),
+  searchIcon: require('./img/search-icon.png'),
+  splashImage: require('./img/wf-adv.png'),
+  videoIcon: require('./img/video-play.png'),
+  calendarIcon: require('./img/calendarIcon.png'),
+  noUpcomingMeetingIcon: require('./img/noUpcomingMeetingIcon.png'),
+  loginLogo: require('./img/welcome-logo.png'),
+  resetPassword: require('./img/reset_logo.png'),
+  emptyResult: require('./img/empty_data.png'),
+  noResults: require('./img/noResult.png'),
+  registerLogo: require('./img/register_logo.png'),
+};
+
+export default images;

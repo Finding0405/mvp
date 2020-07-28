@@ -1,0 +1,77 @@
+{
+  "name": "RIZE",
+  "version": "0.0.1",
+  "private": true,
+  "engines": {
+    "node": ">=8.15.1"
+  },
+  "scripts": {
+    "start": "node node_modules/react-native/local-cli/cli.js start --reset-cache",
+    "reset": "rm -rf node_modules/ && npm cache clear && watchman watch-del-all && yarn install",
+    "test:file": "jest",
+    "test": "jest --verbose --coverage",
+    "test:coverage": "jest --verbose --coverage --coverageDirectory=coverage --colors",
+    "test:update": "jest --verbose --coverage --updateSnapshot",
+    "test:watch": "jest --verbose --watch",
+    "tsc": "tsc",
+    "lint:fix": "tslint --project tsconfig.json --fix",
+    "tslint-check": "tslint-config-prettier-check ./tslint.json",
+    "postinstall": "node tools/checkNodeVersion.js && npx jetify && rm ./node_modules/react-native/local-cli/core/__fixtures__/files/package.json",
+    "android": "react-native run-android",
+    "android:apk:debug": "cd android && ./gradlew assembleDebug && open ./app/build/outputs/apk/",
+    "android:apk:install": "cd android && ./gradlew installDebug",
+    "android:apk:release": "cd android && ./gradlew assembleRelease && open ./app/build/outputs/apk/",
+    "android:build-bundle": "react-native bundle --platform android --dev false --entry-file index.android.js --bundle-output android/app/src/main/assets/index.android.bundle --assets-dest android/app/src/main/res/",
+    "android:device": "adb reverse tcp:8081 tcp:8081 && npm run android",
+    "android:log": "react-native log-android",
+    "ios": "react-native run-ios",
+    "ios:log": "react-native log-ios",
+    "lint": "eslint . --ext .js,.jsx,.ts,.tsx"
+  },
+  "dependencies": {
+    "@react-native-community/masked-view": "^0.1.10",
+    "react": "16.13.1",
+    "react-native": "0.63.0",
+    "react-native-gesture-handler": "^1.7.0",
+    "react-native-reanimated": "^1.10.1",
+    "react-native-safe-area-context": "^3.1.1",
+    "react-native-screens": "^2.9.0",
+    "react-native-vector-icons": "^7.0.0",
+    "react-navigation": "^4.4.0",
+    "react-navigation-stack": "^2.8.2",
+    "react-navigation-tabs": "^2.9.0",
+    "react-redux": "^7.2.0",
+    "redux": "^4.0.5",
+    "redux-saga": "^1.1.3",
+    "reflect-metadata": "^0.1.13"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.8.4",
+    "@babel/runtime": "^7.8.4",
+    "@react-native-community/eslint-config": "^1.1.0",
+    "@types/jest": "^25.2.3",
+    "@types/react-native": "^0.63.1",
+    "@types/react-native-vector-icons": "^6.4.5",
+    "@types/react-test-renderer": "^16.9.2",
+    "@typescript-eslint/eslint-plugin": "^2.27.0",
+    "@typescript-eslint/parser": "^2.27.0",
+    "babel-jest": "^25.1.0",
+    "eslint": "^6.5.1",
+    "jest": "^25.1.0",
+    "metro-react-native-babel-preset": "^0.59.0",
+    "prettier": "^2.0.4",
+    "react-test-renderer": "16.13.1",
+    "typescript": "^3.8.3"
+  },
+  "jest": {
+    "preset": "react-native",
+    "moduleFileExtensions": [
+      "ts",
+      "tsx",
+      "js",
+      "jsx",
+      "json",
+      "node"
+    ]
+  }
+}

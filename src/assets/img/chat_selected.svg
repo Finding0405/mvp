@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="26px" height="23px" viewBox="0 0 26 23" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 63.1 (92452) - https://sketch.com -->
+    <title>Chat</title>
+    <desc>Created with Sketch.</desc>
+    <g id="Icons" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Navigation-Bar--Selected" transform="translate(-250.000000, -717.000000)">
+            <g id="Chat" transform="translate(250.000000, 717.000000)">
+                <path d="M8.95714286,17.9142857 C4.01024946,17.9142857 -1.00523213e-14,13.9040363 -1.0658141e-14,8.95714286 C-1.12639608e-14,4.01024946 4.01024946,-3.63947641e-14 8.95714286,-3.73034936e-14 L16.6928571,-3.73034936e-14 C21.6397505,-3.998858e-14 25.65,4.01024946 25.65,8.95714286 C25.65,13.9040363 21.6397505,17.9142857 16.6928571,17.9142857 L15.2296875,17.9142857 L9.9408124,22.8 L9.61875,17.9142857 L8.95714286,17.9142857 Z" id="Combined-Shape-Copy-2" fill="#FB8549"></path>
+                <circle id="Oval-Copy-23" fill="#FFFFFF" cx="8.425" cy="8.49714154" r="1.425"></circle>
+                <circle id="Oval-Copy-24" fill="#FFFFFF" cx="13.175" cy="8.49714154" r="1.425"></circle>
+                <circle id="Oval-Copy-25" fill="#FFFFFF" cx="17.925" cy="8.49714154" r="1.425"></circle>
+            </g>
+        </g>
+    </g>
+</svg>

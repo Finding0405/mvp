@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="14px" height="15px" viewBox="0 0 14 15" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Comment Button</title>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Forum-home" transform="translate(-122.000000, -2107.000000)" stroke="#737373">
+            <g id="Comment-Button" transform="translate(122.000000, 2107.000000)">
+                <path d="M13,0.917166226 L0.5,1.41716623 L1,9.91716623 L8.56883502,9.91716623 L12.1281954,13.5122162 L12.5774619,9.73652413 C12.8605613,9.99361607 13.1745812,9.94969176 13.5,9.41716623 L13,0.917166226 Z" id="Rectangle"></path>
+            </g>
+        </g>
+    </g>
+</svg>

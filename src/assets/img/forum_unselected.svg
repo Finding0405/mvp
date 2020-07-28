@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="31px" height="22px" viewBox="0 0 31 22" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Forum Icon Unselected</title>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Components-" transform="translate(-446.000000, -4462.000000)" stroke="#000000" stroke-width="1.9">
+            <g id="Forum-Icon-Unselected" transform="translate(447.000000, 4463.000000)">
+                <g id="Group" transform="translate(0.000000, 0.823529)">
+                    <g id="Group-16-Copy">
+                        <rect id="Rectangle-Copy" x="8.52424242" y="4.31654712e-14" width="20.1242424" height="13.4547948"></rect>
+                        <g id="Group-11" transform="translate(0.000000, 4.247858)" fill="#FFFFFF" fill-rule="nonzero">
+                            <rect id="Rectangle" x="0" y="0" width="20.1242424" height="13.4547948"></rect>
+                        </g>
+                    </g>
+                    <line x1="5.57380508" y1="8.58311933" x2="14.5" y2="8.58311933" id="Path-6" fill="#FFFFFF" fill-rule="nonzero" stroke-linecap="square"></line>
+                    <line x1="5.57380508" y1="13.1265492" x2="14.5" y2="13.1265492" id="Path-6-Copy" fill="#FFFFFF" fill-rule="nonzero" stroke-linecap="square"></line>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

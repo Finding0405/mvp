@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="123px" height="91px" viewBox="0 0 123 91" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 63.1 (92452) - https://sketch.com -->
+    <title>Group 3</title>
+    <desc>Created with Sketch.</desc>
+    <defs>
+        <linearGradient x1="50%" y1="-29.6832062%" x2="50%" y2="100%" id="linearGradient-1">
+            <stop stop-color="#B0AEFB" offset="0%"></stop>
+            <stop stop-color="#7876F6" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="Chat" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="No-chat-list" transform="translate(-123.000000, -315.000000)">
+            <g id="Group-3" transform="translate(123.000000, 315.277569)">
+                <rect id="Combined-Shape" fill="#D7D6FF" x="0" y="0" width="103" height="61"></rect>
+                <path d="M123,18.3625031 L123,79.3625031 L114.231,79.3625031 L105.792624,90.3320919 C105.757428,90.3778473 105.718369,90.420426 105.675904,90.4593707 L105.609711,90.5150052 C105.171957,90.8517391 104.54411,90.7698461 104.207376,90.3320919 L104.207376,90.3320919 L95.77,79.3625031 L20,79.3625031 L20,18.3625031 L123,18.3625031 Z" id="Combined-Shape" fill="url(#linearGradient-1)"></path>
+                <line x1="41" y1="39.5" x2="106" y2="39.5" id="Path-30" stroke="#FFFFFF" stroke-width="5" opacity="0.400000006" stroke-linecap="round" stroke-linejoin="round" transform="translate(73.500000, 39.500000) scale(-1, 1) translate(-73.500000, -39.500000) "></line>
+                <line x1="43.5758329" y1="58" x2="90.7274988" y2="58" id="Path-30-Copy" stroke="#FFFFFF" stroke-width="5" opacity="0.400000006" stroke-linecap="round" stroke-linejoin="round"></line>
+            </g>
+        </g>
+    </g>
+</svg>
