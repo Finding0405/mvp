@@ -45,26 +45,3 @@ export const getAppDataError = (state: any): string => {
   return state.root.appData.errorMessage;
 };
 
-export const getMeetingReload = (state: any): {reload: boolean, source: string} => {
-  if (state.root === undefined || state.root.reloadData === undefined ||
-    state.root.reloadData.reloadMeeting === undefined) {
-    return {reload: false, source: ''};
-  }
-  return {reload: state.root.reloadData.reloadMeeting, source: state.root.reloadData.source};
-};
-
-export const getConnectionsReload = (state: any): boolean => {
-  if (state.root === undefined || state.root.reloadData === undefined ||
-    state.root.reloadData.reloadConnections === undefined) {
-    return false;
-  }
-  return state.root.reloadData.reloadConnections;
-};
-
-export const isRefreshForum = (state: any): boolean => {
-  if ( state.root === undefined || state.root.ptr === undefined
-    || state.root.ptr.status === undefined || state.root.ptr.status.isRefreshForum === undefined ) {
-    return false;
-  }
-  return state.root.ptr.status.isRefreshForum;
-};
