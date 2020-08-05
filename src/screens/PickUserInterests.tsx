@@ -19,7 +19,7 @@ export const mapDispatchToProps = (dispatch: any) => {
   };
 };
 
-export class ProfileScreen extends React.Component<IProps, IState> {
+export class PickUserInterests extends React.Component<IProps, IState> {
 
   public render() {
     return (
@@ -27,7 +27,7 @@ export class ProfileScreen extends React.Component<IProps, IState> {
         style={styles.container}
         showsVerticalScrollIndicator={false}
       >
-          <View><Text>Pofile Screen</Text></View>
+          <View><Text>Pick User Interests</Text></View>
  
       </ScrollView>
     );
@@ -37,7 +37,7 @@ export class ProfileScreen extends React.Component<IProps, IState> {
 export default connect(
   mapStateToProps,
   mapDispatchToProps,
-)(ProfileScreen);
+)(PickUserInterests);
 
 const styles = StyleSheet.create({
   container: {

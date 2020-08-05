@@ -1,10 +1,13 @@
 import React from 'react';
-import { RefreshControl, ScrollView, StyleSheet, View, Text } from 'react-native';
+import { RefreshControl, ScrollView, StyleSheet, View, Text, TouchableOpacity } from 'react-native';
 import { connect } from 'react-redux';
+import {VESDK, VideoEditorModal, Configuration} from 'react-native-videoeditorsdk';
 
 import { theme } from '@styles/theme';
+import { RouteNames } from '@navigation/routes';
 
 interface IProps {
+  navigation: any;
 }
 interface IState {
 }
@@ -21,6 +24,30 @@ export const mapDispatchToProps = (dispatch: any) => {
 
 export class AddVideoScreen extends React.Component<IProps, IState> {
 
+
+  public constructor(props) {
+    super(props);
+    // VESDK.unlockWithLicense(require('./vesdk_android_license'));
+  }
+ 
+
+  private onClick = () => {
+    let video = require('./rizeVideo.mp4');
+
+    VESDK.openEditor(video).then(
+      (result) => {
+        console.log(result);
+      },
+      (error) => {
+        console.log(error);
+      },
+    );
+  }
+
+  private navigateTo = () => {
+    this.props.navigation.navigate(RouteNames.auth);
+  }
+
   public render() {
     return (
       <ScrollView
@@ -29,6 +56,17 @@ export class AddVideoScreen extends React.Component<IProps, IState> {
       >
           <View><Text>Add Video Screen</Text></View>
  
+          {/* <TouchableOpacity onPress={this.onClick}>
+            <Text>Click here</Text> 
+          </TouchableOpacity> */}
+
+          <TouchableOpacity onPress={this.navigateTo}>
+            <Text>Click here</Text> 
+          </TouchableOpacity>
+
+          
+
+
       </ScrollView>
     );
   }

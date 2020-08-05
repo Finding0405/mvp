@@ -19,7 +19,7 @@ export const mapDispatchToProps = (dispatch: any) => {
   };
 };
 
-export class OnboardingScreen extends React.Component<IProps, IState> {
+export class CreateProfileScreen extends React.Component<IProps, IState> {
 
   public render() {
     return (
@@ -27,7 +27,7 @@ export class OnboardingScreen extends React.Component<IProps, IState> {
         style={styles.container}
         showsVerticalScrollIndicator={false}
       >
-          <View><Text>Onboarding Screen</Text></View>
+          <View><Text>Create Profile Screen</Text></View>
  
       </ScrollView>
     );
@@ -37,7 +37,7 @@ export class OnboardingScreen extends React.Component<IProps, IState> {
 export default connect(
   mapStateToProps,
   mapDispatchToProps,
-)(OnboardingScreen);
+)(CreateProfileScreen);
 
 const styles = StyleSheet.create({
   container: {

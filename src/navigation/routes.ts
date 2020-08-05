@@ -1,29 +1,32 @@
 
 export const RouteNames = {
   // Stacks
-  app: 'App',
-  auth: 'Auth',
-  splash: 'Splash',
-  tab: 'Tab',
+  app: 'App',    //common
+  auth: 'Auth',     // auth
+  splash: 'Splash',  // common
+  tab: 'Tab',        // common
+
+  // modals
+  getStarted: 'GetStarted', // modal
 
   // Tabs
-  homeTab: 'Home',
-  challengesTab: 'Challengs',
-  addVideoTab: 'AddView',
-  myActivityTab: 'MyActivity',
-  myProfileTab: 'MyProfile',
+  homeTab: 'HomeTab',    // common
+  challengesTab: 'ChallengsTab',   // common
+  addVideoTab: 'AddVideoTab',     // user
+  allUserActivityTab: 'AllUserActivityTab',  // user
+  profileTab: 'ProfileTab', // user
 
   // Screens,
-  home: 'Home',
-  viewProfile: 'ViewProfile',
-  createProfile: 'CreateProfile',
-  addVideo: 'AddVideo',
-  viewVideo: 'ViewVideo',
-  challenges: 'Challenges',
-  viewChallenge: 'viewChallenge',
-  createChallenge: 'createChallenge',
-  viewActivities: 'ViewActivities',
-  settings: 'Settings',
-  pickInterests: 'PickInterests',
+  home: 'Home',    // common
+  viewProfile: 'ViewProfile',   // common
+  createProfile: 'CreateProfile',  // user
+  addVideo: 'AddVideo',  // user
+  viewVideo: 'ViewVideo',  // common
+  challenges: 'Challenges',    // common
+  viewChallenge: 'viewChallenge',   // common
+  createChallenge: 'createChallenge', // user
+  viewAllUserActivities: 'ViewAllActivities', // user
+  userSettings: 'UserSettings', // user
+  pickUserInterests: 'PickUserInterests',  // user
 
 };

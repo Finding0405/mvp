@@ -27,7 +27,7 @@ export class ViewChallengeScreen extends React.Component<IProps, IState> {
         style={styles.container}
         showsVerticalScrollIndicator={false}
       >
-          <View><Text>ViewChallenge Screen</Text></View>
+          <View><Text>View Challenge Screen</Text></View>
  
       </ScrollView>
     );
