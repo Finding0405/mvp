@@ -1,4 +1,26 @@
 export const colors = {
+
+  // whilte: {
+  //   offWhiteWinners: "#f6fbfc",
+  //   offWhiteBG: "#f6f7f9",
+  // },
+  // ngray: {
+  //   lightGray: "#d7d7d7",
+  //   Gray: "#a9a7a7",
+  //   sliderGray: "#dadbe2",
+  //   sliderBlue: "#bfc4cd",
+  // },
+  // orange: {
+  //   coral: "#fb7c61",
+  // },
+  // nblue: {
+  //   rizeBlue: "#5f94f8",
+  // },
+  // nblack: {
+  //   almostBlack: "#333333",
+  // },
+  
+  
   white: 'rgb(255, 255, 255)',
   whiteTwo: 'rgb(219, 219, 219)',
   whiteThree: 'rgb(232, 232, 232)',

@@ -36,9 +36,10 @@ export default AppContainer = () => {
 
 
 const appScreens = () => {
-  const isSignedIn = true ;
+  const isSignedIn = false ;
   return (
-    <Stack.Navigator initialRouteName={RouteNames.app} >
+    // <Stack.Navigator initialRouteName={RouteNames.app} >
+    <Stack.Navigator initialRouteName={RouteNames.getStarted} >
       {commonScreens()}
       {
         isSignedIn ? 
@@ -78,7 +79,7 @@ const commonScreens = () => {
 const authScreens = () => {
   return (
     <>
-      <Stack.Screen name={RouteNames.auth} component={GetStartedScreen} /> 
+      <Stack.Screen name={RouteNames.getStarted} component={GetStartedScreen} /> 
     </>
   );
 }

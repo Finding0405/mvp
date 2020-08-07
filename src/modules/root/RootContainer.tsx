@@ -5,6 +5,7 @@ import Navigation from '@navigation/index';
 import NavigationService, { setTopLevelNavigator } from '@navigation/NavigationService';
 import { AlertDialog } from '@components/AlertDialog';
 import { viewport } from '@styles/viewport';
+import auth from '@react-native-firebase/auth';
 // import {
 //   IUpdateFlag,
 //   updateAppUpgradeFlag,
@@ -23,6 +24,8 @@ import { viewport } from '@styles/viewport';
 // import { messages } from '@modules/root/messages';
 // import { i18n } from '../../../i18next';
 import { RouteNames } from '@navigation/routes';
+import { LoadingStateComponent } from '@components/LoadingStateComponent';
+import { GoogleSignin } from '@react-native-community/google-signin';
 // import { DeepLinkUtils } from '@utils/DeeplinkUtils';
 
 interface IProps {
@@ -39,6 +42,9 @@ interface IProps {
 interface IState {
   // netStatus: boolean;
   // appState: string;
+
+  initializingAuth: boolean;
+  user: any | null,
 }
 
 export const mapStateToProps = (state: any) => {
@@ -71,9 +77,14 @@ export class RootContainer extends Component<IProps, IState> {
     header: null,
   };
 
+  private fireBaseAuthSubscription: any;
+
   public state: IState = {
     // netStatus: true,
     // appState: AppState.currentState,
+
+    initializingAuth: true,
+    user: null,
   };
   public unsubscribe: any;
   private messageListener!: (() => void);
@@ -87,15 +98,46 @@ export class RootContainer extends Component<IProps, IState> {
 
 
   public render() {
+
+    const { initializingAuth } = this.state;
+
+    if(initializingAuth) {
+      return <LoadingStateComponent /> ;
+    }
+
     return (
       <React.Fragment>
         <Navigation
-          ref={
-            (navigatorRef) => setTopLevelNavigator(navigatorRef)
-          }
+          // ref={
+          //   (navigatorRef) => setTopLevelNavigator(navigatorRef)
+          // }
         />
       </React.Fragment>
     );
+  }
+
+
+  public componentDidMount() {
+    this.fireBaseAuthSubscription = auth().onAuthStateChanged(this.onAuthStateChanged);
+    
+    GoogleSignin.configure({
+      webClientId:
+        "342907240830-pa9oara2g5k2fe3jair7lntlifvcfp9t.apps.googleusercontent.com",
+        offlineAccess: true
+    });
+  }
+
+  public componentWillUnmount() {
+    this.fireBaseAuthSubscription();
+
+  }
+
+  private onAuthStateChanged = (user: any | null) => {
+    console.log("In onAuthStateChanged ", user);
+      this.setState({
+        user,
+        initializingAuth: false,
+      });
   }
 
 }

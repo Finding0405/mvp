@@ -5,6 +5,7 @@ export const viewport = {
   height: Dimensions.get('window').height,
 };
 
+
 export const TABBED_SECTION_VERTICAL_MARGIN = viewport.height * 0.012;
 export const TABBED_SECTION_VERTICAL_PADDING = viewport.height * 0.02;
 export const TABBED_SECTION_HEADER_VERTICAL_PADDING = viewport.width * 0.06;
