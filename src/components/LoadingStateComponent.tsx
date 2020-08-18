@@ -1,6 +1,6 @@
 import React from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
-import { theme } from '@styles/theme';
+import { colors } from '@styles/theme';
 
 interface IProps {
   containerStyle?: any;
@@ -15,7 +15,7 @@ export function LoadingStateComponent(props: IProps) {
     <View style={containerStyle ? { ...styles.loader, ...containerStyle } : styles.loader}>
       <ActivityIndicator
         size={indicatorSize ? indicatorSize : 'large'}
-        color={indicatorColor ? indicatorColor : theme.colors.grayTwo}
+        color={indicatorColor ? indicatorColor : colors.grayTwo}
       />
     </View>
   );

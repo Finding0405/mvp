@@ -2,8 +2,8 @@ import React from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View, Text, TouchableOpacity } from 'react-native';
 import { connect } from 'react-redux';
 import {VESDK, VideoEditorModal, Configuration} from 'react-native-videoeditorsdk';
-
-import { theme } from '@styles/theme';
+import auth, { FirebaseAuthTypes } from "@react-native-firebase/auth";
+import { colors } from '@styles/theme';
 import { RouteNames } from '@navigation/routes';
 
 interface IProps {
@@ -32,20 +32,24 @@ export class AddVideoScreen extends React.Component<IProps, IState> {
  
 
   private onClick = () => {
-    let video = require('./rizeVideo.mp4');
+    let video =  null ; //require('./rizeVideo.mp4');
 
-    VESDK.openEditor(video).then(
-      (result) => {
-        console.log(result);
-      },
-      (error) => {
-        console.log(error);
-      },
-    );
+    // VESDK.openEditor(video).then(
+    //   (result) => {
+    //     console.log(result);
+    //   },
+    //   (error) => {
+    //     console.log(error);
+    //   },
+    // );
   }
 
   private navigateTo = () => {
-    this.props.navigation.navigate(RouteNames.auth);
+    this.props.navigation.navigate(RouteNames.getStarted);
+  }
+
+  private signOut = () => {
+      auth().signOut();
   }
 
   public render() {
@@ -60,11 +64,13 @@ export class AddVideoScreen extends React.Component<IProps, IState> {
             <Text>Click here</Text> 
           </TouchableOpacity> */}
 
-          <TouchableOpacity onPress={this.navigateTo}>
-            <Text>Click here</Text> 
+          <TouchableOpacity onPress={this.navigateTo} style={{margin:10}}>
+            <Text>Open Get Started Modal</Text> 
           </TouchableOpacity>
 
-          
+          <TouchableOpacity onPress={this.signOut} style={{margin:10}}>
+            <Text>Sign out</Text> 
+          </TouchableOpacity>
 
 
       </ScrollView>
@@ -80,6 +86,6 @@ export default connect(
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: theme.colors.backgroundGray,
+    backgroundColor: colors.backgroundGray,
   },
 });

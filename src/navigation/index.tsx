@@ -20,29 +20,40 @@ import CreateChallengeScreen from '@screens/CreateChallengeScreen';
 import AllUserActivitiesScreen from '@screens/AllUserActivitiesScreen';
 import UserSettingsScreen from '@screens/UserSettingsScreen';
 import GetStartedScreen from '@screens/GetStartedScreen';
+import GetStartedWithRIZEModal from '@modals/GetStartedWithRIZEModal';
 
 const Stack = createStackNavigator();
 // https://reactnavigation.org/docs/auth-flow
 
-export default AppContainer = () => {
+
+interface IProps {
+  isUserSignedIn: boolean;
+}
+
+const AppContainer = (props: IProps) => {
+
+  let { isUserSignedIn } = props;
+  console.log("Navigation ", isUserSignedIn, isUserSignedIn);
+  // isUserSignedIn = false;
   return (
     <NavigationContainer>
       {
-        appScreens()
+        appScreens(isUserSignedIn)
       }
     </NavigationContainer>
   );
 }
 
+export default AppContainer
 
-const appScreens = () => {
-  const isSignedIn = false ;
+const appScreens = (isUserSignedIn: boolean) => {
+  // const isSignedIn = false ;
   return (
-    // <Stack.Navigator initialRouteName={RouteNames.app} >
-    <Stack.Navigator initialRouteName={RouteNames.getStarted} >
+   <Stack.Navigator initialRouteName={RouteNames.app} >
+     {/* <Stack.Navigator initialRouteName={RouteNames.getStarted} >  */}
       {commonScreens()}
       {
-        isSignedIn ? 
+        isUserSignedIn ? 
         UserScreens() :
         authScreens()
       }     
@@ -77,13 +88,30 @@ const commonScreens = () => {
 }
 
 const authScreens = () => {
+//  <Stack.Screen name={RouteNames.getStarted} component={GetStartedScreen} options={{headerShown: false}}/> 
   return (
     <>
-      <Stack.Screen name={RouteNames.getStarted} component={GetStartedScreen} /> 
+       <Stack.Screen name={RouteNames.getStarted} component={authComponent} options={{headerShown: false}}/> 
     </>
   );
 }
 
+const authComponent = () => {
+  return (
+    <Stack.Navigator  mode={'modal'} 
+                      initialRouteName={'new'} 
+                      headerMode={'none'}
+                      
+                      screenOptions={{
+                        headerShown: false,
+                        cardOverlayEnabled: true,
+                        
+                        cardStyle: {backgroundColor: 'transparent', opacity: 1}
+                      }}>
+      <Stack.Screen name={'new'} component={GetStartedScreen} /> 
+    </Stack.Navigator>
+  )
+}
 
 const UserScreens = () => {
   return (

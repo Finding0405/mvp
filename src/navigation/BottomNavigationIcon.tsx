@@ -10,12 +10,12 @@ import ChatSelected from '@assets/img/chat_selected.svg';
 import ForumSelected from '@assets/img/forum_selected.svg';
 import ForumUnselected from '@assets/img/forum_unselected.svg';
 import { RouteNames } from './routes';
-import { theme } from '@styles/theme';
+import { viewport } from '@styles/theme';
 import IconWithBadge from '@components/IconWithBadge';
 import MoreSelected from '@assets/img/more_selected.svg';
 import MoreUnselected from '@assets/img/more_unselected.svg';
 
-const ICON_SIZE = theme.viewport.width * 0.06;
+const ICON_SIZE = viewport.width * 0.06;
 
 export const getSelectedIcon = (tabName: string, alertCount: number) => {
   const props = {

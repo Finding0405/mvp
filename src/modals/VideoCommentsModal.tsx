@@ -8,7 +8,7 @@ import {
 } from "react-native";
 import { connect } from "react-redux";
 
-import { theme } from "@styles/theme";
+import { colors } from "@styles/theme";
 
 interface IProps {}
 interface IState {}
@@ -53,6 +53,6 @@ export default connect(mapStateToProps, mapDispatchToProps)(GetStartedScreen);
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: theme.colors.backgroundGray,
+    backgroundColor: colors.backgroundGray,
   },
 });

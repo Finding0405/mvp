@@ -2,7 +2,7 @@ import React from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View, Text } from 'react-native';
 import { connect } from 'react-redux';
 
-import { theme } from '@styles/theme';
+import { colors } from '@styles/theme';
 
 interface IProps {
 }
@@ -42,6 +42,6 @@ export default connect(
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: theme.colors.backgroundGray,
+    backgroundColor: colors.backgroundGray,
   },
 });

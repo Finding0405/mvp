@@ -1,5 +1,5 @@
 import { viewport } from '@styles/viewport';
-import { theme } from '@styles/theme';
+import { colors } from '@styles/theme';
 import { StyleSheet } from 'react-native';
 
 export const studentEntrepreneur = StyleSheet.create({
@@ -14,10 +14,10 @@ export const studentEntrepreneur = StyleSheet.create({
     elevation: 2,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: theme.colors.greyThree,
-    backgroundColor: theme.colors.white,
+    shadowColor: colors.greyThree,
+    backgroundColor: colors.white,
   },
   graduationCapIcon: {
-    color: theme.colors.accent,
+    color: colors.accent,
   },
 });

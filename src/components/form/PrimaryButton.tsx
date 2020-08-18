@@ -1,6 +1,6 @@
 import React from 'react';
 import {StyleSheet, Text, TouchableOpacity} from 'react-native';
-import { theme } from '@styles/theme';
+import { viewport, colors } from '@styles/theme';
 
 interface IProps {
   title: string;
@@ -34,9 +34,9 @@ export default function PrimaryButton(props: IProps): React.ReactElement {
 
 const styles = StyleSheet.create({
   container: {
-    width: theme.viewport.width * 0.84,
-    height: theme.viewport.width * 0.133,
-    backgroundColor: theme.colors.reddishOrange,
+    width: viewport.width * 0.84,
+    height: viewport.width * 0.133,
+    backgroundColor: colors.reddishOrange,
     alignItems: 'center',
     justifyContent: 'center',
     elevation: 5,
@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
     fontFamily: 'OpenSans-Bold',
     fontSize: 15,
     lineHeight: 20,
-    color: theme.colors.white,
+    color: colors.white,
     textAlign: 'center',
   },
 });

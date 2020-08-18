@@ -1,27 +1,118 @@
-import React from 'react';
+import React, { Component } from "react";
 import { Input, InputProps } from "react-native-elements";
-import Icon from 'react-native-vector-icons/FontAwesome';
+import { View, Text, StyleSheet } from "react-native";
+import { viewport } from "@styles/theme";
+import { CountryCode } from "react-native-country-picker-modal/lib/types";
+import { CountryPickerModal } from "@components/modals";
 
-interface IProps extends InputProps  {
-
+interface IProps extends InputProps {
+  style?: Object;
+  errorStyle?: Object;
+  getFinalMobileNumber: (number: string) => void;
+  mobileNumber?: string;
 }
 
-const MobileNumberInput = (props: IProps) => {
+interface IState {
+  mobileNumber: string;
+  callingCode: string;
+  countryCode: CountryCode;
+  isCountryPickerModalVisible: boolean;
+}
 
-    const { ...rest } = props;
+class MobileNumberInput extends Component<IProps, IState> {
+  public state = {
+    mobileNumber: !!this.props.mobileNumber ? this.props.mobileNumber : "",
+    callingCode: "+91",
+    countryCode: "IN" as CountryCode,
+    isCountryPickerModalVisible: false,
+  };
+
+  public render() {
+    const {
+      mobileNumber,
+    } = this.state;
+
+    const { style, ...rest } = this.props;
+
     return (
-        <Input  
-                placeholder='Enter Phone Number'
-                leftIcon={    
-                    <Icon
-                        name='phone'
-                        size={24}
-                        color='black'
-                    />
-                }
-                {...rest}
-                />
+      <Input
+        placeholder="Enter Phone Number"
+        keyboardType={"phone-pad"}
+        returnKeyLabel={"Done"}
+        value={mobileNumber}
+        onChangeText={this.onChangeText}
+        onEndEditing={this.onEndEditing}
+        onSubmitEditing={this.onEndEditing}
+        leftIcon={this.renderLeftIcon()}
+        {...rest}
+        containerStyle={[styles.defaultStyle, style]}
+      />
     );
+  }
+
+  private renderLeftIcon = () => {
+
+    const { countryCode, isCountryPickerModalVisible, callingCode} = this.state;
+
+    return (
+      <View>
+        <CountryPickerModal
+          countryCode={countryCode}
+          onSelect={this.onCountrySelected}
+          onCloseModal={this.closeCountryPickerModalClosed}
+          visible={isCountryPickerModalVisible}
+        />
+        <Text onPress={this.openCountryPickerModal}>{callingCode}</Text>
+      </View>
+    );
+  };
+
+
+  private onChangeText = (value: string) => {
+    this.setState({
+      mobileNumber: value,
+    });
+  };
+
+
+  private onEndEditing = () => {
+    const { getFinalMobileNumber } = this.props;
+    const { callingCode, mobileNumber } = this.state;
+
+    !!getFinalMobileNumber &&
+      getFinalMobileNumber(`${callingCode}${mobileNumber}`);
+  };
+
+  private onCountrySelected = (data: any) => {
+    this.setState({
+      callingCode: `+${data.callingCode[0]}`,
+      countryCode: data.cca2,
+    });
+  };
+
+  private openCountryPickerModal = () => {
+    this.setState({
+      isCountryPickerModalVisible: true,
+    });
+  };
+
+  private closeCountryPickerModalClosed = () => {
+    this.setState({
+      isCountryPickerModalVisible: false,
+    });
+  };
+
+  public getMobileNunmberWithCountryCode = () => {
+    const { callingCode, mobileNumber } = this.state;
+    return `${callingCode}${mobileNumber}`;
+  };
+
 }
 
 export default MobileNumberInput;
+
+const styles = StyleSheet.create({
+  defaultStyle: {
+    width: viewport.width * 0.922,
+  },
+});

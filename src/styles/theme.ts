@@ -7,20 +7,32 @@ import { imageStyle } from './image';
 import spaces from './spaces';
 import { fontSizes } from './fontSizes';
 import { font } from './fonts/font';
-export const theme = {
-  spaces,
-  colors,
-  form,
-  grid,
-  typography,
-  viewport,
-  imageStyle,
-  font,
-  fontSizes  
+// const theme = {
+//   spaces,
+//   colors,
+//   form,
+//   grid,
+//   typography,
+//   viewport,
+//   imageStyle,
+//   font,
+//   fontSizes  
+// };
+
+
+// export default theme;
+
+export {
+    spaces,
+    colors,
+    form,
+    grid,
+    typography,
+    viewport,
+    imageStyle,
+    font,
+    fontSizes    
 };
-
-
-
 // https://styled-system.com/theme-specification#key-reference
 
 // space	margin, margin-top, margin-right, margin-bottom, margin-left, padding, padding-top, padding-right, padding-bottom, padding-left, grid-gap, grid-column-gap, grid-row-gap

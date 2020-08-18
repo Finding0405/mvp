@@ -44,6 +44,7 @@
       ],
       "@assets/*": ["assets/*"],
       "@components/*": ["components/*"],
+      "@modals/*": ["modals/*"],
       "@constants/*": ["constants/*"],
       "@models/*": ["domain/models/*"],
       "@modules/*": ["modules/*"],
