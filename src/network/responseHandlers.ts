@@ -27,6 +27,7 @@ interface IApiResponseEnvelope {
 }
 
 export function successHandler(response: AxiosResponse) {
+  console.log("Response in successHandler ", response);
   // Check if the response has a body
   const responseBody = response.data;
 
@@ -51,12 +52,13 @@ export function successHandler(response: AxiosResponse) {
   }
 
   // Map the response body to the response envelope
-  const responseEnvelope = responseBody as IApiResponseEnvelope;
-  if (!responseEnvelope.status || responseEnvelopeStatuses.indexOf(responseEnvelope.status.toLocaleUpperCase()) < 0) {
-    Logger.warn(`Invalid response status in envelope: ${JSON.stringify(responseEnvelope)}`);
-  }
+  // const responseEnvelope = responseBody as IApiResponseEnvelope;
+  // if (!responseEnvelope.status || responseEnvelopeStatuses.indexOf(responseEnvelope.status.toLocaleUpperCase()) < 0) {
+  //   Logger.warn(`Invalid response status in envelope: ${JSON.stringify(responseEnvelope)}`);
+  // }
 
-  return responseEnvelope.data || {};
+  // return responseEnvelope.data || {};
+  return response.data || {};
 }
 
 export function errorHandler(error: AxiosError) {

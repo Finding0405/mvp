@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import { BackHandler, Linking, Platform, AppState } from 'react-native';
+import { BackHandler, Linking, Platform, AppState, Text } from 'react-native';
 import Navigation from '@navigation/index';
 import NavigationService, { setTopLevelNavigator } from '@navigation/NavigationService';
 import { AlertDialog } from '@components/AlertDialog';
@@ -123,6 +123,7 @@ export class RootContainer extends Component<IProps, IState> {
 
     return (
       <React.Fragment>
+        {/* <Text>abcdef</Text> */}
         {/* <GetStartedWithRIZEModal  isModalVisible={this.state.isGetStartedModalVisible} 
                                   onCloseModalButtonPressed={this.closeGetStartedModal}
                                   /> */}
@@ -138,10 +139,9 @@ export class RootContainer extends Component<IProps, IState> {
 
   public componentDidMount() {
     this.fireBaseAuthSubscription = auth().onAuthStateChanged(this.onAuthStateChanged);
-    
     GoogleSignin.configure({
       webClientId:
-        "342907240830-pa9oara2g5k2fe3jair7lntlifvcfp9t.apps.googleusercontent.com",
+        "398189476333-f5n7vtb450vc70cnfgld5um95l32d4na.apps.googleusercontent.com",
         offlineAccess: true
     });
   }

@@ -3,6 +3,9 @@ import { RefreshControl, ScrollView, StyleSheet, View, Text } from 'react-native
 import { connect } from 'react-redux';
 
 import { colors } from '@styles/theme';
+import { AuthenticationService } from '@services/AuthenticationService';
+import { ChallengeRepository } from '@repositories/Challenge';
+import { ProfileRepository } from '@repositories/profile';
 
 interface IProps {
 }
@@ -21,7 +24,14 @@ export const mapDispatchToProps = (dispatch: any) => {
 
 export class HomeScreen extends React.Component<IProps, IState> {
 
+  public componentDidMount = async () => {
+    await ChallengeRepository.getChallenges();
+     await ProfileRepository.getMyProfile();
+    // await ProfileRepository.createProfile();
+  }
+
   public render() {
+    console.log(" Redux auth token ", AuthenticationService.getAccessToken());
     return (
       <ScrollView
         style={styles.container}

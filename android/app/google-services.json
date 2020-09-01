@@ -1,42 +1,34 @@
 {
   "project_info": {
-    "project_number": "342907240830",
-    "firebase_url": "https://rize-72a19.firebaseio.com",
-    "project_id": "rize-72a19",
-    "storage_bucket": "rize-72a19.appspot.com"
+    "project_number": "398189476333",
+    "firebase_url": "https://compx-mvp.firebaseio.com",
+    "project_id": "compx-mvp",
+    "storage_bucket": "compx-mvp.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:342907240830:android:9b7e110147d3c9287a732f",
+        "mobilesdk_app_id": "1:398189476333:android:8265ead26edaebba8a0fe4",
         "android_client_info": {
           "package_name": "com.rize"
         }
       },
       "oauth_client": [
         {
-          "client_id": "342907240830-oe0ppc10d758jncd8b4vccmd0fujgjq7.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.rize",
-            "certificate_hash": "6f5db75ef0a1456dae6b9576bd807d5830d374c8"
-          }
-        },
-        {
-          "client_id": "342907240830-pa9oara2g5k2fe3jair7lntlifvcfp9t.apps.googleusercontent.com",
+          "client_id": "398189476333-f5n7vtb450vc70cnfgld5um95l32d4na.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyCtac207SvmrgwC5VDi3xCQs1N_HNcGw4k"
+          "current_key": "AIzaSyBOq4Tf9oGcR-JOi9K12FjpAppjOcGRDKs"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "342907240830-pa9oara2g5k2fe3jair7lntlifvcfp9t.apps.googleusercontent.com",
+              "client_id": "398189476333-f5n7vtb450vc70cnfgld5um95l32d4na.apps.googleusercontent.com",
               "client_type": 3
             }
           ]

@@ -1,0 +1,3 @@
+interface IChallengesRepository {
+  getChallenges();
+}

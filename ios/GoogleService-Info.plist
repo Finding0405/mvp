@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>398189476333-h66pp0jvpg69kn7o62cm9rntpdqghun5.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.398189476333-h66pp0jvpg69kn7o62cm9rntpdqghun5</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>398189476333-atgs4ebol7j158r5lafdde80ks163hq9.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyCGdCT7aDvih21FX8c9Xt14IEdZsBmEgDo</string>
+	<key>GCM_SENDER_ID</key>
+	<string>398189476333</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>org.RIZE</string>
+	<key>PROJECT_ID</key>
+	<string>compx-mvp</string>
+	<key>STORAGE_BUCKET</key>
+	<string>compx-mvp.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:398189476333:ios:01071a0b060cf6e38a0fe4</string>
+	<key>DATABASE_URL</key>
+	<string>https://compx-mvp.firebaseio.com</string>
+</dict>
+</plist>

@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
   label: {
     paddingBottom: viewport.height * 0.015,
     fontSize: 11,
-    fontFamily: 'OpenSans-Semibold',
+    fontFamily: 'OpenSans',//-Semibold',
     textAlign: 'center',
   },
 });

@@ -6,10 +6,17 @@ export interface IApiClient {
   patch(url: string, data?: {}, params?: {}): any;
   delete(url: string, params?: {}): any;
   getAuthHelper(): IAuthHelper|undefined;
-  setAuthHelper(authHelper: IAuthHelper): void;
+  // setAuthHelper(authHelper: IAuthHelper): void;
 }
 
+// export interface IAuthHelper {
+//   getAccessToken(): Promise<string>;
+//   refreshTokens(): Promise<void>;
+// }
+
 export interface IAuthHelper {
-  getAccessToken(): Promise<string>;
+  // getAccessToken(): Promise<string>;
+  getAccessToken(): string | undefined;
   refreshTokens(): Promise<void>;
 }
+

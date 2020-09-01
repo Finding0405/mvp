@@ -17,7 +17,25 @@
 		2DCD954D1E0B4F2C00145EB5 /* RIZETests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* RIZETests.m */; };
 		6DE1035BF7DE317FE9E328C2 /* libPods-RIZE.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 0B32E30124374EF66F22F144 /* libPods-RIZE.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		9A53498B24DB0158007AE942 /* fonts in Resources */ = {isa = PBXBuildFile; fileRef = 9A53498A24DB0158007AE942 /* fonts */; };
+		9AC7DD7724FB6A140095D0EC /* BrandonText-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 9AC7DD6824FB6A130095D0EC /* BrandonText-Regular.otf */; };
+		9AC7DD7824FB6A140095D0EC /* AdvantageIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9AC7DD6924FB6A130095D0EC /* AdvantageIcons.ttf */; };
+		9AC7DD7924FB6A140095D0EC /* OpenSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9AC7DD6A24FB6A130095D0EC /* OpenSans-Bold.ttf */; };
+		9AC7DD7A24FB6A140095D0EC /* OpenSans-Semibold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9AC7DD6B24FB6A130095D0EC /* OpenSans-Semibold.ttf */; };
+		9AC7DD7B24FB6A140095D0EC /* AvenirLTStd-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = 9AC7DD6C24FB6A130095D0EC /* AvenirLTStd-Medium.otf */; };
+		9AC7DD7C24FB6A140095D0EC /* advantage.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9AC7DD6D24FB6A130095D0EC /* advantage.ttf */; };
+		9AC7DD7D24FB6A140095D0EC /* Georgia.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9AC7DD6E24FB6A130095D0EC /* Georgia.ttf */; };
+		9AC7DD7E24FB6A140095D0EC /* OpenSans-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9AC7DD6F24FB6A130095D0EC /* OpenSans-Light.ttf */; };
+		9AC7DD7F24FB6A140095D0EC /* BrandonText-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 9AC7DD7024FB6A130095D0EC /* BrandonText-Bold.otf */; };
+		9AC7DD8024FB6A140095D0EC /* Georgia-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9AC7DD7124FB6A130095D0EC /* Georgia-Bold.ttf */; };
+		9AC7DD8124FB6A140095D0EC /* BrandonText-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = 9AC7DD7224FB6A130095D0EC /* BrandonText-Medium.otf */; };
+		9AC7DD8224FB6A140095D0EC /* OpenSans-SemiboldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9AC7DD7324FB6A130095D0EC /* OpenSans-SemiboldItalic.ttf */; };
+		9AC7DD8324FB6A140095D0EC /* BrandonText-Black.otf in Resources */ = {isa = PBXBuildFile; fileRef = 9AC7DD7424FB6A140095D0EC /* BrandonText-Black.otf */; };
+		9AC7DD8424FB6A140095D0EC /* OpenSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9AC7DD7524FB6A140095D0EC /* OpenSans-Regular.ttf */; };
+		9AC7DD8524FB6A140095D0EC /* AbrilFatface-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9AC7DD7624FB6A140095D0EC /* AbrilFatface-Regular.ttf */; };
+		9AE5027B24FD61A70059D5C5 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9AE5027A24FD61A70059D5C5 /* GoogleService-Info.plist */; };
+		9AE5027C24FD61A70059D5C5 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9AE5027A24FD61A70059D5C5 /* GoogleService-Info.plist */; };
+		9AE5027D24FD61A70059D5C5 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9AE5027A24FD61A70059D5C5 /* GoogleService-Info.plist */; };
+		9AE5027E24FD61A70059D5C5 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9AE5027A24FD61A70059D5C5 /* GoogleService-Info.plist */; };
 		C5A2E9E15985BB9A5A338FCD /* libPods-RIZE-RIZETests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 0F36FD6641BD6D81442298FE /* libPods-RIZE-RIZETests.a */; };
 /* End PBXBuildFile section */
 
@@ -55,7 +73,22 @@
 		2D02E4901E0B4A5D006451C7 /* RIZE-tvOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "RIZE-tvOSTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = RIZE/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		920AE01196CF291853BA329C /* Pods-RIZE-RIZETests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RIZE-RIZETests.release.xcconfig"; path = "Target Support Files/Pods-RIZE-RIZETests/Pods-RIZE-RIZETests.release.xcconfig"; sourceTree = "<group>"; };
-		9A53498A24DB0158007AE942 /* fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; name = fonts; path = ../assets/fonts; sourceTree = "<group>"; };
+		9AC7DD6824FB6A130095D0EC /* BrandonText-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "BrandonText-Regular.otf"; path = "../../assets/fonts/BrandonText-Regular.otf"; sourceTree = "<group>"; };
+		9AC7DD6924FB6A130095D0EC /* AdvantageIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = AdvantageIcons.ttf; path = ../../assets/fonts/AdvantageIcons.ttf; sourceTree = "<group>"; };
+		9AC7DD6A24FB6A130095D0EC /* OpenSans-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "OpenSans-Bold.ttf"; path = "../../assets/fonts/OpenSans-Bold.ttf"; sourceTree = "<group>"; };
+		9AC7DD6B24FB6A130095D0EC /* OpenSans-Semibold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "OpenSans-Semibold.ttf"; path = "../../assets/fonts/OpenSans-Semibold.ttf"; sourceTree = "<group>"; };
+		9AC7DD6C24FB6A130095D0EC /* AvenirLTStd-Medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "AvenirLTStd-Medium.otf"; path = "../../assets/fonts/AvenirLTStd-Medium.otf"; sourceTree = "<group>"; };
+		9AC7DD6D24FB6A130095D0EC /* advantage.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = advantage.ttf; path = ../../assets/fonts/advantage.ttf; sourceTree = "<group>"; };
+		9AC7DD6E24FB6A130095D0EC /* Georgia.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = Georgia.ttf; path = ../../assets/fonts/Georgia.ttf; sourceTree = "<group>"; };
+		9AC7DD6F24FB6A130095D0EC /* OpenSans-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "OpenSans-Light.ttf"; path = "../../assets/fonts/OpenSans-Light.ttf"; sourceTree = "<group>"; };
+		9AC7DD7024FB6A130095D0EC /* BrandonText-Bold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "BrandonText-Bold.otf"; path = "../../assets/fonts/BrandonText-Bold.otf"; sourceTree = "<group>"; };
+		9AC7DD7124FB6A130095D0EC /* Georgia-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Georgia-Bold.ttf"; path = "../../assets/fonts/Georgia-Bold.ttf"; sourceTree = "<group>"; };
+		9AC7DD7224FB6A130095D0EC /* BrandonText-Medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "BrandonText-Medium.otf"; path = "../../assets/fonts/BrandonText-Medium.otf"; sourceTree = "<group>"; };
+		9AC7DD7324FB6A130095D0EC /* OpenSans-SemiboldItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "OpenSans-SemiboldItalic.ttf"; path = "../../assets/fonts/OpenSans-SemiboldItalic.ttf"; sourceTree = "<group>"; };
+		9AC7DD7424FB6A140095D0EC /* BrandonText-Black.otf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "BrandonText-Black.otf"; path = "../../assets/fonts/BrandonText-Black.otf"; sourceTree = "<group>"; };
+		9AC7DD7524FB6A140095D0EC /* OpenSans-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "OpenSans-Regular.ttf"; path = "../../assets/fonts/OpenSans-Regular.ttf"; sourceTree = "<group>"; };
+		9AC7DD7624FB6A140095D0EC /* AbrilFatface-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "AbrilFatface-Regular.ttf"; path = "../../assets/fonts/AbrilFatface-Regular.ttf"; sourceTree = "<group>"; };
+		9AE5027A24FD61A70059D5C5 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../../../../../Downloads/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		A73D6623F5213E78782B8867 /* Pods-RIZE.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RIZE.release.xcconfig"; path = "Target Support Files/Pods-RIZE/Pods-RIZE.release.xcconfig"; sourceTree = "<group>"; };
 		D5B2C53165757B8DB1E88994 /* Pods-RIZE-RIZETests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RIZE-RIZETests.debug.xcconfig"; path = "Target Support Files/Pods-RIZE-RIZETests/Pods-RIZE-RIZETests.debug.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
@@ -117,6 +150,7 @@
 		13B07FAE1A68108700A75B9A /* RIZE */ = {
 			isa = PBXGroup;
 			children = (
+				9AE5027A24FD61A70059D5C5 /* GoogleService-Info.plist */,
 				008F07F21AC5B25A0029DE68 /* main.jsbundle */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.m */,
@@ -149,7 +183,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
-				9A53498A24DB0158007AE942 /* fonts */,
+				9AC7DD8624FB6A200095D0EC /* fonts */,
 				13B07FAE1A68108700A75B9A /* RIZE */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				00E356EF1AD99517003FC87E /* RIZETests */,
@@ -182,6 +216,28 @@
 				920AE01196CF291853BA329C /* Pods-RIZE-RIZETests.release.xcconfig */,
 			);
 			path = Pods;
+			sourceTree = "<group>";
+		};
+		9AC7DD8624FB6A200095D0EC /* fonts */ = {
+			isa = PBXGroup;
+			children = (
+				9AC7DD7624FB6A140095D0EC /* AbrilFatface-Regular.ttf */,
+				9AC7DD7024FB6A130095D0EC /* BrandonText-Bold.otf */,
+				9AC7DD7224FB6A130095D0EC /* BrandonText-Medium.otf */,
+				9AC7DD6824FB6A130095D0EC /* BrandonText-Regular.otf */,
+				9AC7DD7124FB6A130095D0EC /* Georgia-Bold.ttf */,
+				9AC7DD6E24FB6A130095D0EC /* Georgia.ttf */,
+				9AC7DD6A24FB6A130095D0EC /* OpenSans-Bold.ttf */,
+				9AC7DD6F24FB6A130095D0EC /* OpenSans-Light.ttf */,
+				9AC7DD7524FB6A140095D0EC /* OpenSans-Regular.ttf */,
+				9AC7DD6B24FB6A130095D0EC /* OpenSans-Semibold.ttf */,
+				9AC7DD7324FB6A130095D0EC /* OpenSans-SemiboldItalic.ttf */,
+				9AC7DD6D24FB6A130095D0EC /* advantage.ttf */,
+				9AC7DD6924FB6A130095D0EC /* AdvantageIcons.ttf */,
+				9AC7DD6C24FB6A130095D0EC /* AvenirLTStd-Medium.otf */,
+				9AC7DD7424FB6A140095D0EC /* BrandonText-Black.otf */,
+			);
+			path = fonts;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -220,6 +276,7 @@
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				7673B7292A47C1F4F6B8C9E4 /* [CP] Copy Pods Resources */,
 				7276753CE494D8E535417763 /* [CP] Embed Pods Frameworks */,
+				6B57BC4D83DB882F6EDBBEF0 /* [CP-User] [RNFB] Core Configuration */,
 			);
 			buildRules = (
 			);
@@ -280,6 +337,7 @@
 						TestTargetID = 13B07F861A680F5B00A75B9A;
 					};
 					13B07F861A680F5B00A75B9A = {
+						DevelopmentTeam = US536ALD96;
 						LastSwiftMigration = 1120;
 					};
 					2D02E47A1E0B4A5D006451C7 = {
@@ -319,6 +377,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9AE5027C24FD61A70059D5C5 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -326,7 +385,22 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9A53498B24DB0158007AE942 /* fonts in Resources */,
+				9AC7DD7724FB6A140095D0EC /* BrandonText-Regular.otf in Resources */,
+				9AC7DD7824FB6A140095D0EC /* AdvantageIcons.ttf in Resources */,
+				9AC7DD7924FB6A140095D0EC /* OpenSans-Bold.ttf in Resources */,
+				9AC7DD7A24FB6A140095D0EC /* OpenSans-Semibold.ttf in Resources */,
+				9AC7DD7B24FB6A140095D0EC /* AvenirLTStd-Medium.otf in Resources */,
+				9AC7DD7C24FB6A140095D0EC /* advantage.ttf in Resources */,
+				9AC7DD7D24FB6A140095D0EC /* Georgia.ttf in Resources */,
+				9AC7DD7E24FB6A140095D0EC /* OpenSans-Light.ttf in Resources */,
+				9AC7DD7F24FB6A140095D0EC /* BrandonText-Bold.otf in Resources */,
+				9AC7DD8024FB6A140095D0EC /* Georgia-Bold.ttf in Resources */,
+				9AC7DD8124FB6A140095D0EC /* BrandonText-Medium.otf in Resources */,
+				9AE5027B24FD61A70059D5C5 /* GoogleService-Info.plist in Resources */,
+				9AC7DD8224FB6A140095D0EC /* OpenSans-SemiboldItalic.ttf in Resources */,
+				9AC7DD8324FB6A140095D0EC /* BrandonText-Black.otf in Resources */,
+				9AC7DD8424FB6A140095D0EC /* OpenSans-Regular.ttf in Resources */,
+				9AC7DD8524FB6A140095D0EC /* AbrilFatface-Regular.ttf in Resources */,
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 			);
@@ -337,6 +411,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				2D02E4BD1E0B4A84006451C7 /* Images.xcassets in Resources */,
+				9AE5027D24FD61A70059D5C5 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -344,6 +419,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9AE5027E24FD61A70059D5C5 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -362,7 +438,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "export NODE_BINARY=node\n../node_modules/react-native/scripts/react-native-xcode.sh";
+			shellScript = "export NODE_BINARY=node\n../node_modules/react-native/scripts/react-native-xcode.sh\n";
 		};
 		0420A8CB575674623975BAD1 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -407,6 +483,7 @@
 			);
 			inputPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-RIZE-RIZETests/Pods-RIZE-RIZETests-resources.sh",
+				"${PODS_ROOT}/GoogleSignIn/Resources/GoogleSignIn.bundle",
 				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/AntDesign.ttf",
 				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/Entypo.ttf",
 				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/EvilIcons.ttf",
@@ -427,6 +504,7 @@
 			);
 			name = "[CP] Copy Pods Resources";
 			outputPaths = (
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleSignIn.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/AntDesign.ttf",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Entypo.ttf",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/EvilIcons.ttf",
@@ -457,10 +535,10 @@
 			);
 			inputPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-RIZE-RIZETests/Pods-RIZE-RIZETests-frameworks.sh",
-				"${PODS_ROOT}/VideoEditorSDK/VideoEditorSDK/VideoEditorSDK.framework",
-				"${PODS_ROOT}/VideoEditorSDK/VideoEditorSDK/VideoEditorSDK.framework.dSYM",
-				"${PODS_ROOT}/imglyKit/PhotoEditorSDK/ImglyKit.framework",
-				"${PODS_ROOT}/imglyKit/PhotoEditorSDK/ImglyKit.framework.dSYM",
+				"${PODS_ROOT}/VideoEditorSDK/VideoEditorSDK.framework",
+				"${PODS_ROOT}/VideoEditorSDK/VideoEditorSDK.framework.dSYM",
+				"${PODS_ROOT}/imglyKit/ImglyKit.framework",
+				"${PODS_ROOT}/imglyKit/ImglyKit.framework.dSYM",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
@@ -474,6 +552,16 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-RIZE-RIZETests/Pods-RIZE-RIZETests-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
+		6B57BC4D83DB882F6EDBBEF0 /* [CP-User] [RNFB] Core Configuration */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			name = "[CP-User] [RNFB] Core Configuration";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "#!/usr/bin/env bash\n#\n# Copyright (c) 2016-present Invertase Limited & Contributors\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this library except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#   http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\nset -e\n\n_MAX_LOOKUPS=2;\n_SEARCH_RESULT=''\n_RN_ROOT_EXISTS=''\n_CURRENT_LOOKUPS=1\n_JSON_ROOT=\"'react-native'\"\n_JSON_FILE_NAME='firebase.json'\n_JSON_OUTPUT_BASE64='e30=' # { }\n_CURRENT_SEARCH_DIR=${PROJECT_DIR}\n_PLIST_BUDDY=/usr/libexec/PlistBuddy\n_TARGET_PLIST=\"${BUILT_PRODUCTS_DIR}/${INFOPLIST_PATH}\"\n_DSYM_PLIST=\"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist\"\n\n# plist arrays\n_PLIST_ENTRY_KEYS=()\n_PLIST_ENTRY_TYPES=()\n_PLIST_ENTRY_VALUES=()\n\nfunction setPlistValue {\n  echo \"info:      setting plist entry '$1' of type '$2' in file '$4'\"\n  ${_PLIST_BUDDY} -c \"Add :$1 $2 '$3'\" $4 || echo \"info:      '$1' already exists\"\n}\n\nfunction getFirebaseJsonKeyValue () {\n  if [[ ${_RN_ROOT_EXISTS} ]]; then\n    ruby -e \"require 'rubygems';require 'json'; output=JSON.parse('$1'); puts output[$_JSON_ROOT]['$2']\"\n  else\n    echo \"\"\n  fi;\n}\n\nfunction jsonBoolToYesNo () {\n  if [[ $1 == \"false\" ]]; then\n    echo \"NO\"\n  elif [[ $1 == \"true\" ]]; then\n    echo \"YES\"\n  else echo \"NO\"\n  fi\n}\n\necho \"info: -> RNFB build script started\"\necho \"info: 1) Locating ${_JSON_FILE_NAME} file:\"\n\nif [[ -z ${_CURRENT_SEARCH_DIR} ]]; then\n  _CURRENT_SEARCH_DIR=$(pwd)\nfi;\n\nwhile true; do\n  _CURRENT_SEARCH_DIR=$(dirname \"$_CURRENT_SEARCH_DIR\")\n  if [[ \"$_CURRENT_SEARCH_DIR\" == \"/\" ]] || [[ ${_CURRENT_LOOKUPS} -gt ${_MAX_LOOKUPS} ]]; then break; fi;\n  echo \"info:      ($_CURRENT_LOOKUPS of $_MAX_LOOKUPS) Searching in '$_CURRENT_SEARCH_DIR' for a ${_JSON_FILE_NAME} file.\"\n  _SEARCH_RESULT=$(find \"$_CURRENT_SEARCH_DIR\" -maxdepth 2 -name ${_JSON_FILE_NAME} -print | head -n 1)\n  if [[ ${_SEARCH_RESULT} ]]; then\n    echo \"info:      ${_JSON_FILE_NAME} found at $_SEARCH_RESULT\"\n    break;\n  fi;\n  _CURRENT_LOOKUPS=$((_CURRENT_LOOKUPS+1))\ndone\n\nif [[ ${_SEARCH_RESULT} ]]; then\n  _JSON_OUTPUT_RAW=$(cat \"${_SEARCH_RESULT}\")\n  _RN_ROOT_EXISTS=$(ruby -e \"require 'rubygems';require 'json'; output=JSON.parse('$_JSON_OUTPUT_RAW'); puts output[$_JSON_ROOT]\" || echo '')\n\n  if [[ ${_RN_ROOT_EXISTS} ]]; then\n    _JSON_OUTPUT_BASE64=$(python -c 'import json,sys,base64;print(base64.b64encode(json.dumps(json.loads(open('\"'${_SEARCH_RESULT}'\"').read())['${_JSON_ROOT}'])))' || echo \"e30=\")\n  fi\n\n  _PLIST_ENTRY_KEYS+=(\"firebase_json_raw\")\n  _PLIST_ENTRY_TYPES+=(\"string\")\n  _PLIST_ENTRY_VALUES+=(\"$_JSON_OUTPUT_BASE64\")\n\n  # config.messaging_auto_init_enabled\n  _MESSAGING_AUTO_INIT=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"messaging_auto_init_enabled\")\n  if [[ $_MESSAGING_AUTO_INIT ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseMessagingAutoInitEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_MESSAGING_AUTO_INIT\")\")\n  fi\n\n  # config.crashlytics_disable_auto_disabler - undocumented for now - mainly for debugging, document if becomes usful\n  _CRASHLYTICS_AUTO_DISABLE_ENABLED=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"crashlytics_disable_auto_disabler\")\n  if [[ $_CRASHLYTICS_AUTO_DISABLE_ENABLED == \"true\" ]]; then\n    echo \"Disabled Crashlytics auto disabler.\" # do nothing\n  else\n    _PLIST_ENTRY_KEYS+=(\"FirebaseCrashlyticsCollectionEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"NO\")\n  fi\n\n  # config.admob_delay_app_measurement_init\n  _ADMOB_DELAY_APP_MEASUREMENT=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"admob_delay_app_measurement_init\")\n  if [[ $_ADMOB_DELAY_APP_MEASUREMENT == \"true\" ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GADDelayAppMeasurementInit\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"YES\")\n  fi\n\n  # config.admob_ios_app_id\n  _ADMOB_IOS_APP_ID=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"admob_ios_app_id\")\n  if [[ $_ADMOB_IOS_APP_ID ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GADApplicationIdentifier\")\n    _PLIST_ENTRY_TYPES+=(\"string\")\n    _PLIST_ENTRY_VALUES+=(\"$_ADMOB_IOS_APP_ID\")\n  fi\nelse\n  _PLIST_ENTRY_KEYS+=(\"firebase_json_raw\")\n  _PLIST_ENTRY_TYPES+=(\"string\")\n  _PLIST_ENTRY_VALUES+=(\"$_JSON_OUTPUT_BASE64\")\n  echo \"warning:   A firebase.json file was not found, whilst this file is optional it is recommended to include it to configure firebase services in React Native Firebase.\"\nfi;\n\necho \"info: 2) Injecting Info.plist entries: \"\n\n# Log out the keys we're adding\nfor i in \"${!_PLIST_ENTRY_KEYS[@]}\"; do\n  echo \"    ->  $i) ${_PLIST_ENTRY_KEYS[$i]}\" \"${_PLIST_ENTRY_TYPES[$i]}\" \"${_PLIST_ENTRY_VALUES[$i]}\"\ndone\n\nfor plist in \"${_TARGET_PLIST}\" \"${_DSYM_PLIST}\" ; do\n  if [[ -f \"${plist}\" ]]; then\n\n    # paths with spaces break the call to setPlistValue. temporarily modify\n    # the shell internal field separator variable (IFS), which normally \n    # includes spaces, to consist only of line breaks\n    oldifs=$IFS\n    IFS=\"\n\"\n\n    for i in \"${!_PLIST_ENTRY_KEYS[@]}\"; do\n      setPlistValue \"${_PLIST_ENTRY_KEYS[$i]}\" \"${_PLIST_ENTRY_TYPES[$i]}\" \"${_PLIST_ENTRY_VALUES[$i]}\" \"${plist}\"\n    done\n\n    # restore the original internal field separator value\n    IFS=$oldifs\n  else\n    echo \"warning:   A Info.plist build output file was not found (${plist})\"\n  fi\ndone\n\necho \"info: <- RNFB build script finished\"\n\n";
+		};
 		7276753CE494D8E535417763 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -481,10 +569,10 @@
 			);
 			inputPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-RIZE/Pods-RIZE-frameworks.sh",
-				"${PODS_ROOT}/VideoEditorSDK/VideoEditorSDK/VideoEditorSDK.framework",
-				"${PODS_ROOT}/VideoEditorSDK/VideoEditorSDK/VideoEditorSDK.framework.dSYM",
-				"${PODS_ROOT}/imglyKit/PhotoEditorSDK/ImglyKit.framework",
-				"${PODS_ROOT}/imglyKit/PhotoEditorSDK/ImglyKit.framework.dSYM",
+				"${PODS_ROOT}/VideoEditorSDK/VideoEditorSDK.framework",
+				"${PODS_ROOT}/VideoEditorSDK/VideoEditorSDK.framework.dSYM",
+				"${PODS_ROOT}/imglyKit/ImglyKit.framework",
+				"${PODS_ROOT}/imglyKit/ImglyKit.framework.dSYM",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
@@ -505,6 +593,7 @@
 			);
 			inputPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-RIZE/Pods-RIZE-resources.sh",
+				"${PODS_ROOT}/GoogleSignIn/Resources/GoogleSignIn.bundle",
 				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/AntDesign.ttf",
 				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/Entypo.ttf",
 				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/EvilIcons.ttf",
@@ -525,6 +614,7 @@
 			);
 			name = "[CP] Copy Pods Resources";
 			outputPaths = (
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleSignIn.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/AntDesign.ttf",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Entypo.ttf",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/EvilIcons.ttf",
@@ -711,6 +801,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = US536ALD96;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = RIZE/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
@@ -719,7 +810,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = org.RIZE;
 				PRODUCT_NAME = RIZE;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -734,6 +825,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = US536ALD96;
 				INFOPLIST_FILE = RIZE/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				OTHER_LDFLAGS = (
@@ -741,7 +833,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = org.RIZE;
 				PRODUCT_NAME = RIZE;
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";

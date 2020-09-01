@@ -1,11 +1,8 @@
-// export const BASE_URL = 'https://api.advantage.wfglobal.org';
 // dev
-export const BASE_URL = 'http://advantage-api-dev.eastus.cloudapp.azure.com';
+export const BASE_URL = 'https://us-central1-compx-mvp.cloudfunctions.net';
 // Staging
-// export const BASE_URL = 'http://stage.advantage.wfglobal.org';
-export const SOCKET_SERVER_URL = `${BASE_URL}/waChat`;
-// dev
-export const WEB_URL = 'http://52.151.247.213/';
+//  export const BASE_URL = '';
+
 
 // API Versions
 export const APIv1 = '/api/v1';

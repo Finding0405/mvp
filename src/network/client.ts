@@ -3,6 +3,7 @@ import { IApiClient, IAuthHelper } from '@network/interfaces';
 import { addAuthorizationRequestInterceptor, addExpiredAuthorizationTokenResponseInterceptor } from '@network/interceptors';
 import { errorHandler, successHandler } from '@network/responseHandlers';
 import { BASE_URL } from '@network/constants';
+import { AuthenticationService } from '@services/AuthenticationService';
 
 const getClient = (baseUrl: string, client: IApiClient): AxiosInstance => {
   let axiosInstance = axios.create({
@@ -22,7 +23,7 @@ const getClient = (baseUrl: string, client: IApiClient): AxiosInstance => {
 export class ApiClientSinglton implements IApiClient {
   private baseUrl: string;
   private client: AxiosInstance;
-  private authHelper?: IAuthHelper = undefined;
+  private authHelper?: IAuthHelper = AuthenticationService;
 
   constructor(baseUrl: string) {
     this.client = getClient(baseUrl, this);
@@ -90,9 +91,9 @@ export class ApiClientSinglton implements IApiClient {
 
   public getAuthHelper = (): IAuthHelper | undefined => this.authHelper;
 
-  public setAuthHelper = (authHelper: IAuthHelper): void => {
-    this.authHelper = authHelper;
-  }
+  // public setAuthHelper = (authHelper: IAuthHelper): void => {
+  //   this.authHelper = authHelper;
+  // }
 }
 const apiClient = new ApiClientSinglton(BASE_URL);
 export { apiClient as ApiClient };

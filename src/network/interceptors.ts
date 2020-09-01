@@ -10,29 +10,46 @@ import {IApiClient} from '@network/interfaces';
 import {getAppName, getAppVersion, getDevicePlatform} from '@utils/DeviceInfoUtils';
 import {IMaintenanceInfo, updateAppUpgradeFlag, updateServerMaintenanceFlag} from '@redux/root/actions';
 import {StoreProviderService} from '@services/StoreProviderService';
+import { authReducer } from '@redux/auth/reducers';
 
 export const addAuthorizationRequestInterceptor = (axiosInstance: AxiosInstance, apiClient: IApiClient)
   : AxiosInstance => {
   axiosInstance.interceptors.request.use(async (config) => {
 
-    if (!ANONYMOUS_ROUTES.includes(config.url || '')
-      && !(config.method === 'put' && ANONYMOUS_ROUTES.includes(config.url || ''))) {
-      if (!config.headers) {
-        config.headers = {};
-      }
-      const authHelper = apiClient.getAuthHelper();
-      if (authHelper) {
-        const accessToken = await authHelper.getAccessToken();
-        config.headers.Authorization = `Token ${accessToken}`;
-      }
+    // if (!ANONYMOUS_ROUTES.includes(config.url || '')
+    //   && !(config.method === 'put' && ANONYMOUS_ROUTES.includes(config.url || ''))) {
+    //   if (!config.headers) {
+    //     config.headers = {};
+    //   }
+
+    //   // Setting access token in the request
+    //   const authHelper = apiClient.getAuthHelper();
+    //   const accessToken = authHelper?.getAccessToken();
+    //   if(!!accessToken) {
+    //     config.headers.Authorization = `Token ${accessToken}`;
+    //   }
+    //   // if (authHelper) {
+    //   //   const accessToken = await authHelper.getAccessToken();
+    //   //   config.headers.Authorization = `Token ${accessToken}`;
+    //   // }
+    // }
+
+    // Setting access token in the request
+    const authHelper = apiClient.getAuthHelper();
+    const accessToken = authHelper?.getAccessToken();
+    if(!!accessToken) {
+      config.headers.Authorization = `Bearer ${accessToken}`;
     }
+
     // below headers are added to identify app update.
     config.headers = {
       ...config.headers,
-      appName: getAppName(),
-      platform: getDevicePlatform(),
-      appVersion: getAppVersion(),
+      // appName: getAppName(),
+      // platform: getDevicePlatform(),
+      // appVersion: getAppVersion(),
     };
+
+    console.log("Config is - ", config);
     return config;
   }, (error) => {
     return Promise.reject(error);
