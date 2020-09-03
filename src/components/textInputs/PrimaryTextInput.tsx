@@ -8,34 +8,35 @@ interface IProps extends InputProps{
     placeholder?: string;
     style?: Object;
     errorStyle?: Object;
-    getFinalMobileNumber: (inputValue: string) => void;
+    getFinalValue: (inputValue: string) => void;
 }
 
-const MobileNumberInput = (props: IProps) => {
+const PrimaryTextInput = (props: IProps) => {
 
-    const { getFinalMobileNumber } = props;
+    const { getFinalValue } = props;
 
     const [inputValue, setInputValue] = useState<string>('');
 
     const { style, ...rest } = props;
     return (
         <Input  {...rest}
-                style={[styles.defaultStyle, style]}
+                containerStyle={[styles.defaultStyle, style]}
                 value={inputValue}
                 onChangeText={(value) => setInputValue(value)}
-                onEndEditing={() => getFinalMobileNumber(inputValue)}
+                onEndEditing={() => getFinalValue(inputValue)}
                 
                 />
     );
 }
 
-export default MobileNumberInput;
+export default PrimaryTextInput;
 
 const styles = StyleSheet.create({
 
     defaultStyle: {
         width: viewport.width*0.8,
-        marginLeft: 16,
-        marginStart: 16
+        // marginLeft: 16,
+        // marginStart: 16,
+        minWidth: 0, 
     }
 });

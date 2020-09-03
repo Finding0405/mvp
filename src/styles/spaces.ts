@@ -1,6 +1,8 @@
 
 export default {
     spaces: {
+
+
        s1: 0,
        s2: 2,
        s3: 4,

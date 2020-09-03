@@ -21,6 +21,8 @@ import AllUserActivitiesScreen from '@screens/AllUserActivitiesScreen';
 import UserSettingsScreen from '@screens/UserSettingsScreen';
 import GetStartedScreen from '@screens/GetStartedScreen';
 import GetStartedWithRIZEModal from '@modals/GetStartedWithRIZEModal';
+import UploadVideoScreen from '@screens/UploadVideoScreen';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 const Stack = createStackNavigator();
 // https://reactnavigation.org/docs/auth-flow
@@ -36,11 +38,13 @@ const AppContainer = (props: IProps) => {
   console.log("Navigation ", isUserSignedIn, isUserSignedIn);
   // isUserSignedIn = false;
   return (
+  // <SafeAreaProvider>
     <NavigationContainer>
       {
         appScreens(isUserSignedIn)
       }
     </NavigationContainer>
+  // </SafeAreaProvider>
   );
 }
 
@@ -49,8 +53,12 @@ export default AppContainer
 const appScreens = (isUserSignedIn: boolean) => {
   // const isSignedIn = false ;
   return (
-   <Stack.Navigator initialRouteName={RouteNames.app} >
+    // <Stack.Navigator initialRouteName={RouteNames.uploadVideo}  screenOptions={{
+    //                                                                 headerShown: false,
+    //                                                             }}>
+  <Stack.Navigator initialRouteName={RouteNames.app} >
      {/* <Stack.Navigator initialRouteName={RouteNames.getStarted} >  */}
+    
       {commonScreens()}
       {
         isUserSignedIn ? 
@@ -124,6 +132,8 @@ const UserScreens = () => {
 
     {/* Video Screens */}
       <Stack.Screen name={RouteNames.addVideo} component={AddVideoScreen} />
+      <Stack.Screen name={RouteNames.uploadVideo} component={UploadVideoScreen} />
+     
 
     {/* User Screens */}
       <Stack.Screen name={RouteNames.createProfile} component={CreateProfileScreen} />    

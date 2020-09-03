@@ -18,6 +18,7 @@ const PrimaryButton = (props: IProps) => {
                 type={'solid'}
                 onPress={onPress}
                 buttonStyle={styles.buttonStyle}
+                titleStyle={styles.titleStyle}
                 />
     );
 }
@@ -31,14 +32,28 @@ export default PrimaryButton;
 export const styles = StyleSheet.create({
 
     buttonStyle: {
-        maxWidth: viewport.width*0.922,
+
+        width: viewport.width*0.925,
         height: 64,
+        borderRadius: 20,
+        shadowColor: "rgba(0, 0, 0, 0.5)",
+        shadowOffset: {
+          width: 0,
+          height: 2
+        },
+        shadowRadius: 4,
+        shadowOpacity: 1,
+
+        margin: 15,
+    },
+    titleStyle: {
         fontFamily: "OpenSans",
         fontSize: 24,
         fontWeight: "normal",
         fontStyle: "normal",
         letterSpacing: 0.53,
         textAlign: "center",
-        color: colors.nblue.rizeBlue,
+        color: '#f5f5f7', //colors.nblue.rizeBlue,
     }
+
   });

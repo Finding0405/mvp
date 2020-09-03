@@ -12,3 +12,5 @@ export const Ptr = {
     TOTAL_ACTIVITIES_CONTAINERS: 1,
     TOTAL_PROFILE_CONTAINERS: 1,
 };
+
+

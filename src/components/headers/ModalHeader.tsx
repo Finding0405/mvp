@@ -38,9 +38,6 @@ const ModalHeader = (props: IProps) => {
         console.log("leftIconPressed", onLeftIconPressed, !!onLeftIconPressed);
         if(!!onLeftIconPressed)  
             onLeftIconPressed();
-       // else 
-          //  navigator.
-
     };
 
     const rightIconPressed = () => {

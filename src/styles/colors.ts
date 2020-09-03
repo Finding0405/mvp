@@ -23,6 +23,13 @@ export const colors = {
   },
   
   
+
+
+
+
+
+
+  
   white: 'rgb(255, 255, 255)',
   whiteTwo: 'rgb(219, 219, 219)',
   whiteThree: 'rgb(232, 232, 232)',
