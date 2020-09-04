@@ -38,13 +38,13 @@ const AppContainer = (props: IProps) => {
   console.log("Navigation ", isUserSignedIn, isUserSignedIn);
   // isUserSignedIn = false;
   return (
-  // <SafeAreaProvider>
+  <SafeAreaProvider>
     <NavigationContainer>
       {
         appScreens(isUserSignedIn)
       }
     </NavigationContainer>
-  // </SafeAreaProvider>
+   </SafeAreaProvider>
   );
 }
 
@@ -53,11 +53,11 @@ export default AppContainer
 const appScreens = (isUserSignedIn: boolean) => {
   // const isSignedIn = false ;
   return (
-    // <Stack.Navigator initialRouteName={RouteNames.uploadVideo}  screenOptions={{
-    //                                                                 headerShown: false,
-    //                                                             }}>
-  <Stack.Navigator initialRouteName={RouteNames.app} >
-     {/* <Stack.Navigator initialRouteName={RouteNames.getStarted} >  */}
+    <Stack.Navigator initialRouteName={RouteNames.uploadVideo}  screenOptions={{
+                                                                    headerShown: false,
+                                                                }}>
+    {/* <Stack.Navigator initialRouteName={RouteNames.app} >   */}
+
     
       {commonScreens()}
       {

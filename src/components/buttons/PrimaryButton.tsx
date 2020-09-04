@@ -6,7 +6,7 @@ import { colors, viewport } from '@styles/theme';
 
 
 interface IProps extends ButtonProps{
-
+    
 }
 
 const PrimaryButton = (props: IProps) => {
@@ -17,8 +17,8 @@ const PrimaryButton = (props: IProps) => {
                 title={title}
                 type={'solid'}
                 onPress={onPress}
-                buttonStyle={styles.buttonStyle}
-                titleStyle={styles.titleStyle}
+                buttonStyle={styles.defaultButtonStyle}
+                titleStyle={styles.defaulTtitleStyle}
                 />
     );
 }
@@ -31,7 +31,7 @@ export default PrimaryButton;
 
 export const styles = StyleSheet.create({
 
-    buttonStyle: {
+    defaultButtonStyle: {
 
         width: viewport.width*0.925,
         height: 64,
@@ -44,9 +44,10 @@ export const styles = StyleSheet.create({
         shadowRadius: 4,
         shadowOpacity: 1,
 
-        margin: 15,
+        marginTop: 8,
+        marginBottom: 8,
     },
-    titleStyle: {
+    defaulTtitleStyle: {
         fontFamily: "OpenSans",
         fontSize: 24,
         fontWeight: "normal",

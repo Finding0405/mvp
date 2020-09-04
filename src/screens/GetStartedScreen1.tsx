@@ -74,12 +74,12 @@ export class GetStartedScreen extends React.Component<IProps, IState> {
             }}
           />
 
-          <PrimaryTextInput onChangeText={value=>this.setState({
+          {/* <PrimaryTextInput onChangeText={value=>this.setState({
                                 otp: value
                               })}
                               value={this.state.otp}
                               placeholder={'Enter OTP'}
-                              />
+                              /> */}
 
           <PrimaryButton
             title={"Verify OTP"}

@@ -17,8 +17,8 @@ const OutlineButton = (props: IProps) => {
                 title={title}
                 type={'solid'}
                 onPress={onPress}
-                buttonStyle={styles.buttonStyle}
-                titleStyle={styles.titleStyle}
+                buttonStyle={styles.defualtButtonStyle}
+                titleStyle={styles.defaulTitleStyle}
                 />
     );
 }
@@ -31,7 +31,7 @@ export default OutlineButton;
 
 export const styles = StyleSheet.create({
 
-    buttonStyle: {
+    defualtButtonStyle: {
 
         width: viewport.width*0.925,
         height: 64,
@@ -49,9 +49,10 @@ export const styles = StyleSheet.create({
         borderWidth: 3,
         borderColor: colors.nblue.rizeBlue,
 
-        margin: 15,
+        marginTop: 8,
+        marginBottom: 8,
     },
-    titleStyle: {
+    defaulTitleStyle: {
       fontFamily: "OpenSans",
       fontSize: 24,
       fontWeight: "normal",

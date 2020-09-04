@@ -11,7 +11,7 @@ const ScreenContainer = (props: IProps) => {
   const { children } = props;
     console.log("children ", children)
   return (
-     <SafeAreaView>
+     <SafeAreaView style={{flex: 1 }}>
         <ScrollView
         style={styles.defaultContainerStyle}
         contentContainerStyle={styles.defaultContentContainerStyle}
@@ -22,7 +22,7 @@ const ScreenContainer = (props: IProps) => {
         >
         {children}
         </ScrollView>
-     </SafeAreaView>
+     </SafeAreaView> 
   );
 };
 
@@ -37,5 +37,7 @@ const styles = StyleSheet.create({
   },
   defaultContentContainerStyle: {   
     alignItems: 'center',
+    // paddingLeft: 10,
+    // paddingRight: 10,
   },
 });

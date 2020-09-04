@@ -62,7 +62,7 @@ const ScreenHeader = (props: IProps) => {
 
     return (
 
-        <SafeAreaView>
+        // <SafeAreaView>
         <Header leftComponent={headerLeftComponent}
                 centerComponent={headerCenterComponent}
                 rightComponent={headerRightComponent}
@@ -73,7 +73,7 @@ const ScreenHeader = (props: IProps) => {
                 placement={placement || 'center'}
                 {...rest}
         />
-      </SafeAreaView>
+    //   </SafeAreaView>
 
     );
 }
@@ -88,9 +88,6 @@ const styles = StyleSheet.create({
         width: '100%',
         height: 55, 
         paddingTop: 0,
-        borderTopLeftRadius: 10,
-        borderTopEndRadius: 10,
-        // marginBottom: 48,
     },
 
     defaultCenterTextStyle: {
