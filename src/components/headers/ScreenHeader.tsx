@@ -35,14 +35,12 @@ const ScreenHeader = (props: IProps) => {
   const navigator = useNavigation();
 
   const leftIconPressed = () => {
-    console.log("leftIconPressed", onLeftIconPressed, !!onLeftIconPressed);
     if (!!onLeftIconPressed) onLeftIconPressed();
+    else navigator.goBack();
   };
 
   const rightIconPressed = () => {
-    console.log("rightIconPressed");
     if (onRightIconPressed) onRightIconPressed();
-    else navigator.goBack();
   };
 
   const headerLeftComponent = !!leftComponent ? (

@@ -82,7 +82,7 @@ export class UploadVideoScreen extends React.Component<IProps, IState> {
         <TextAreaInput
           placeholder={"Add a caption for your video."}
           getFinalValue={(value) => {
-            console.log("Text input value", value);
+
           }}
           multiline={true}
           containerStyle={{

@@ -1,4 +1,3 @@
-
 // import React from 'react';
 // import { StyleSheet } from 'react-native';
 // import { colors, viewport } from '@styles/theme';
@@ -7,7 +6,4 @@
 import { CommonImage } from "./CommonImage";
 import { VideoImage } from "./VideoImage";
 
-export {
-    CommonImage,
-    VideoImage
-}
+export { CommonImage, VideoImage };

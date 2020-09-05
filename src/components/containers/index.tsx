@@ -1,5 +1,3 @@
 import ScreenContainer from "./ScreenContainer";
 
-export {
-    ScreenContainer
-}
+export { ScreenContainer };
