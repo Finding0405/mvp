@@ -4,23 +4,9 @@ import { grid } from './grid';
 import { typography } from './typography';
 import { viewport } from './viewport';
 import { imageStyle } from './image';
-import spaces from './spaces';
+import { spaces } from './spaces';
 import { fontSizes } from './fontSizes';
 import { font } from './fonts/font';
-// const theme = {
-//   spaces,
-//   colors,
-//   form,
-//   grid,
-//   typography,
-//   viewport,
-//   imageStyle,
-//   font,
-//   fontSizes  
-// };
-
-
-// export default theme;
 
 export {
     spaces,

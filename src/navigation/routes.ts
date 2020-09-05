@@ -21,6 +21,7 @@ export const RouteNames = {
   viewProfile: 'ViewProfile',   // common
   createProfile: 'CreateProfile',  // user
   addVideo: 'AddVideo',  // user
+  uploadVideo: 'UploadVideo', // user
   viewVideo: 'ViewVideo',  // common
   challenges: 'Challenges',    // common
   viewChallenge: 'viewChallenge',   // common

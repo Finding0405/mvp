@@ -1,5 +1,7 @@
 import ModalHeader from "./ModalHeader";
+import ScreenHeader from "./ScreenHeader";
 
 export {
-    ModalHeader
+    ModalHeader,
+    ScreenHeader
 }
