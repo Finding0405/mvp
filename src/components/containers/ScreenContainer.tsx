@@ -9,20 +9,19 @@ interface IProps {
 
 const ScreenContainer = (props: IProps) => {
   const { children } = props;
-    console.log("children ", children)
   return (
-     <SafeAreaView style={{flex: 1 }}>
-        <ScrollView
+    <SafeAreaView style={{ flex: 1 }}>
+      <ScrollView
         style={styles.defaultContainerStyle}
         contentContainerStyle={styles.defaultContentContainerStyle}
         showsVerticalScrollIndicator={false}
         scrollEnabled={false}
         keyboardShouldPersistTaps={"handled"}
         keyboardDismissMode={"interactive"}
-        >
+      >
         {children}
-        </ScrollView>
-     </SafeAreaView> 
+      </ScrollView>
+    </SafeAreaView>
   );
 };
 
@@ -31,13 +30,11 @@ export default ScreenContainer;
 const styles = StyleSheet.create({
   defaultContainerStyle: {
     display: "flex",
-    flexDirection:'column',  
+    flexDirection: "column",
     flex: 1,
     backgroundColor: colors.backgroundGray,
   },
-  defaultContentContainerStyle: {   
-    alignItems: 'center',
-    // paddingLeft: 10,
-    // paddingRight: 10,
+  defaultContentContainerStyle: {
+    alignItems: "center",
   },
 });

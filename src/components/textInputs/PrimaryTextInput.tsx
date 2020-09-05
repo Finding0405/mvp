@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Input, InputProps } from "react-native-elements";
 import { StyleSheet } from 'react-native';
-import { viewport, colors, spaces } from '@styles/theme';
+import { viewport, colors, } from '@styles/theme';
 
 
 interface IProps extends InputProps{
@@ -15,7 +15,9 @@ interface IProps extends InputProps{
 
 const PrimaryTextInput = (props: IProps) => {
 
-    const { inputConntainerStyle, inputLabel, getFinalValue, value, inputStyle, ...rest } = props;
+    const { inputConntainerStyle, inputLabel, getFinalValue, value, inputStyle, 
+        ...rest } = props;
+        
     const [inputValue, setInputValue] = useState<string>(!!value ? value : '');
 
     return (

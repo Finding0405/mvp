@@ -1,19 +1,15 @@
 import React from "react";
-import {
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  View,
-  Text,
-} from "react-native";
+import { StyleSheet, View } from "react-native";
 import { connect } from "react-redux";
 
-import { colors, viewport, spaces } from "@styles/theme";
+import { spaces } from "@styles/theme";
 import { ScreenHeader } from "@components/headers";
-import { Header } from "react-native-elements";
-import { SafeAreaContext, SafeAreaView } from "react-native-safe-area-context";
 import { ScreenContainer } from "@components/containers";
-import { PrimaryTextInput, TextAreaInput, DescriptionTextInput } from "@components/textInputs";
+import {
+  PrimaryTextInput,
+  TextAreaInput,
+  DescriptionTextInput,
+} from "@components/textInputs";
 import { VideoImage } from "@components/images";
 import { PrimaryButton } from "@components/buttons";
 import OutlineButton from "@components/buttons/OutlineButton";
@@ -30,34 +26,34 @@ export const mapDispatchToProps = (dispatch: any) => {
 };
 
 export class UploadVideoScreen extends React.Component<IProps, IState> {
-
   public render() {
-
     return (
-     <ScreenContainer>
-         <ScreenHeader  headerCenterTitle={"Video Upload"}
-                        rightComponent={<View />}
-                         /> 
-         {this.renderVideoIconWithDescription()}
-         <PrimaryButton  title={'Post'}
-                         
-                        />
-         <OutlineButton  title={'Create Challenge'}
-                        />   
+      <ScreenContainer>
+        <ScreenHeader
+          headerCenterTitle={"Video Upload"}
+          rightComponent={<View />}
+        />
+        {this.renderVideoIconWithDescription()}
+        <PrimaryButton title={"Post"} />
+        <OutlineButton title={"Create Challenge"} />
 
-          <PrimaryTextInput inputLabel={'Title'} placeholder={'Input'} getFinalValue={()=>{}} value={'anc'}/>
-          <View style={{height: spaces.xl}} />
-          <DescriptionTextInput inputLabel={'Description'} placeholder={'Input'} getFinalValue={()=>{}}/>
-       </ScreenContainer>
+        <PrimaryTextInput
+          inputLabel={"Title"}
+          placeholder={"Input"}
+          getFinalValue={() => {}}
+          value={"anc"}
+        />
+        <View style={{ height: spaces.xl }} />
+        <DescriptionTextInput
+          inputLabel={"Description"}
+          placeholder={"Input"}
+          getFinalValue={() => {}}
+        />
+      </ScreenContainer>
     );
   }
 
-
-
-
   private renderVideoIconWithDescription = () => {
-
-
     return (
       <View
         style={{
@@ -65,7 +61,7 @@ export class UploadVideoScreen extends React.Component<IProps, IState> {
           flexDirection: "row",
           justifyContent: "space-between",
           alignItems: "flex-start",
-         
+
           flex: 1,
           flexWrap: "nowrap",
 
@@ -74,11 +70,11 @@ export class UploadVideoScreen extends React.Component<IProps, IState> {
 
           paddingTop: spaces.s,
           borderTopWidth: 1,
-          borderTopColor: '#000000',
+          borderTopColor: "#000000",
 
           paddingBottom: spaces.s,
           borderBottomWidth: 1,
-          borderBottomColor: '#000000',
+          borderBottomColor: "#000000",
 
           marginBottom: spaces.xs,
         }}
@@ -106,12 +102,8 @@ export class UploadVideoScreen extends React.Component<IProps, IState> {
       </View>
     );
   };
-
-
 }
 
 export default connect(mapStateToProps, mapDispatchToProps)(UploadVideoScreen);
 
-const styles = StyleSheet.create({
-
-});
+const styles = StyleSheet.create({});
