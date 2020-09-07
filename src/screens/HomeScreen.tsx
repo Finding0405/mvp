@@ -169,6 +169,7 @@ export class HomeScreen extends React.Component<IProps, IState> {
 
               }}
             />
+            
           </View>)
       })}
     </ViewPager>
