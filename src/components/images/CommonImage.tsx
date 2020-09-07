@@ -1,25 +1,23 @@
 import React from "react";
 import { StyleSheet } from "react-native";
-import { colors, viewport } from "@styles/theme";
 import { Image, ImageProps } from "react-native-elements";
 
 interface IProps extends ImageProps {
-  imageStyle?: object;
+  containerStyle?: Object;
 }
 
-export const CommonImage = (props: IProps) => {
-  const { containerStyle, imageStyle, ...rest } = props;
+export const CommonImage  = (props: IProps) => {
+  const { containerStyle, ...rest } = props;
 
   return (
     <Image
-      {...rest}
-      containerStyle={[styles.defaultContainerStyle, containerStyle]}
-      style={[styles.defaultImageStyle, imageStyle]}
+        {...rest}
+        containerStyle={{...styles.defaultContainerStyle, ...containerStyle}}
     />
   );
 };
 
+
 export const styles = StyleSheet.create({
   defaultContainerStyle: {},
-  defaultImageStyle: {},
 });

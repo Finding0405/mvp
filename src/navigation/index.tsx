@@ -42,13 +42,13 @@ export default AppContainer;
 
 const appScreens = (isUserSignedIn: boolean) => {
   return (
-    <Stack.Navigator
-      initialRouteName={RouteNames.uploadVideo}
-      screenOptions={{
-        headerShown: false,
-      }}
-    >
-      {/* <Stack.Navigator initialRouteName={RouteNames.app} >   */}
+    // <Stack.Navigator
+    //   initialRouteName={RouteNames.uploadVideo}
+    //   screenOptions={{
+    //     headerShown: false,
+    //   }}
+    // >
+    <Stack.Navigator initialRouteName={RouteNames.app} >  
 
       {commonScreens()}
       {isUserSignedIn ? UserScreens() : authScreens()}
