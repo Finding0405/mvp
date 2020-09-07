@@ -10,10 +10,6 @@
 //   // emptyResult: require('./img/empty_data.png'),
 //   // noResults: require('./img/noResult.png'),
 //   // registerLogo: require('./img/register_logo.png'),
-
-
-
-
 // };
 
 
