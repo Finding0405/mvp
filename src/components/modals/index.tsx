@@ -1,6 +1,4 @@
+import CountryPickerModal from "./CountryPickerModal";
+import BottomSheetModal from "./BottomSheetModal";
 
-import CountryPickerModal from './CountryPickerModal';
-
-export {
-    CountryPickerModal
-}
+export { CountryPickerModal, BottomSheetModal };
