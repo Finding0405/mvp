@@ -36,6 +36,7 @@ import { PAGE_SIZE } from "@constants/config";
 
 import { ViewVideoComponents } from "@components/viewvideocomponent";
 import ViewPager from "@react-native-community/viewpager";
+import { ChallengeDeadline } from "@components/challengeDeadline";
 
 interface IComment {
   id: number;
@@ -611,7 +612,6 @@ export class HomeScreen extends React.Component<IProps, IState> {
         <ChallengePicker data={this.data}>
           <Text>More Expand</Text>
         </ChallengePicker>
-
         <FlatList
           horizontal={true}
           data={filterArr}
