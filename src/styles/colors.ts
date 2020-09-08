@@ -143,4 +143,5 @@ export const colors = {
   rizeBlue: "rgb(95,148,248)",
   veryLightPink: "rgb(238,235,235)",
   tagColor: "rgb(118,116,116)",
+  placeholderBackground: "rgba(0,0,0,0.4)",
 };

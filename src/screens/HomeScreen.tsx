@@ -36,6 +36,7 @@ import { PAGE_SIZE } from "@constants/config";
 
 import { ViewVideoComponents } from "@components/viewvideocomponent";
 import ViewPager from "@react-native-community/viewpager";
+import { ListItem } from "react-native-elements";
 
 interface IComment {
   id: number;
