@@ -28,8 +28,8 @@ const HomeStack = () => {
         headerShown: false
       }}
     >
-      {/* <Stack.Screen name={RouteNames.home} component={HomeScreen} /> */}
-      <Stack.Screen name={RouteNames.home} component={DummyTest} />
+      <Stack.Screen name={RouteNames.home} component={HomeScreen} />
+      {/* <Stack.Screen name={RouteNames.home} component={DummyTest} /> */}
     </Stack.Navigator>
   );
 };
@@ -90,15 +90,9 @@ const bottomTabNavigatorConfig = {
     labelStyle: {
       paddingBottom: SCREEN_HEIGHT * 0.015,
       fontSize: 12,
-<<<<<<< HEAD
       fontFamily: "OpenSans-Semibold",
     },
   },
-=======
-      fontFamily: "OpenSans-Semibold"
-    }
-  }
->>>>>>> RMA-88
 };
 
 const getScreenOptions = (route: any) => {

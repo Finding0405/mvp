@@ -40,6 +40,7 @@ import { tagModal, ITag } from "@mocks/TagModal";
 
 import { ViewVideoComponents } from "@components/viewvideocomponent";
 import ViewPager from "@react-native-community/viewpager";
+import DatePicker from "@components/datetimepicker/DateTimePicker";
 
 interface IProps {}
 interface IState {
@@ -183,6 +184,10 @@ export class HomeScreen extends React.Component<IProps, IState> {
     const filterArr = this.state.taggedData.filter(
       item => item.isSelected === true
     );
+
+    const onChange=(date)=>{
+      console.log("Date"+date)
+    }
     return (
       // <ScrollView showsVerticalScrollIndicator={false}>
       //   <TouchableOpacity
@@ -408,6 +413,7 @@ export class HomeScreen extends React.Component<IProps, IState> {
           );
         })}
       </ViewPager>
+      // <DatePicker isVisible={true} onChange={onChange} />
     );
   }
 }
