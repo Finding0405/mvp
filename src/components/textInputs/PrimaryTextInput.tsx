@@ -10,6 +10,7 @@ interface IProps extends InputProps {
   getFinalValue: (inputValue: string) => void;
   inputConntainerStyle?: Object;
   containerStyle?: Object;
+
   errorStyle?: Object;
 }
 

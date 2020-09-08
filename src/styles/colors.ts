@@ -106,7 +106,7 @@ export const colors = {
   grey4: "#F7F7F7",
   grey5: "#747474",
   grey7: "#CED0CE",
-  grey9: "#717171",
+
   grey10: "#767676",
   grey11: "#B8B8B8",
   black2: "#161616",
