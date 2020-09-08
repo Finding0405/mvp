@@ -145,4 +145,5 @@ export const colors = {
   grey22: 'rgba(0, 0, 0, 0.28)',
   white4: 'rgb(251, 251, 252)',
   grey23: '#F1F2F5',
+  almostBlack:'rgb(51,51,51)'
 };

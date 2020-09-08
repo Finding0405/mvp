@@ -15,4 +15,6 @@
 
 // export default images;
 export const coinLogo = require('./img/coin/coin.png');
+export const addIcon = require('./img/add/add.png');
+export const editIcon = require('./img/edit/edit.png');
 export const googleLogo = require('./img/new/google.png');

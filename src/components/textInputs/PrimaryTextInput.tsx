@@ -9,6 +9,7 @@ interface IProps extends InputProps {
   placeholder?: string;
   getFinalValue: (inputValue: string) => void;
   inputConntainerStyle?: Object;
+  containerStyle?:Object;
   errorStyle?: Object;
 }
 
@@ -19,6 +20,7 @@ const PrimaryTextInput = (props: IProps) => {
     getFinalValue,
     value,
     inputStyle,
+    containerStyle,
     ...rest
   } = props;
 
@@ -29,7 +31,7 @@ const PrimaryTextInput = (props: IProps) => {
       {...rest}
       label={inputLabel}
       labelStyle={styles.defaultInputLabelStyle}
-      containerStyle={styles.defaultContainerStyle}
+      containerStyle={[styles.defaultContainerStyle,containerStyle]}
       inputStyle={[styles.defaultInputStyle, inputStyle]}
       inputContainerStyle={styles.defaultInputContainerStyle}
       value={inputValue}

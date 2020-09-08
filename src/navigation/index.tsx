@@ -64,7 +64,6 @@ const commonScreens = () => {
       <Stack.Screen
         name={RouteNames.createChallenge}
         component={CreateChallengeScreen}
-        
       />
       {/* Home Screens */}
       <Stack.Screen
