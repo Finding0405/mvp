@@ -581,7 +581,7 @@ export class HomeScreen extends React.Component<IProps, IState> {
       (item) => item.isSelected === true
     );
     return (
-      <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+      <ScrollView showsVerticalScrollIndicator={false}>
         <TouchableOpacity
           onPress={() => {
             openShareModal({
