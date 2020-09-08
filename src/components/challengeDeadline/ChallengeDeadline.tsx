@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { viewport, colors, fontSizes } from '@styles/theme';
-import { getDateDifference, getTimeDifference, getDateFormat } from '@utils/DateTimeUtil';
+import { getDateDifference, getTimeDifference, getDateFormat, getTimestampToDate } from '@utils/DateTimeUtil';
 import Icon from "react-native-vector-icons/Ionicons";
 
 interface IProps {
@@ -9,11 +9,11 @@ interface IProps {
 }
 
 export default function ChallengeDeadline(props: IProps): React.ReactElement {
-    var now = "09/08/2020 03:30:00";
-    var then = "09/08/2020 05:20:30";
-    //use this method to convert 24 hr date format
-    // getDateFormat()
     const { deadlineTime } = props
+    var now = getDateFormat(new Date)
+    var then = getTimestampToDate(deadlineTime);
+
+    console.log("Date>>>>>>>>>>"+then)
     var dateDiffrent = getDateDifference(now, then)
     var displayTime = ''
     var isTimeView = false;

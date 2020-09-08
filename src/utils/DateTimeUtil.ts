@@ -2,8 +2,12 @@ import moment from "moment";
 
 
 export const getDateFormat = (date) => {
-  return moment(date).format("DD/MM/YYYY hh:mm:ss A");
+  return moment(date).format("MM/DD/YYYY HH:mm:ss");
   };
+
+export const getTimestampToDate = (time)=>{
+   return moment.utc(time).format("MM/DD/YYYY HH:mm:ss");
+}
 
 export const getDateDifference=(startdate, enddate)=> {
     //define moments for the startdate and enddate
@@ -20,6 +24,7 @@ export const getDateDifference=(startdate, enddate)=> {
       //to calculate the days, first get the previous month and then subtract it
       startdateMoment.add(years, 'years').add(months, 'months');
       var days = enddateMoment.diff(startdateMoment, 'days')
+      console.log("Dayyssss>>>>>>"+days)
       var weeks = days / 7;
       var leftDays = days % 7;
       return {

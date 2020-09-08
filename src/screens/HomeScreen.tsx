@@ -612,6 +612,7 @@ export class HomeScreen extends React.Component<IProps, IState> {
         <ChallengePicker data={this.data}>
           <Text>More Expand</Text>
         </ChallengePicker>
+
         <FlatList
           horizontal={true}
           data={filterArr}
