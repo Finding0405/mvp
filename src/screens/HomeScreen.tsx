@@ -9,7 +9,10 @@ import {
   TouchableWithoutFeedback,
   RefreshControl,
   ActivityIndicator,
+  Image,
+  Button,
 } from "react-native";
+import { FlatGrid } from "react-native-super-grid";
 import { connect } from "react-redux";
 
 import { colors, viewport, fontSizes, spaces } from "@styles/theme";
@@ -27,6 +30,9 @@ import { PrimaryTextInput } from "@components/textInputs";
 import { openShareModal } from "@utils/ShareUtil";
 import Colors from "@constants/Colors";
 import { BottomSheetModal } from "@components/modals";
+import TagList from "@components/listItems/TagList";
+import PrimaryButton from "@components/form/PrimaryButton";
+import TagView from "@components/listItems/TagView";
 
 interface IComment {
   id: number;
@@ -176,7 +182,91 @@ var CommentModal: Array<IComment> = [
     comment: "Great Picture! ",
   },
 ];
-
+interface ITag {
+  id: number;
+  tag: string;
+  image: string;
+  isSelected: boolean;
+}
+var tagData: Array<ITag> = [
+  {
+    id: 1,
+    tag: "DANCING",
+    image:
+      "https://www.rd.com/wp-content/uploads/2017/09/01-shutterstock_476340928-Irina-Bg-1024x683.jpg",
+    isSelected: false,
+  },
+  {
+    id: 2,
+    tag: "HIKING",
+    image:
+      "https://www.rd.com/wp-content/uploads/2017/09/01-shutterstock_476340928-Irina-Bg-1024x683.jpg",
+    isSelected: false,
+  },
+  {
+    id: 3,
+    tag: "SINGING",
+    image:
+      "https://www.rd.com/wp-content/uploads/2017/09/01-shutterstock_476340928-Irina-Bg-1024x683.jpg",
+    isSelected: false,
+  },
+  {
+    id: 4,
+    tag: "DANCING",
+    image:
+      "https://www.rd.com/wp-content/uploads/2017/09/01-shutterstock_476340928-Irina-Bg-1024x683.jpg",
+    isSelected: false,
+  },
+  {
+    id: 5,
+    tag: "BAKING",
+    image:
+      "https://www.rd.com/wp-content/uploads/2017/09/01-shutterstock_476340928-Irina-Bg-1024x683.jpg",
+    isSelected: false,
+  },
+  {
+    id: 6,
+    tag: "CROSSFIT",
+    image:
+      "https://www.rd.com/wp-content/uploads/2017/09/01-shutterstock_476340928-Irina-Bg-1024x683.jpg",
+    isSelected: false,
+  },
+  {
+    id: 7,
+    tag: "KITTENS",
+    image:
+      "https://www.rd.com/wp-content/uploads/2017/09/01-shutterstock_476340928-Irina-Bg-1024x683.jpg",
+    isSelected: false,
+  },
+  {
+    id: 8,
+    tag: "DANCING",
+    image:
+      "https://www.rd.com/wp-content/uploads/2017/09/01-shutterstock_476340928-Irina-Bg-1024x683.jpg",
+    isSelected: false,
+  },
+  {
+    id: 9,
+    tag: "WEIGHTS",
+    image:
+      "https://www.rd.com/wp-content/uploads/2017/09/01-shutterstock_476340928-Irina-Bg-1024x683.jpg",
+    isSelected: false,
+  },
+  {
+    id: 10,
+    tag: "BALLET",
+    image:
+      "https://www.rd.com/wp-content/uploads/2017/09/01-shutterstock_476340928-Irina-Bg-1024x683.jpg",
+    isSelected: false,
+  },
+  {
+    id: 11,
+    tag: "RUNNING",
+    image:
+      "https://www.rd.com/wp-content/uploads/2017/09/01-shutterstock_476340928-Irina-Bg-1024x683.jpg",
+    isSelected: false,
+  },
+];
 interface IProps {}
 interface IState {
   isBottomSheetVisible: boolean;
@@ -185,6 +275,9 @@ interface IState {
   loading: boolean; // user list loading
   isRefreshing: boolean; //for pull to refresh
   CommentModal: Array<IComment>;
+  taggedData: Array<ITag>;
+  isOneSelected: boolean;
+  isSelectTagModalVisible: boolean;
 }
 
 export const mapStateToProps = (state: any) => {
@@ -208,6 +301,9 @@ export class HomeScreen extends React.Component<IProps, IState> {
     loading: false, // user list loading
     isRefreshing: false, //for pull to refresh
     CommentModal: CommentModal,
+    taggedData: tagData,
+    isOneSelected: false,
+    isSelectTagModalVisible: false,
   };
   renderFooter = () => {
     //it will show indicator at the bottom of the list when data is loading otherwise it returns null
@@ -348,7 +444,9 @@ export class HomeScreen extends React.Component<IProps, IState> {
     // ];
     const childRef = React.createRef();
     //console.log(" Redux auth token ", AuthenticationService.getAccessToken());
-
+    const filterArr = this.state.taggedData.filter(
+      (item) => item.isSelected === true
+    );
     return (
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         <TouchableOpacity
@@ -369,10 +467,118 @@ export class HomeScreen extends React.Component<IProps, IState> {
         >
           <Text>CommentView</Text>
         </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => {
+            this.setState({ isSelectTagModalVisible: true });
+          }}
+        >
+          <Text>Select Tag</Text>
+        </TouchableOpacity>
 
         <ChallengePicker data={this.data}>
           <Text>More Expand</Text>
         </ChallengePicker>
+
+        <FlatList
+          horizontal={true}
+          data={filterArr}
+          showsHorizontalScrollIndicator={false}
+          ItemSeparatorComponent={() => (
+            <View style={{ paddingHorizontal: 5 }} />
+          )}
+          renderItem={({ index, item }) => (
+            <TagView
+              item={item}
+              onTagRemoveClick={() => {
+                const updatedTaggedData = this.state.taggedData;
+                const tempTaggedData = updatedTaggedData.map((tagItem) => {
+                  if (tagItem.id === item.id) {
+                    tagItem.isSelected = false;
+                  }
+                  return tagItem;
+                });
+
+                this.setState({
+                  taggedData: tempTaggedData,
+                });
+              }}
+            />
+          )}
+        />
+        <BottomSheetModal
+          maxHeight={viewport.height * 0.86}
+          isModalVisible={this.state.isSelectTagModalVisible}
+          dismiss={() => this.setState({ isSelectTagModalVisible: false })}
+        >
+          <ModalHeader
+            headerCenterTitle="Select Tags"
+            rightComponent={<View />}
+            containerStyle={[
+              styles.headerContainerStyle,
+              {
+                backgroundColor: colors.sheetBackground,
+              },
+            ]}
+            onRightIconPressed={() => {
+              this.setState({
+                isSelectTagModalVisible: false,
+              });
+            }}
+          />
+
+          <Text style={styles.titleStyle}>
+            Choose up to 10 tags to categorize your Challenge.
+          </Text>
+          <FlatGrid
+            horizontal={true}
+            style={styles.flatGridStyle}
+            showsHorizontalScrollIndicator={false}
+            spacing={20}
+            data={this.state.taggedData}
+            renderItem={({ index, item }) => (
+              <TagList
+                item={item}
+                onTagClick={() => {
+                  const updatedTaggedData = this.state.taggedData;
+
+                  updatedTaggedData[index].isSelected = !updatedTaggedData[
+                    index
+                  ].isSelected;
+                  var isOneChecked = false;
+                  for (var i = 0; i < updatedTaggedData.length; i++) {
+                    if (updatedTaggedData[i].isSelected === true) {
+                      isOneChecked = true;
+                      break;
+                    }
+                  }
+                  this.setState({
+                    taggedData: updatedTaggedData,
+                    isOneSelected: isOneChecked,
+                  });
+                }}
+              />
+            )}
+          />
+          <PrimaryButton
+            title={"Done"}
+            textStyles={{
+              color: this.state.isOneSelected ? colors.white : colors.grey9,
+            }}
+            onPress={() => {
+              this.setState({
+                isBottomSheetVisible: false,
+              });
+            }}
+            customStyles={{
+              backgroundColor: this.state.isOneSelected
+                ? colors.rizeBlue
+                : colors.veryLightPink,
+              borderRadius: 20,
+              alignSelf: "center",
+              marginBottom: 20,
+            }}
+          />
+        </BottomSheetModal>
 
         <BottomSheetModal
           maxHeight={viewport.height * 0.66}
@@ -420,10 +626,10 @@ export class HomeScreen extends React.Component<IProps, IState> {
                 placeholder={"Add a comment..."}
                 getFinalValue={() => {}}
               />
-              {/* <View style={styles.btnView}> */}
-              <Text style={styles.emojiIconStyle}>e</Text>
-              <Text style={styles.tagIconStyle}>@</Text>
-              {/* </View> */}
+              <View style={styles.btnView}>
+                <Text style={styles.emojiIconStyle}>e</Text>
+                <Text style={styles.tagIconStyle}>@</Text>
+              </View>
             </View>
           </View>
         </BottomSheetModal>
@@ -444,7 +650,7 @@ const styles = StyleSheet.create({
 
     justifyContent: "space-between",
     flexDirection: "row",
-    height: viewport.height * 0.03,
+    height: viewport.height * 0.01,
   },
   contentContainerStyle: {
     paddingVertical: viewport.height * 0.03,
@@ -483,4 +689,17 @@ const styles = StyleSheet.create({
     letterSpacing: 0.35,
     fontWeight: "300",
   },
+  flatGridStyle: { marginTop: 10, height: 450 },
+  titleStyle: {
+    paddingTop: 30,
+    paddingHorizontal: 20,
+    fontFamily: "OpenSans",
+    fontSize: 16,
+    fontWeight: "300",
+    fontStyle: "normal",
+    lineHeight: 22,
+    letterSpacing: 0.35,
+    color: colors.almostBlack,
+  },
+  doneBtnStyle: { borderRadius: 20, alignSelf: "center", marginBottom: 20 },
 });

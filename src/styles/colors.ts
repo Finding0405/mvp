@@ -95,6 +95,7 @@ export const colors = {
   eventBorderColor: "rgb(221,229,253)",
   grey6: "rgb(118, 118, 118)",
   grey8: "rgb(169,169,169)",
+  grey9: "rgb(169,167,167)",
   borderColor: "rgb(222,222,222)",
   ghostwhite: "rgb(240,240,247)",
   grey: "rgb(170,170,170)",
@@ -139,4 +140,7 @@ export const colors = {
   sheetBackground: "rgb(244,244,244)",
   almostBlack: "rgb(51, 51, 51)",
   black21: "rgb(46, 54, 56)",
+  rizeBlue: "rgb(95,148,248)",
+  veryLightPink: "rgb(238,235,235)",
+  tagColor: "rgb(118,116,116)",
 };
