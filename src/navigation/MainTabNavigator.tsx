@@ -1,21 +1,20 @@
-
-import React from 'react';
-import { RouteNames } from '@navigation/routes';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { createStackNavigator } from '@react-navigation/stack';
-import TabBarIcon from '@components/TabBarIcon';
+import React from "react";
+import { RouteNames } from "@navigation/routes";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { createStackNavigator } from "@react-navigation/stack";
+import TabBarIcon from "@components/TabBarIcon";
 
 // Screens
-import HomeScreen from '@screens/HomeScreen';
-import ViewProfileScreen from '@screens/ViewProfileScreen';
-import AddVideoScreen from '@screens/AddVideoScreen';
-import ChallengesScreen from '@screens/ChallengesScreen';
-import AllUserActivitiesScreen from '@screens/AllUserActivitiesScreen';
+import HomeScreen from "@screens/HomeScreen";
+import ViewProfileScreen from "@screens/ViewProfileScreen";
+import AddVideoScreen from "@screens/AddVideoScreen";
+import ChallengesScreen from "@screens/ChallengesScreen";
+import AllUserActivitiesScreen from "@screens/AllUserActivitiesScreen";
+import DummyTest from "@screens/DummyTest";
 
-
-import Colors from '@constants/Colors';
-import { colors } from '@styles/colors';
-import { viewport } from '@styles/viewport';
+import Colors from "@constants/Colors";
+import { colors } from "@styles/colors";
+import { viewport } from "@styles/viewport";
 const SCREEN_HEIGHT = viewport.height;
 
 const Stack = createStackNavigator();
@@ -23,12 +22,16 @@ const Tab = createBottomTabNavigator();
 
 const HomeStack = () => {
   return (
-    <Stack.Navigator >
-      <Stack.Screen name={RouteNames.home} component={HomeScreen} />
+    <Stack.Navigator
+      screenOptions={{
+        headerShown: false
+      }}
+    >
+      {/* <Stack.Screen name={RouteNames.home} component={HomeScreen} /> */}
+      <Stack.Screen name={RouteNames.home} component={DummyTest} />
     </Stack.Navigator>
   );
-}
-
+};
 
 const ChallengesStack = () => {
   return (
@@ -36,8 +39,7 @@ const ChallengesStack = () => {
       <Stack.Screen name={RouteNames.challenges} component={ChallengesScreen} />
     </Stack.Navigator>
   );
-}
-
+};
 
 const AddVideoStack = () => {
   return (
@@ -45,74 +47,86 @@ const AddVideoStack = () => {
       <Stack.Screen name={RouteNames.addVideo} component={AddVideoScreen} />
     </Stack.Navigator>
   );
-}
-
+};
 
 const UserActivitiesStack = () => {
   return (
     <Stack.Navigator>
-      <Stack.Screen name={RouteNames.viewAllUserActivities} component={AllUserActivitiesScreen} />
+      <Stack.Screen
+        name={RouteNames.viewAllUserActivities}
+        component={AllUserActivitiesScreen}
+      />
     </Stack.Navigator>
   );
-}
-
+};
 
 const ProfileStack = () => {
   return (
     <Stack.Navigator>
-      <Stack.Screen name={RouteNames.viewProfile} component={ViewProfileScreen} />
+      <Stack.Screen
+        name={RouteNames.viewProfile}
+        component={ViewProfileScreen}
+      />
     </Stack.Navigator>
   );
-}
-
-
+};
 
 const bottomTabNavigatorConfig = {
-  screenOptions: ({route}) => getScreenOptions(route),
+  screenOptions: ({ route }) => getScreenOptions(route),
   tabBarOptions: {
     activeTintColor: Colors.tabIconSelected,
     inactiveTintColor: Colors.tabIconDefault,
-    safeAreaInset: {bottom: 'always', top: 'never'},
+    safeAreaInset: { bottom: "always", top: "never" },
     style: {
       paddingTop: SCREEN_HEIGHT * 0.01,
       backgroundColor: colors.white,
       height: SCREEN_HEIGHT * 0.1,
-      borderTopWidth: 1,
+      borderTopWidth: 1
     },
     labelStyle: {
       paddingBottom: SCREEN_HEIGHT * 0.015,
       fontSize: 12,
-      fontFamily: 'OpenSans-Semibold',
-    },
-  },
+      fontFamily: "OpenSans-Semibold"
+    }
+  }
 };
 
 const getScreenOptions = (route: any) => {
   const options: any = {
-    headerShown: false,
+    headerShown: false
   };
 
   switch (route.name) {
     case RouteNames.homeTab:
-      options.tabBarLabel = 'Home';
+      options.tabBarLabel = "Home";
       // options.title = 'home1';
-      options.tabBarIcon = ({focused}) => <TabBarIcon  name="home-outline" focused={focused} />
+      options.tabBarIcon = ({ focused }) => (
+        <TabBarIcon name="home-outline" focused={focused} />
+      );
       break;
     case RouteNames.challengesTab:
-      options.tabBarLabel = 'Challenges';
-      options.tabBarIcon = ({focused}) => <TabBarIcon  name="podium-outline" focused={focused} />
+      options.tabBarLabel = "Challenges";
+      options.tabBarIcon = ({ focused }) => (
+        <TabBarIcon name="podium-outline" focused={focused} />
+      );
       break;
     case RouteNames.addVideoTab:
-      options.tabBarLabel = 'Add Video';
-      options.tabBarIcon = ({focused}) => <TabBarIcon  name="add-circle-outline" focused={focused} />
+      options.tabBarLabel = "Add Video";
+      options.tabBarIcon = ({ focused }) => (
+        <TabBarIcon name="add-circle-outline" focused={focused} />
+      );
       break;
     case RouteNames.allUserActivityTab:
-      options.tabBarLabel = 'Activities';
-      options.tabBarIcon = ({focused}) => <TabBarIcon  name="flash-outline" focused={focused} />
+      options.tabBarLabel = "Activities";
+      options.tabBarIcon = ({ focused }) => (
+        <TabBarIcon name="flash-outline" focused={focused} />
+      );
       break;
     case RouteNames.profileTab:
-      options.tabBarLabel = 'Profile';
-      options.tabBarIcon = ({focused}) => <TabBarIcon  name="person-outline" focused={focused} />
+      options.tabBarLabel = "Profile";
+      options.tabBarIcon = ({ focused }) => (
+        <TabBarIcon name="person-outline" focused={focused} />
+      );
       break;
 
     default:
@@ -122,40 +136,36 @@ const getScreenOptions = (route: any) => {
   console.log("Screen options ", options);
 
   return options;
-
-}
-
-
+};
 
 export default () => {
   return (
-    <Tab.Navigator  {...bottomTabNavigatorConfig}
-                    >
-      <Tab.Screen name={RouteNames.homeTab} 
-                  component={HomeStack}
-                  options={{    
-                  }}
-                  />
-      <Tab.Screen name={RouteNames.challengesTab} 
-                  component={ChallengesStack}
-                  options={{
-                  }}
-                  />  
-      <Tab.Screen name={RouteNames.addVideoTab} 
-                  component={AddVideoStack}
-                  options={{
-                  }}
-                  />  
-      <Tab.Screen name={RouteNames.allUserActivityTab} 
-                  component={UserActivitiesStack}
-                  options={{
-                  }}
-                  />  
-      <Tab.Screen name={RouteNames.profileTab} 
-                  component={ProfileStack}
-                  options={{
-                  }}
-                  />  
+    <Tab.Navigator {...bottomTabNavigatorConfig}>
+      <Tab.Screen
+        name={RouteNames.homeTab}
+        component={HomeStack}
+        options={{}}
+      />
+      <Tab.Screen
+        name={RouteNames.challengesTab}
+        component={ChallengesStack}
+        options={{}}
+      />
+      <Tab.Screen
+        name={RouteNames.addVideoTab}
+        component={AddVideoStack}
+        options={{}}
+      />
+      <Tab.Screen
+        name={RouteNames.allUserActivityTab}
+        component={UserActivitiesStack}
+        options={{}}
+      />
+      <Tab.Screen
+        name={RouteNames.profileTab}
+        component={ProfileStack}
+        options={{}}
+      />
     </Tab.Navigator>
   );
-}
+};
