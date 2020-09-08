@@ -20,6 +20,7 @@ const TextAreaInput = (props: IProps) => {
   return (
     <Input
       {...rest}
+      multiline={true}
       containerStyle={[styles.defaultStyle, containerStyle]}
       inputContainerStyle={[
         styles.defaultInputContainerStyle,
