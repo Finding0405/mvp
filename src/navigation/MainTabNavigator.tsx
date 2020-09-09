@@ -18,6 +18,7 @@ import { viewport } from "@styles/viewport";
 import { CreateChallengeScreen } from "@screens/CreateChallengeScreen";
 import { ViewChallengeScreen } from "@screens/ViewChallengeScreen";
 
+import LeaderboardScreen from "@screens/LeaderboardScreen";
 const SCREEN_HEIGHT = viewport.height;
 
 const Stack = createStackNavigator();
@@ -31,7 +32,7 @@ const HomeStack = () => {
       }}
     >
       <Stack.Screen name={RouteNames.home} component={HomeScreen} />
-      {/* <Stack.Screen name={RouteNames.home} component={DummyTest} /> */}
+      {/* <Stack.Screen name={RouteNames.home} component={LeaderboardScreen} /> */}
     </Stack.Navigator>
   );
 };
