@@ -31,8 +31,8 @@ const HomeStack = () => {
         headerShown: false,
       }}
     >
-      <Stack.Screen name={RouteNames.home} component={HomeScreen} />
-      {/* <Stack.Screen name={RouteNames.home} component={LeaderboardScreen} /> */}
+      {/* <Stack.Screen name={RouteNames.home} component={HomeScreen} /> */}
+      <Stack.Screen name={RouteNames.home} component={LeaderboardScreen} />
     </Stack.Navigator>
   );
 };

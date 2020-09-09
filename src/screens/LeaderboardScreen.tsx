@@ -21,33 +21,18 @@ import { ChallengeRepository } from "@repositories/Challenge";
 import { ProfileRepository } from "@repositories/profile";
 
 import { ModalHeader, ScreenHeader } from "@components/headers";
-
-import CommentList from "@components/listItems/CommentList";
-
-import ChallengePicker from "@components/modals/ChallengePickerModal";
-
-import { PrimaryTextInput } from "@components/textInputs";
-import { openShareModal } from "@utils/ShareUtil";
-import Colors from "@constants/Colors";
-import { BottomSheetModal } from "@components/modals";
-import TagList from "@components/listItems/TagList";
-import PrimaryButton from "@components/form/PrimaryButton";
-import TagView from "@components/listItems/TagView";
-import { PAGE_SIZE } from "@constants/config";
-import { videoModal } from "@mocks/VideoModal";
-import { commentModal, IComment, loadMoreList } from "@mocks/CommentModal";
-import { tagModal, ITag } from "@mocks/TagModal";
 import { SafeAreaView } from "react-navigation";
 import LeaderboardListItem from "@components/leaderboarditem/LeaderboardListItem";
 import { ILeaderboardItem, leaderBoardModel } from "@mocks/LeaderBoardModel";
 import Switch from "@components/switch/switch";
+import LeaderboardSingleItemView from "@components/leaderboarditem/LeaderboardSingleItemView";
 
 interface IProps { }
 interface IState {
     loading: boolean; // user list loading
     isRefreshing: boolean; //for pull to refresh
     leaderboardItemList: Array<ILeaderboardItem>,
-    selectedListType: single
+    isCardView: boolean
 }
 
 export const mapStateToProps = (state: any) => {
@@ -64,7 +49,7 @@ export class LeaderboardScreen extends React.Component<IProps, IState> {
         loading: false, // user list loading
         isRefreshing: false, //for pull to refresh
         leaderboardItemList: leaderBoardModel,
-        selectedListType: "single"
+        isCardView: true
     };
 
     onRefresh = () => {
@@ -95,7 +80,7 @@ export class LeaderboardScreen extends React.Component<IProps, IState> {
     };
 
     separator = () => {
-        return <View style={styles.itemSepatorStyle} />
+        return <View style={[styles.itemSepatorStyle, { height: this.state.isCardView ? 0 : 1 }]} />
     }
 
     headerComponent = () => {
@@ -110,9 +95,37 @@ export class LeaderboardScreen extends React.Component<IProps, IState> {
 
     onListTypeChange = (value) => {
         this.setState({
-            selectedListType: value
+            isCardView: value
         })
     }
+
+    renderListItem = ({ item, index }) =>
+        this.state.isCardView ?
+            <LeaderboardSingleItemView
+                id={item.id}
+                rank={item.rank}
+                profileUrl={item.profileUrl}
+                userName={item.userName}
+                commentsCount={item.commentsCount}
+                viewsCount={item.viewsCount}
+                votesCount={item.votesCount}
+                backgroundImageUrl={item.profileUrl}
+
+            /> :
+            <LeaderboardListItem
+                id={item.id}
+                rank={item.rank}
+                profileUrl={item.profileUrl}
+                userName={item.userName}
+                commentsCount={item.commentsCount}
+                viewsCount={item.viewsCount}
+                votesCount={item.votesCount}
+                onPress={() => {
+
+                }}
+            />
+
+
     public render() {
 
         return (
@@ -131,7 +144,7 @@ export class LeaderboardScreen extends React.Component<IProps, IState> {
                         onChange={this.onListTypeChange} />
                 </View>
                 {
-                    this.state.selectedListType === 'single' && this.headerComponent()
+                    !this.state.isCardView && this.headerComponent()
                 }
                 <FlatList
                     data={this.state.leaderboardItemList}
@@ -144,21 +157,7 @@ export class LeaderboardScreen extends React.Component<IProps, IState> {
                     contentContainerStyle={styles.contentContainerStyle}
                     ItemSeparatorComponent={this.separator}
                     onEndReached={this.handleLoadMore}
-                    renderItem={({ item, index }) =>
-                        <LeaderboardListItem
-                            id={item.id}
-                            rank={item.rank}
-                            profileUrl={item.profileUrl}
-                            userName={item.userName}
-                            commentsCount={item.commentsCount}
-                            viewsCount={item.viewsCount}
-                            votesCount={item.votesCount}
-                            onPress={() => {
-
-                            }}
-                        />
-
-                    }
+                    renderItem={this.renderListItem}
                     keyExtractor={this.keyExtractor}
                 />
 
@@ -180,8 +179,8 @@ const styles = StyleSheet.create({
     tagSwitch: {
         flexDirection: 'row',
         justifyContent: 'space-between',
-        padding: 10,
-        alignItems:'center'
+        padding: viewport.width*0.05,
+        alignItems: 'center'
     },
     contentContainerStyle: {
 
@@ -207,7 +206,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: viewport.width * 0.05,
         paddingVertical: 10
     },
-    tagTextStyle:{
+    tagTextStyle: {
         fontFamily: "OpenSans",
         fontSize: fontSizes.f7,
         fontWeight: "normal",
