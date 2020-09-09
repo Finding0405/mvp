@@ -17,6 +17,7 @@ import { colors } from "@styles/colors";
 import { viewport } from "@styles/viewport";
 import { CreateChallengeScreen } from "@screens/CreateChallengeScreen";
 import { ViewChallengeScreen } from "@screens/ViewChallengeScreen";
+import { ChallengeDummyScreen } from "@screens/ChallengeDummyScreen";
 
 import LeaderboardScreen from "@screens/LeaderboardScreen";
 const SCREEN_HEIGHT = viewport.height;

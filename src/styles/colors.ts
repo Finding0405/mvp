@@ -144,5 +144,6 @@ export const colors = {
   veryLightPink: "rgb(238,235,235)",
   tagColor: "rgb(118,116,116)",
   placeholderBackground: "rgba(0,0,0,0.4)",
-  offWhiteBG:"rgb(246,247,249)"
+  offWhiteBG: "rgb(246,247,249)",
+  countColor: "rgb(46,54,56)",
 };
