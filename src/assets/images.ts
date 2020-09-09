@@ -12,13 +12,8 @@
 //   // registerLogo: require('./img/register_logo.png'),
 // };
 
-
 // export default images;
-export const coinLogo = require('./img/coin/coin.png');
-export const addIcon = require('./img/add/add.png');
-export const editIcon = require('./img/edit/edit.png');
-export const googleLogo = require('./img/new/google.png');
-
-import Clock from './img/clock_coral.svg'
-
-export { Clock}
+export const coinLogo = require("./img/coin/coin.png");
+export const addIcon = require("./img/add/add.png");
+export const editIcon = require("./img/edit/edit.png");
+export const googleLogo = require("./img/new/google.png");
