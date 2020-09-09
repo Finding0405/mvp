@@ -42,7 +42,7 @@ export class ViewChallengeScreen extends React.Component<IProps, IState> {
 
   public render() {
     return (
-      <View style={styles.container} showsVerticalScrollIndicator={false}>
+      <View style={styles.container}>
         <StatusBar hidden />
         <ScreenHeader headerCenterTitle={"#Crossfit"} />
         <View style={styles.header}>
