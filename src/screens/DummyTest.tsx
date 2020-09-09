@@ -11,6 +11,7 @@ import {
   Image,
   Button,
   StatusBar,
+  Alert,
 } from "react-native";
 import { FlatGrid } from "react-native-super-grid";
 import { connect } from "react-redux";
@@ -154,6 +155,94 @@ export class HomeScreen extends React.Component<IProps, IState> {
         }),
     },
   ];
+
+  joinChallengeClick = () => {
+    Alert.alert("join");
+  };
+  shareChallengeClick = () => {
+    Alert.alert("share");
+  };
+  reportChallengeClick = () => {
+    Alert.alert("report");
+  };
+  createVideoClick = () => {
+    Alert.alert("create");
+  };
+  uploadVideoClick = () => {
+    Alert.alert("upload");
+  };
+  leaveChallengeClick = () => {
+    Alert.alert("leave");
+  };
+  editChallengeClick = () => {
+    Alert.alert("edit");
+  };
+  deleteChallengeClick = () => {
+    Alert.alert("delete");
+  };
+
+  visitor = [
+    {
+      key: 1,
+      label: "Join Challenge",
+      onPressHandler: this.joinChallengeClick,
+    },
+    {
+      key: 2,
+      label: "Share Challenge",
+      onPressHandler: this.shareChallengeClick,
+    },
+    {
+      key: 3,
+      label: "Report Challenge",
+      onPressHandler: this.reportChallengeClick,
+    },
+  ];
+
+  participant = [
+    {
+      key: 1,
+      label: "Create Video",
+      onPressHandler: this.createVideoClick,
+    },
+    {
+      key: 2,
+      label: "Upload Video",
+      onPressHandler: this.uploadVideoClick,
+    },
+    {
+      key: 3,
+      label: "Share Challenge",
+      onPressHandler: this.shareChallengeClick,
+    },
+    {
+      key: 4,
+      label: " Leave Challenge",
+      onPressHandler: this.leaveChallengeClick,
+    },
+  ];
+  creator = [
+    {
+      key: 1,
+      label: "Edit Challenge",
+      onPressHandler: this.editChallengeClick,
+    },
+    {
+      key: 2,
+      label: "Create Video",
+      onPressHandler: this.createVideoClick,
+    },
+    {
+      key: 3,
+      label: "Upload Video",
+      onPressHandler: this.uploadVideoClick,
+    },
+    {
+      key: 4,
+      label: "Delete Challenge",
+      onPressHandler: this.deleteChallengeClick,
+    },
+  ];
   public render() {
     console.log(" Redux auth token ", AuthenticationService.getAccessToken());
 
@@ -186,6 +275,20 @@ export class HomeScreen extends React.Component<IProps, IState> {
     );
 
     return (
+      <View style={{ marginTop: 40, alignSelf: "center" }}>
+        <OptionsPicker data={this.data}>
+          <Text>More Expand</Text>
+        </OptionsPicker>
+        <OptionsPicker data={this.visitor}>
+          <Text>Visitors</Text>
+        </OptionsPicker>
+        <OptionsPicker data={this.participant}>
+          <Text>participant</Text>
+        </OptionsPicker>
+        <OptionsPicker data={this.creator}>
+          <Text>Creator</Text>
+        </OptionsPicker>
+      </View>
       // <View>
       //   <OptionsPicker data={this.data}>
       //     <Text>More Expand</Text>
@@ -373,44 +476,44 @@ export class HomeScreen extends React.Component<IProps, IState> {
       //     </View>
       //   </BottomSheetModal>
       // </ScrollView>
-      <ViewPager
-        style={styles.viewPager}
-        overScrollMode={"auto"}
-        initialPage={0}
-        orientation={"vertical"}
-        onPageSelected={this.onPageSelected}
-      >
-        <StatusBar translucent />
-        {videoModal.map((item, index) => {
-          return (
-            <View key={index} style={styles.container}>
-              <ViewVideoComponents
-                isPlay={this.state.selectedIndex === index ? true : false}
-                videoUrl={item.videoUrl}
-                posterImage={item.posterImage}
-                userName={item.userName}
-                commentCount={item.commentCount}
-                playCount={item.playCount}
-                voteCount={item.voteCount}
-                profileUrl={item.profileUrl}
-                onCommentCountClick={() => {
-                  console.log("onCommentClick");
-                }}
-                onPlayCountClick={() => {
-                  console.log("onPlayCount");
-                }}
-                onVoteCountClick={() => {
-                  console.log("onVoteCount");
-                }}
-                onProfileClick={() => {
-                  console.log("onProfileClick");
-                }}
-                onVideoEnd={() => {}}
-              />
-            </View>
-          );
-        })}
-      </ViewPager>
+      // <ViewPager
+      //   style={styles.viewPager}
+      //   overScrollMode={"auto"}
+      //   initialPage={0}
+      //   orientation={"vertical"}
+      //   onPageSelected={this.onPageSelected}
+      // >
+      //   <StatusBar translucent />
+      //   {videoModal.map((item, index) => {
+      //     return (
+      //       <View key={index} style={styles.container}>
+      //         <ViewVideoComponents
+      //           isPlay={this.state.selectedIndex === index ? true : false}
+      //           videoUrl={item.videoUrl}
+      //           posterImage={item.posterImage}
+      //           userName={item.userName}
+      //           commentCount={item.commentCount}
+      //           playCount={item.playCount}
+      //           voteCount={item.voteCount}
+      //           profileUrl={item.profileUrl}
+      //           onCommentCountClick={() => {
+      //             console.log("onCommentClick");
+      //           }}
+      //           onPlayCountClick={() => {
+      //             console.log("onPlayCount");
+      //           }}
+      //           onVoteCountClick={() => {
+      //             console.log("onVoteCount");
+      //           }}
+      //           onProfileClick={() => {
+      //             console.log("onProfileClick");
+      //           }}
+      //           onVideoEnd={() => {}}
+      //         />
+      //       </View>
+      //     );
+      //   })}
+      // </ViewPager>
       // <DatePicker isVisible={true} onChange={onChange} />
     );
   }
