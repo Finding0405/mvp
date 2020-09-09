@@ -5,5 +5,6 @@
 
 import { CommonImage } from "./CommonImage";
 import { VideoImage } from "./VideoImage";
+import { ChallengeIcon } from "./ChallengeIcon";
 
-export { CommonImage, VideoImage };
+export { CommonImage, VideoImage, ChallengeIcon };
