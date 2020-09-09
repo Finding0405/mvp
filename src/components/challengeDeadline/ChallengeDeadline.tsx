@@ -1,19 +1,23 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { viewport, colors, fontSizes } from '@styles/theme';
-import { getDateDifference, getTimeDifference, getDateFormat } from '@utils/DateTimeUtil';
+import { getDateDifference, getTimeDifference, getDateFormat, getTimestampToDate } from '@utils/DateTimeUtil';
 import Icon from "react-native-vector-icons/Ionicons";
+import CountDown from 'react-native-countdown-component';
 
 interface IProps {
-    deadlineTime: number
+    deadlineTime: number,
+    onFinish: () => void,
+    digitStyle?: object,
+    digitTxtStyle?: object,
+    timeLabelStyle?: object,
+    separatorStyle?: object
 }
 
 export default function ChallengeDeadline(props: IProps): React.ReactElement {
-    var now = "09/08/2020 03:30:00";
-    var then = "09/08/2020 05:20:30";
-    //use this method to convert 24 hr date format
-    // getDateFormat()
-    const { deadlineTime } = props
+    const { deadlineTime, onFinish, digitStyle, digitTxtStyle, timeLabelStyle, separatorStyle } = props
+    var now = getDateFormat(new Date)
+    var then = getTimestampToDate(deadlineTime);
     var dateDiffrent = getDateDifference(now, then)
     var displayTime = ''
     var isTimeView = false;
@@ -30,13 +34,12 @@ export default function ChallengeDeadline(props: IProps): React.ReactElement {
             }
         } else {
             isTimeView = true;
-            displayTime = getTimeDifference(then)
+            displayTime = getTimeDifference(now, then)
         }
     }
 
     return <View>
         <View style={styles.counterStyle}>
-            {/* <CommonImage source={googleLogo} containerStyle={{ width: 22, height: 22 }} /> */}
             {isTimeView ?
                 <Icon
                     name={"close-outline"}
@@ -48,14 +51,26 @@ export default function ChallengeDeadline(props: IProps): React.ReactElement {
                     size={24}
                     color={colors.black}
                 />}
-            <Text style={styles.textStyle}>{displayTime}</Text>
+            {!isTimeView ? <Text style={styles.textStyle}>{displayTime}</Text> :
+                <CountDown
+                    size={15}
+                    until={parseInt(displayTime)}
+                    onFinish={() => { onFinish }}
+                    digitStyle={{ ...styles.digitStyle, ...digitStyle }}
+                    digitTxtStyle={{ ...styles.digitTxtStyle, ...digitTxtStyle }}
+                    timeLabelStyle={{ ...timeLabelStyle, ...timeLabelStyle }}
+                    separatorStyle={{ ...styles.separatorStyle, ...separatorStyle }}
+                    timeToShow={['H', 'M']}
+                    timeLabels={{ m: null, s: null }}
+                    showSeparator
+                />}
         </View>
     </View>
 
 }
 
 const styles = StyleSheet.create({
-   counterStyle: {
+    counterStyle: {
         flexDirection: 'row',
         alignItems: 'center'
     },
@@ -67,5 +82,17 @@ const styles = StyleSheet.create({
         fontStyle: "normal",
         letterSpacing: 0.44,
         color: colors.black
+    },
+    separatorStyle: {
+        color: colors.gray, padding: 0
+    },
+    timeLabelStyle: {
+        color: colors.black
+    },
+    digitTxtStyle: {
+        color: colors.coral, padding: 0
+    },
+    digitStyle: {
+        backgroundColor: colors.offWhiteBG
     }
 });
