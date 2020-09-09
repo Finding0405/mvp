@@ -20,7 +20,7 @@ interface IProps1 {
   children: any;
 }
 
-const ChallengePicker = (props: IProps1) => {
+const OptionsPicker = (props: IProps1) => {
   const { data, children } = props;
 
   return (
@@ -51,7 +51,7 @@ const ChallengePicker = (props: IProps1) => {
   );
 };
 
-export default ChallengePicker;
+export default OptionsPicker;
 const styles = StyleSheet.create({
   optionTextStyle: {
     fontFamily: "OpenSans",

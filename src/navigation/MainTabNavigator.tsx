@@ -25,7 +25,7 @@ const HomeStack = () => {
   return (
     <Stack.Navigator
       screenOptions={{
-        headerShown: false
+        headerShown: false,
       }}
     >
       <Stack.Screen name={RouteNames.home} component={HomeScreen} />
@@ -85,7 +85,7 @@ const bottomTabNavigatorConfig = {
       paddingTop: SCREEN_HEIGHT * 0.01,
       backgroundColor: colors.white,
       height: SCREEN_HEIGHT * 0.1,
-      borderTopWidth: 1
+      borderTopWidth: 1,
     },
     labelStyle: {
       paddingBottom: SCREEN_HEIGHT * 0.015,
@@ -97,7 +97,7 @@ const bottomTabNavigatorConfig = {
 
 const getScreenOptions = (route: any) => {
   const options: any = {
-    headerShown: false
+    headerShown: false,
   };
 
   switch (route.name) {

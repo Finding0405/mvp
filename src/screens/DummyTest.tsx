@@ -24,7 +24,7 @@ import { ModalHeader } from "@components/headers";
 
 import CommentList from "@components/listItems/CommentList";
 
-import ChallengePicker from "@components/modals/ChallengePickerModal";
+import OptionsPicker from "@components/modals/OptionsPickerModal";
 
 import { PrimaryTextInput } from "@components/textInputs";
 import { openShareModal } from "@utils/ShareUtil";
@@ -171,7 +171,7 @@ export class HomeScreen extends React.Component<IProps, IState> {
     //   {
     //     key: index++,
     //     label: "Share Challenge",
-    //     onPressHandler: () => console.log("Share Challenge"),
+    //     onPressHandler: onShareClick,
     //   },
     //   {
     //     key: index++,
@@ -185,11 +185,13 @@ export class HomeScreen extends React.Component<IProps, IState> {
       (item) => item.isSelected === true
     );
 
-    const onChange = (date) => {
-      console.log("Date" + date);
-    };
     return (
-      // <ScrollView showsVerticalScrollIndicator={false}>
+      // <View>
+      //   <OptionsPicker data={this.data}>
+      //     <Text>More Expand</Text>
+      //   </OptionsPicker>
+      // </View>
+      //<ScrollView showsVerticalScrollIndicator={false}>
       //   <TouchableOpacity
       //     onPress={() => {
       //       openShareModal({
@@ -215,10 +217,6 @@ export class HomeScreen extends React.Component<IProps, IState> {
       //   >
       //     <Text>Select Tag</Text>
       //   </TouchableOpacity>
-
-      //   <ChallengePicker data={this.data}>
-      //     <Text>More Expand</Text>
-      //   </ChallengePicker>
 
       //   <FlatList
       //     horizontal={true}

@@ -1,25 +1,23 @@
 import React from "react";
-import {
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  View,
-  Text,
-  Image,
-} from "react-native";
+import { ScrollView, StyleSheet, View, Text } from "react-native";
 import { connect } from "react-redux";
 import ImagePicker from "react-native-image-picker";
 import { colors, viewport } from "@styles/theme";
 import { ModalHeader } from "@components/headers";
-import { TouchableOpacity } from "react-native-gesture-handler";
+import { TouchableOpacity, FlatList } from "react-native-gesture-handler";
 import { ImageView } from "@components/images/ImageView";
 import { Avatar } from "react-native-elements";
 import { BottomSheetModal } from "@components/modals";
 import { Logger } from "@utils/Logger";
+import { ChallengeModeModal } from "@mocks/ChallengeModeModal";
+import ChallengeModeList from "@components/listItems/ChallengeModeList";
+import { getInitials } from "@utils/InitialsUtils";
 interface IProps {}
 interface IState {
   avatarSource: any;
   isBottomSheetVisible: boolean;
+  ChallengeModeModal?: any[];
+  selectedItem?: any;
 }
 
 export const mapStateToProps = (state: any) => {
@@ -34,6 +32,22 @@ export class ChallengesScreen extends React.Component<IProps, IState> {
   state = {
     avatarSource: "",
     isBottomSheetVisible: false,
+    ChallengeModeModal: ChallengeModeModal,
+    selectedItem: ChallengeModeModal[0],
+  };
+  selectedMode = (item: any) => {
+    this.setState({
+      selectedItem: item,
+      isBottomSheetVisible: false,
+    });
+  };
+  onCloseSheet = () => {
+    this.setState({
+      isBottomSheetVisible: false,
+    });
+  };
+  onOpenSheet = () => {
+    this.setState({ isBottomSheetVisible: true });
   };
   selectFile() {
     var options = {
@@ -46,8 +60,6 @@ export class ChallengesScreen extends React.Component<IProps, IState> {
     };
 
     ImagePicker.showImagePicker(options, (res) => {
-      Logger.log("Response = ", res);
-
       if (res.didCancel) {
         Logger.log("User cancelled image picker");
       } else if (res.error) {
@@ -71,27 +83,54 @@ export class ChallengesScreen extends React.Component<IProps, IState> {
           }}
           rightComponent={<View />}
         />
-        <View style={{ paddingHorizontal: 10 }}>
-          <Text
-            style={{
-              fontSize: 20,
-              fontWeight: "300",
-              fontStyle: "normal",
-              letterSpacing: 0.44,
-              color: colors.black,
-              paddingTop: 30,
-              paddingBottom: 20,
-            }}
-          >
-            Challenge Icon
-          </Text>
+        <View style={styles.horizontalView}>
+          <Text style={styles.challengeIconView}>Challenge Icon</Text>
 
           <ImageView
             imageLink={this.state.avatarSource}
-            imageTitle={"PS"}
+            imageTitle={getInitials("Pooja Soni")}
             showInitials={true}
             onImagePicked={() => this.selectFile()}
           />
+          <View style={styles.challengeModeView}>
+            <Text style={styles.challengeModeTextView}>Challenge Mode</Text>
+            <TouchableOpacity onPress={this.onOpenSheet}>
+              <Text style={styles.selectedModeView}>
+                {this.state.selectedItem.title}
+              </Text>
+            </TouchableOpacity>
+          </View>
+          <BottomSheetModal
+            maxHeight={viewport.height * 0.86}
+            isModalVisible={this.state.isBottomSheetVisible}
+            dismiss={this.onCloseSheet}
+          >
+            <ModalHeader
+              headerCenterTitle="Challenge Mode"
+              leftComponent={<View />}
+              containerStyle={[
+                styles.headerContainerStyle,
+                {
+                  backgroundColor: colors.sheetBackground,
+                },
+              ]}
+              onRightIconPressed={this.onCloseSheet}
+            />
+            <View style={styles.dividerView}></View>
+            <FlatList
+              data={ChallengeModeModal}
+              contentContainerStyle={styles.contentContainerStyle}
+              renderItem={({ index, item }) => (
+                <ChallengeModeList
+                  item={item}
+                  isSelected={
+                    item.id === this.state.selectedItem.id ? true : false
+                  }
+                  onModeClick={this.selectedMode}
+                />
+              )}
+            />
+          </BottomSheetModal>
         </View>
       </ScrollView>
     );
@@ -105,4 +144,44 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.backgroundGray,
   },
+  headerContainerStyle: {
+    height: viewport.height * 0.08,
+  },
+  dividerView: {
+    height: 2,
+    borderStyle: "solid",
+    borderWidth: 1,
+    borderColor: colors.gray,
+  },
+  challengeModeView: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingVertical: 20,
+  },
+  challengeModeTextView: {
+    fontFamily: "OpenSans",
+    fontSize: 20,
+    fontWeight: "300",
+    fontStyle: "normal",
+    letterSpacing: 0.44,
+  },
+  selectedModeView: {
+    fontSize: 16,
+    fontWeight: "normal",
+    fontStyle: "normal",
+    letterSpacing: 0.35,
+    textAlign: "center",
+    color: colors.rizeBlue,
+  },
+  contentContainerStyle: { paddingBottom: 40 },
+  challengeIconView: {
+    fontSize: 20,
+    fontWeight: "300",
+    fontStyle: "normal",
+    letterSpacing: 0.44,
+    color: colors.black,
+    paddingTop: 30,
+    paddingBottom: 20,
+  },
+  horizontalView: { paddingHorizontal: 10 },
 });

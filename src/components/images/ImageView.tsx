@@ -2,6 +2,8 @@ import React from "react";
 import { StyleSheet, TouchableOpacity, Text, View } from "react-native";
 import { Image, ImageProps, Avatar, AvatarProps } from "react-native-elements";
 import { colors } from "@styles/colors";
+import { editIcon } from "@assets/images";
+import { AddEditIcon } from "@components/addediticon";
 
 interface IProps extends AvatarProps {
   imageLink?: any;
@@ -9,7 +11,7 @@ interface IProps extends AvatarProps {
   showInitials?: boolean;
   onImagePicked: () => void;
 }
-
+//ChallengeIcon
 export const ImageView = (props: IProps) => {
   const { imageLink, onImagePicked, imageTitle, showInitials } = props;
 
@@ -27,7 +29,11 @@ export const ImageView = (props: IProps) => {
       />
 
       <View style={styles.iconView}>
-        <Text style={{ alignSelf: "center" }}>e</Text>
+        <AddEditIcon
+          isAdd={imageLink.uri === undefined ? true : false}
+          onAddPress={() => {}}
+          onEditPress={() => {}}
+        />
       </View>
     </TouchableOpacity>
   );

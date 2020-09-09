@@ -26,7 +26,6 @@ const AddEditIcon = (props: IProps) => {
         </TouchableOpacity>
       ) : (
         <TouchableOpacity onPress={onEditPress}>
-          {" "}
           <CommonImage
             source={editIcon}
             containerStyle={{ width: 25, height: 25 }}
