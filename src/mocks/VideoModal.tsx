@@ -1,4 +1,4 @@
-interface IVideo {
+export interface IVideo {
   videoUrl: string;
   posterImage: string;
   userName: string;

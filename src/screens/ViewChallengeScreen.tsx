@@ -20,11 +20,14 @@ import EmptyList from "../components/emptyList/EmptyList";
 import ImgPlaceHolder from "../assets/img/PodiumIcon.svg";
 import Comments from "../assets/img/company.svg";
 import VideoItem from "../components/listItems/VideoItem";
-import { videoModal } from "@mocks/VideoModal";
+import { videoModal, IVideo } from "@mocks/VideoModal";
 
 interface IProps {}
 interface IState {
   imgURL: String;
+  loading: boolean; // user list loading
+  isRefreshing: boolean; //for pull to refresh
+  videoData: Array<IVideo>;
 }
 
 export const mapStateToProps = (state: any) => {
@@ -38,7 +41,44 @@ export const mapDispatchToProps = (dispatch: any) => {
 export class ViewChallengeScreen extends React.Component<IProps, IState> {
   public componentDidMount = async () => {};
 
-  state = {};
+  state = {
+    loading: false, // user list loading
+    isRefreshing: false, //for pull to refresh
+    videoData: videoModal
+  };
+
+  onRefresh = () => {
+    this.setState({ isRefreshing: true }, () => {
+      videoModal.push({
+        videoUrl:
+          "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+        posterImage:
+          "https://upload.wikimedia.org/wikipedia/commons/c/c5/Big_buck_bunny_poster_big.jpg",
+        userName: "UserName",
+        commentCount: "100K",
+        playCount: "200k",
+        voteCount: "200k",
+        profileUrl:
+          "https://cdn.fastly.picmonkey.com/contentful/h6goo9gw1hh6/2sNZtFAWOdP1lmQ33VwRN3/24e953b920a9cd0ff2e1d587742a2472/1-intro-photo-final.jpg?w=800&h=661&q=70&fm=webp"
+      });
+    }); // true isRefreshing flag for enable pull to refresh indicator
+    this.setState({
+      isRefreshing: false,
+      videoData: videoModal
+    });
+  };
+
+  handleLoadMore = () => {
+    console.log("AddMore");
+    var items: Array<IVideo> = this.state.videoData;
+    items.map(item => {
+      items.push(item);
+    });
+
+    this.setState({
+      videoData: items
+    });
+  };
 
   public render() {
     return (
@@ -126,6 +166,13 @@ export class ViewChallengeScreen extends React.Component<IProps, IState> {
               flexGrow: 1,
               paddingBottom: 100
             }}
+            refreshControl={
+              <RefreshControl
+                refreshing={this.state.isRefreshing}
+                onRefresh={this.onRefresh}
+              />
+            }
+            onEndReached={this.handleLoadMore}
             numColumns={3}
             renderItem={({ item }) => (
               <VideoItem

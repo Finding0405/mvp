@@ -11,6 +11,7 @@ import AddVideoScreen from "@screens/AddVideoScreen";
 import ChallengesScreen from "@screens/ChallengesScreen";
 import AllUserActivitiesScreen from "@screens/AllUserActivitiesScreen";
 import DummyTest from "@screens/DummyTest";
+import ProfileVideo from "@screens/ProfileVideo";
 
 import Colors from "@constants/Colors";
 import { colors } from "@styles/colors";
