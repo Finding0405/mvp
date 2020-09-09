@@ -243,6 +243,13 @@ export class HomeScreen extends React.Component<IProps, IState> {
       onPressHandler: this.deleteChallengeClick,
     },
   ];
+
+  onCloseSheet = () => {
+    this.setState({ isSelectTagModalVisible: false });
+  };
+  onOpenSheet = () => {
+    this.setState({ isSelectTagModalVisible: true });
+  };
   public render() {
     console.log(" Redux auth token ", AuthenticationService.getAccessToken());
 
@@ -288,6 +295,47 @@ export class HomeScreen extends React.Component<IProps, IState> {
         <OptionsPicker data={this.creator}>
           <Text>Creator</Text>
         </OptionsPicker>
+        <TouchableOpacity onPress={this.onOpenSheet}>
+          <Text>New Challenge Popup</Text>
+        </TouchableOpacity>
+
+        <BottomSheetModal
+          maxHeight={viewport.height * 0.86}
+          isModalVisible={this.state.isSelectTagModalVisible}
+          dismiss={this.onCloseSheet}
+        >
+          <ModalHeader
+            headerCenterTitle="Congratulations!"
+            leftComponent={<View />}
+            containerStyle={[
+              styles.headerContainerStyle,
+              {
+                backgroundColor: colors.sheetBackground,
+              },
+            ]}
+            onRightIconPressed={this.onCloseSheet}
+          />
+          <View style={styles.bottomSheetView}>
+            <Text style={styles.infoView}>Your challenge has been posted.</Text>
+            <Text style={styles.msgView}>
+              Copy the link below to invite people to view and participate in
+              your challenge.
+            </Text>
+            <Text style={styles.copyLinkView}>Copy Link</Text>
+            <PrimaryButton
+              title={"Add a Video"}
+              textStyles={styles.videoBtnView}
+              customStyles={styles.videoBtnCustomStyle}
+              onPress={() => {}}
+            />
+            <PrimaryButton
+              title={"View Challenge"}
+              textStyles={styles.viewChallengeBtnStyle}
+              customStyles={styles.viewChallengeCustomStyle}
+              onPress={() => {}}
+            />
+          </View>
+        </BottomSheetModal>
       </View>
       // <View>
       //   <OptionsPicker data={this.data}>
@@ -587,4 +635,75 @@ const styles = StyleSheet.create({
     color: colors.almostBlack,
   },
   doneBtnStyle: { borderRadius: 20, alignSelf: "center", marginBottom: 20 },
+  bottomSheetView: {
+    marginBottom: 20,
+
+    justifyContent: "center",
+    alignContent: "center",
+    paddingHorizontal: viewport.width * 0.05,
+  },
+  infoView: {
+    fontSize: 16,
+    fontWeight: "normal",
+    fontStyle: "normal",
+    letterSpacing: 0.35,
+    color: colors.black,
+    paddingBottom: 20,
+    paddingTop: 40,
+  },
+  msgView: {
+    fontSize: 16,
+    fontWeight: "300",
+    fontStyle: "normal",
+    lineHeight: 22,
+    letterSpacing: 0.35,
+    color: colors.black,
+    paddingBottom: 20,
+  },
+  copyLinkView: {
+    fontSize: 16,
+    fontWeight: "300",
+    fontStyle: "normal",
+    letterSpacing: 0.35,
+    color: colors.rizeBlue,
+    paddingBottom: 20,
+  },
+  videoBtnView: {
+    fontSize: 24,
+    fontWeight: "normal",
+    fontStyle: "normal",
+    letterSpacing: 0.53,
+    textAlign: "center",
+    paddingTop: 5,
+    color: colors.white,
+  },
+  videoBtnCustomStyle: {
+    borderColor: colors.rizeBlue,
+    backgroundColor: colors.rizeBlue,
+    borderRadius: 20,
+    alignSelf: "center",
+    width: viewport.width * 0.9,
+    height: 64,
+  },
+  viewChallengeBtnStyle: {
+    fontFamily: "OpenSans",
+    fontSize: 24,
+    fontWeight: "normal",
+    fontStyle: "normal",
+    letterSpacing: 0.53,
+    paddingTop: 5,
+
+    color: colors.rizeBlue,
+  },
+  viewChallengeCustomStyle: {
+    backgroundColor: colors.offWhiteBG,
+    borderColor: colors.rizeBlue,
+    borderRadius: 20,
+    borderWidth: 2,
+    alignSelf: "center",
+    marginBottom: 10,
+    marginTop: 20,
+    width: viewport.width * 0.9,
+    height: 64,
+  },
 });
