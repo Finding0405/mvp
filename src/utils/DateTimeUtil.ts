@@ -2,11 +2,23 @@ import moment from "moment";
 
 
 export const getDateFormat = (date) => {
-  return moment(date).format("MM/DD/YYYY HH:mm:ss");
+  return moment(date).format("YYYY/MM/DD HH:mm:ss");
   };
 
 export const getTimestampToDate = (time)=>{
-   return moment.utc(time).format("MM/DD/YYYY HH:mm:ss");
+   return moment.utc(time).format("YYYY/MM/DD HH:mm:ss");
+}
+export const getDateDifferenceM=(startdate, enddate)=> {
+    var startdateMoment = moment(startdate);
+    var enddateMoment = moment(enddate);
+    var diff = moment.duration(enddateMoment.diff(startdateMoment));
+    
+    return {
+        years: diff.years(),
+        months: diff.months(),
+        days: diff.days()
+      };
+    
 }
 
 export const getDateDifference=(startdate, enddate)=> {
@@ -45,11 +57,16 @@ export const getDateDifference=(startdate, enddate)=> {
    * to get time difference between current time to specify time
    * @param time 
    */
-  export const getTimeDifference = (time) => {
-    var timestampDiff = new Date(time).getTime() - new Date().getTime();
-    var diff = new Date(timestampDiff);
-    const hour = diff.getHours();
-    const minutes = diff.getMinutes();
-    var displayTime = hour + ":" + minutes
-    return displayTime
+  export const getTimeDifference = (startdate, enddate) => {
+    // var timestampDiff = new Date(time).getTime() - new Date().getTime();
+    // var diff = new Date(timestampDiff);
+    // const hour = diff.getHours();
+    // const minutes = diff.getMinutes();
+    // var displayTime = hour + ":" + minutes
+    // return displayTime
+    var startdateMoment = moment(startdate);
+    var enddateMoment = moment(enddate);
+    var diff = moment.duration(enddateMoment.diff(startdateMoment)).asSeconds();
+    return diff.toString()
+    
     };

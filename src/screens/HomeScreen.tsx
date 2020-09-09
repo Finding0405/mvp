@@ -613,6 +613,8 @@ export class HomeScreen extends React.Component<IProps, IState> {
           <Text>More Expand</Text>
         </ChallengePicker>
 
+<ChallengeDeadline deadlineTime={1599656852000} onFinish={()=>{}} />
+
         <FlatList
           horizontal={true}
           data={filterArr}
