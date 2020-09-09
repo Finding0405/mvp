@@ -17,7 +17,7 @@ import { colors } from "@styles/colors";
 import { viewport } from "@styles/viewport";
 import { CreateChallengeScreen } from "@screens/CreateChallengeScreen";
 import { ViewChallengeScreen } from "@screens/ViewChallengeScreen";
-import ChallengePicker from "@components/modals/ChallengePickerModal";
+
 const SCREEN_HEIGHT = viewport.height;
 
 const Stack = createStackNavigator();
@@ -27,7 +27,7 @@ const HomeStack = () => {
   return (
     <Stack.Navigator
       screenOptions={{
-        headerShown: false
+        headerShown: false,
       }}
     >
       <Stack.Screen name={RouteNames.home} component={HomeScreen} />
@@ -40,7 +40,7 @@ const ChallengesStack = () => {
   return (
     <Stack.Navigator
       screenOptions={{
-        headerShown: false
+        headerShown: false,
       }}
     >
       <Stack.Screen name={RouteNames.challenges} component={ChallengesScreen} />
@@ -92,19 +92,19 @@ const bottomTabNavigatorConfig = {
       paddingTop: SCREEN_HEIGHT * 0.01,
       backgroundColor: colors.white,
       height: SCREEN_HEIGHT * 0.1,
-      borderTopWidth: 1
+      borderTopWidth: 1,
     },
     labelStyle: {
       paddingBottom: SCREEN_HEIGHT * 0.015,
       fontSize: 12,
-      fontFamily: "OpenSans-Semibold"
-    }
-  }
+      fontFamily: "OpenSans-Semibold",
+    },
+  },
 };
 
 const getScreenOptions = (route: any) => {
   const options: any = {
-    headerShown: false
+    headerShown: false,
   };
 
   switch (route.name) {
