@@ -10,7 +10,7 @@ import {
   ActivityIndicator,
   Image,
   Button,
-  StatusBar
+  StatusBar,
 } from "react-native";
 import { FlatGrid } from "react-native-super-grid";
 import { connect } from "react-redux";
@@ -24,7 +24,7 @@ import { ModalHeader } from "@components/headers";
 
 import CommentList from "@components/listItems/CommentList";
 
-import ChallengePicker from "@components/modals/ChallengePickerModal";
+import OptionsPicker from "@components/modals/OptionsPickerModal";
 
 import { PrimaryTextInput } from "@components/textInputs";
 import { openShareModal } from "@utils/ShareUtil";
@@ -80,7 +80,7 @@ export class HomeScreen extends React.Component<IProps, IState> {
     taggedData: tagModal,
     isOneSelected: false,
     isSelectTagModalVisible: false,
-    selectedIndex: 0
+    selectedIndex: 0,
   };
   renderFooter = () => {
     //it will show indicator at the bottom of the list when data is loading otherwise it returns null
@@ -91,10 +91,10 @@ export class HomeScreen extends React.Component<IProps, IState> {
   /**
    *For the pagination
    */
-  onPageSelected = e => {
+  onPageSelected = (e) => {
     this.setState(
       {
-        selectedIndex: e.nativeEvent.position
+        selectedIndex: e.nativeEvent.position,
       },
       () => {
         if (
@@ -179,21 +179,21 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: "center",
-    alignItems: "center"
+    alignItems: "center",
   },
   viewPager: {
-    flex: 1
+    flex: 1,
   },
   headerContainerStyle: {
     alignItems: "center",
 
     justifyContent: "space-between",
     flexDirection: "row",
-    height: viewport.height * 0.01
+    height: viewport.height * 0.01,
   },
   contentContainerStyle: {
     paddingVertical: viewport.height * 0.03,
-    paddingHorizontal: 15
+    paddingHorizontal: 15,
   },
   bottomView: { height: viewport.height * 0.5, paddingTop: 10 },
   itemSepatorStyle: { height: viewport.height * 0.01 },
@@ -202,31 +202,31 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
     alignItems: "center",
 
-    justifyContent: "space-between"
+    justifyContent: "space-between",
   },
   emojiIconStyle: {
     paddingStart: 20,
     paddingEnd: 5,
     fontSize: fontSizes.f5,
     letterSpacing: 0.35,
-    color: colors.almostBlack
+    color: colors.almostBlack,
   },
   primaryTextInputStyle: {
     width: viewport.width * 0.8,
-    paddingLeft: 10
+    paddingLeft: 10,
   },
   tagIconStyle: {
     paddingEnd: 18,
     fontSize: fontSizes.f5,
     letterSpacing: 0.35,
-    color: colors.almostBlack
+    color: colors.almostBlack,
   },
   btnView: { flexDirection: "row" },
   inputStyle: {
     fontSize: fontSizes.f5,
     fontFamily: "OpenSans",
     letterSpacing: 0.35,
-    fontWeight: "300"
+    fontWeight: "300",
   },
   flatGridStyle: { marginTop: 10, height: 450 },
   titleStyle: {
@@ -238,7 +238,7 @@ const styles = StyleSheet.create({
     fontStyle: "normal",
     lineHeight: 22,
     letterSpacing: 0.35,
-    color: colors.almostBlack
+    color: colors.almostBlack,
   },
-  doneBtnStyle: { borderRadius: 20, alignSelf: "center", marginBottom: 20 }
+  doneBtnStyle: { borderRadius: 20, alignSelf: "center", marginBottom: 20 },
 });

@@ -48,8 +48,7 @@ const appScreens = (isUserSignedIn: boolean) => {
     //     headerShown: false,
     //   }}
     // >
-    <Stack.Navigator initialRouteName={RouteNames.app} >  
-
+    <Stack.Navigator initialRouteName={RouteNames.app}>
       {commonScreens()}
       {isUserSignedIn ? UserScreens() : authScreens()}
     </Stack.Navigator>
@@ -132,9 +131,13 @@ const UserScreens = () => {
     <>
       {/* On-boarding Screens */}
       <Stack.Screen
+        name={RouteNames.createChallenge}
+        component={CreateChallengeScreen}
+      />
+      {/* <Stack.Screen
         name={RouteNames.pickUserInterests}
         component={MainTabNavigator}
-      />
+      /> */}
 
       {/* Challenge Screens */}
       <Stack.Screen

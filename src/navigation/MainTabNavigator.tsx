@@ -25,11 +25,11 @@ const HomeStack = () => {
   return (
     <Stack.Navigator
       screenOptions={{
-        headerShown: false
+        headerShown: false,
       }}
     >
       {/* <Stack.Screen name={RouteNames.home} component={HomeScreen} /> */}
-      <Stack.Screen name={RouteNames.home} component={DummyTest} />
+      <Stack.Screen name={RouteNames.createChallenge} component={DummyTest} />
     </Stack.Navigator>
   );
 };
@@ -85,25 +85,19 @@ const bottomTabNavigatorConfig = {
       paddingTop: SCREEN_HEIGHT * 0.01,
       backgroundColor: colors.white,
       height: SCREEN_HEIGHT * 0.1,
-      borderTopWidth: 1
+      borderTopWidth: 1,
     },
     labelStyle: {
       paddingBottom: SCREEN_HEIGHT * 0.015,
       fontSize: 12,
-<<<<<<< HEAD
       fontFamily: "OpenSans-Semibold",
     },
   },
-=======
-      fontFamily: "OpenSans-Semibold"
-    }
-  }
->>>>>>> RMA-88
 };
 
 const getScreenOptions = (route: any) => {
   const options: any = {
-    headerShown: false
+    headerShown: false,
   };
 
   switch (route.name) {
