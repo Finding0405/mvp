@@ -89,7 +89,7 @@ const ViewVideoComponents = (props: IProps) => {
             <CommonImage
               resizeMode={"contain"}
               source={coinLogo}
-              imageStyle={styles.coinImgStyle}
+              containerStyle={styles.coinImgStyle}
             />
           </View>
         </View>
