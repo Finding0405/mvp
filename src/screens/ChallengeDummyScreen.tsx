@@ -24,6 +24,8 @@ import { FlatList } from "react-native-gesture-handler";
 export const loadMoreList: Array<IChallenge> = [
   {
     id: 6,
+    imageUri:
+      "https://www.rd.com/wp-content/uploads/2017/09/01-shutterstock_476340928-Irina-Bg-1024x683.jpg",
     hashTag: "#Crossfit6",
     challengeName: "Ropes Challenge",
     totalChallenge: 502,
@@ -35,6 +37,8 @@ export const loadMoreList: Array<IChallenge> = [
   },
   {
     id: 7,
+    imageUri:
+      "https://www.rd.com/wp-content/uploads/2017/09/01-shutterstock_476340928-Irina-Bg-1024x683.jpg",
     hashTag: "#Dancing7",
     challengeName: "Brooklyn Shuffle",
     totalChallenge: 502,
@@ -46,6 +50,8 @@ export const loadMoreList: Array<IChallenge> = [
   },
   {
     id: 8,
+    imageUri:
+      "https://www.rd.com/wp-content/uploads/2017/09/01-shutterstock_476340928-Irina-Bg-1024x683.jpg",
     hashTag: "#Crossfit8",
     challengeName: "Ropes Challenge",
     totalChallenge: 502,
@@ -57,6 +63,8 @@ export const loadMoreList: Array<IChallenge> = [
   },
   {
     id: 9,
+    imageUri:
+      "https://www.rd.com/wp-content/uploads/2017/09/01-shutterstock_476340928-Irina-Bg-1024x683.jpg",
     hashTag: "#Crossfit9",
     challengeName: "Ropes Challenge",
     totalChallenge: 502,
@@ -68,6 +76,8 @@ export const loadMoreList: Array<IChallenge> = [
   },
   {
     id: 10,
+    imageUri:
+      "https://www.rd.com/wp-content/uploads/2017/09/01-shutterstock_476340928-Irina-Bg-1024x683.jpg",
     hashTag: "#Crossfit10",
     challengeName: "Ropes Challenge",
     totalChallenge: 502,
@@ -122,7 +132,6 @@ export class ChallengeDummyScreen extends React.Component<IProps, IState> {
     return (
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         <View>
-          <Text>Dummy</Text>
           <FlatList
             keyExtractor={this.keyExtractor}
             data={this.state.data}

@@ -22,11 +22,7 @@ import { ChallengeDummyScreen } from "@screens/ChallengeDummyScreen";
 import LeaderboardScreen from "@screens/LeaderboardScreen";
 import { ProfileInformationScreen } from "@screens/ProfileInformationScreen";
 import { SettingsScreen } from "@screens/SettingsScreen";
-<<<<<<< HEAD
 import { AccountInformationScreen } from "@screens/AccountInformationScreen";
-=======
-import { UserSearchScreen } from "@screens/SearchScreen";
->>>>>>> 69d181a7828516f26f1b0bd517fbb67e81f8eaa0
 const SCREEN_HEIGHT = viewport.height;
 
 const Stack = createStackNavigator();
@@ -44,16 +40,12 @@ const HomeStack = () => {
         name={RouteNames.home}
         component={ProfileInformationScreen}
       /> */}
-<<<<<<< HEAD
+      <Stack.Screen name={RouteNames.settings} component={SettingsScreen} />
       <Stack.Screen
-        name={RouteNames.home}
+        name={RouteNames.accountInfo}
         component={AccountInformationScreen}
       />
-      {/* <Stack.Screen name={RouteNames.home} component={SettingsScreen} /> */}
-=======
-      <Stack.Screen name={RouteNames.home} component={SettingsScreen} />
-      />
->>>>>>> 69d181a7828516f26f1b0bd517fbb67e81f8eaa0
+
       {/* <Stack.Screen name={RouteNames.home} component={DummyTest} /> */}
       {/* <Stack.Screen name={RouteNames.home} component={ChallengeDummyScreen} /> */}
       {/* <Stack.Screen name={RouteNames.home} component={LeaderboardScreen} /> */}
@@ -88,9 +80,13 @@ const AddVideoStack = () => {
 const UserActivitiesStack = () => {
   return (
     <Stack.Navigator>
-      <Stack.Screen
+      {/* <Stack.Screen
         name={RouteNames.viewAllUserActivities}
         component={AllUserActivitiesScreen}
+      /> */}
+      <Stack.Screen
+        name={RouteNames.viewAllUserActivities}
+        component={ChallengeDummyScreen}
       />
     </Stack.Navigator>
   );

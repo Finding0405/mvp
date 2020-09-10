@@ -1,7 +1,7 @@
 import React, { Component } from "react";
 import { Input, InputProps } from "react-native-elements";
 import { View, Text, StyleSheet } from "react-native";
-import { viewport } from "@styles/theme";
+import { viewport, colors } from "@styles/theme";
 import { CountryCode } from "react-native-country-picker-modal/lib/types";
 import { CountryPickerModal } from "@components/modals";
 
@@ -28,9 +28,7 @@ class MobileNumberInput extends Component<IProps, IState> {
   };
 
   public render() {
-    const {
-      mobileNumber,
-    } = this.state;
+    const { mobileNumber } = this.state;
 
     const { style, ...rest } = this.props;
 
@@ -46,13 +44,17 @@ class MobileNumberInput extends Component<IProps, IState> {
         leftIcon={this.renderLeftIcon()}
         {...rest}
         containerStyle={[styles.defaultStyle, style]}
+        inputStyle={[styles.defaultInputStyle]}
       />
     );
   }
 
   private renderLeftIcon = () => {
-
-    const { countryCode, isCountryPickerModalVisible, callingCode} = this.state;
+    const {
+      countryCode,
+      isCountryPickerModalVisible,
+      callingCode,
+    } = this.state;
 
     return (
       <View>
@@ -67,13 +69,11 @@ class MobileNumberInput extends Component<IProps, IState> {
     );
   };
 
-
   private onChangeText = (value: string) => {
     this.setState({
       mobileNumber: value,
     });
   };
-
 
   private onEndEditing = () => {
     const { getFinalMobileNumber } = this.props;
@@ -106,7 +106,6 @@ class MobileNumberInput extends Component<IProps, IState> {
     const { callingCode, mobileNumber } = this.state;
     return `${callingCode}${mobileNumber}`;
   };
-
 }
 
 export default MobileNumberInput;
@@ -114,5 +113,14 @@ export default MobileNumberInput;
 const styles = StyleSheet.create({
   defaultStyle: {
     width: viewport.width * 0.922,
+  },
+  defaultInputStyle: {
+    height: 22,
+    fontFamily: "OpenSans",
+    fontSize: 16,
+    fontWeight: "300",
+    fontStyle: "normal",
+    letterSpacing: 0.35,
+    color: colors.nblack.almostBlack,
   },
 });
