@@ -40,7 +40,7 @@ const ChallengesDetailsItem = (props: IProps) => {
 
                 <View style={styles.middleView}>
                     <Text style={styles.challengeNameStyle}>#{challengeName}</Text>
-                    <Text style={[styles.challengeNameStyle, { fontWeight: "300" }]}>{participants} Participants</Text>
+                    <Text style={[styles.challengeNameStyle, { fontWeight: "300" ,marginTop:5}]}>{participants} Participants</Text>
                 </View>
 
                 <View style={styles.lastView}>
@@ -97,5 +97,5 @@ const styles = StyleSheet.create({
     contentContainerStyle:{
         marginHorizontal:viewport.width*0.05
     },
-    countMainView:{marginTop:2}
+    countMainView:{marginTop:5}
 });
