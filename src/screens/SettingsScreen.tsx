@@ -14,7 +14,8 @@ import { ScreenHeader } from "@components/headers";
 import { SettingsRow } from "@components/settings/SettingRow";
 import { AccountInfoRow } from "@components/settings/AccountInfoRow";
 import { AddEditIcon } from "@components/addediticon";
-
+import { RouteNames } from "@navigation/routes";
+import { Logger } from "@utils/Logger";
 interface IProps {}
 interface IState {}
 
@@ -27,7 +28,10 @@ export const mapDispatchToProps = (dispatch: any) => {
 };
 
 export class SettingsScreen extends React.Component<IProps, IState> {
-  onClickAccountInformation = () => {};
+  onClickAccountInformation = () => {
+    Logger.log("Test");
+    this.props.navigation.navigate(RouteNames.accountInfo);
+  };
   onClickProfileInformation = () => {};
   public render() {
     return (

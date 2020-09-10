@@ -10,7 +10,7 @@ interface IProps {
 export const SettingsRow = (props: IProps) => {
   const { title, titleStyle, onPress } = props;
   return (
-    <TouchableOpacity style={styles.rowView} onPress={() => onPress}>
+    <TouchableOpacity style={styles.rowView} onPress={onPress}>
       <Text style={[styles.defaultTitleStyle, titleStyle]}>{title}</Text>
       {title != "ABOUT" && title != "SUPPORT" ? (
         <Image

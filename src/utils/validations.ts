@@ -3,6 +3,11 @@ import { Logger } from "./Logger";
 export const validateMobileNumber = (mobileNumber: string): string => {
   return "";
 };
+
+/**
+ * @author Pooja Soni
+ * @param text used to check email
+ */
 export const validateEmail = (text) => {
   Logger.log(text);
   let reg = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;

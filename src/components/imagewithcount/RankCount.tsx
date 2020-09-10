@@ -4,7 +4,9 @@ import Icon from "react-native-vector-icons/FontAwesome";
 import { StyleSheet, View, TouchableOpacity } from "react-native";
 import { colors, viewport, fontSizes } from "@styles/theme";
 import { googleLogo } from "@assets/images";
-
+/**
+ * @author Pooja Soni
+ */
 interface IProps {
   count: string;
   onPress?: () => void;

@@ -44,15 +44,16 @@ const HomeStack = () => {
         name={RouteNames.home}
         component={ProfileInformationScreen}
       /> */}
+      <Stack.Screen name={RouteNames.settings} component={SettingsScreen} />
       <Stack.Screen
-        name={RouteNames.home}
+        name={RouteNames.accountInfo}
         component={AccountInformationScreen}
       />
       {/* <Stack.Screen name={RouteNames.home} component={SettingsScreen} /> */}
       {/* <Stack.Screen name={RouteNames.home} component={SettingsScreen} /> */}
-    
+
       {/* <Stack.Screen name={RouteNames.home} component={ChallengesDetailsScreen} /> */}
-    
+
       {/* <Stack.Screen name={RouteNames.home} component={DummyTest} /> */}
       {/* <Stack.Screen name={RouteNames.home} component={ChallengeDummyScreen} /> */}
       {/* <Stack.Screen name={RouteNames.home} component={LeaderboardScreen} /> */}
@@ -87,9 +88,13 @@ const AddVideoStack = () => {
 const UserActivitiesStack = () => {
   return (
     <Stack.Navigator>
-      <Stack.Screen
+      {/* <Stack.Screen
         name={RouteNames.viewAllUserActivities}
         component={AllUserActivitiesScreen}
+      /> */}
+      <Stack.Screen
+        name={RouteNames.viewAllUserActivities}
+        component={ChallengeDummyScreen}
       />
     </Stack.Navigator>
   );

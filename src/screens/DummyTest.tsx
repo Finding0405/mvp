@@ -253,28 +253,6 @@ export class HomeScreen extends React.Component<IProps, IState> {
   public render() {
     console.log(" Redux auth token ", AuthenticationService.getAccessToken());
 
-    // const data = [
-    //   {
-    //     key: index++,
-    //     label: "Create Video",
-    //     onPressHandler: () => console.log("Create Video"),
-    //   },
-    //   {
-    //     key: index++,
-    //     label: "Upload Video",
-    //     onPressHandler: () => console.log("Upload Video"),
-    //   },
-    //   {
-    //     key: index++,
-    //     label: "Share Challenge",
-    //     onPressHandler: onShareClick,
-    //   },
-    //   {
-    //     key: index++,
-    //     label: "Leave Challenge",
-    //     onPressHandler: () => console.log("Leave Challenge"),
-    //   },
-    // ];
     const childRef = React.createRef();
     //console.log(" Redux auth token ", AuthenticationService.getAccessToken());
     const filterArr = this.state.taggedData.filter(

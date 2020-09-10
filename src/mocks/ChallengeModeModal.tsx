@@ -1,3 +1,7 @@
+/**
+ * @author Pooja Soni
+ */
+
 interface IMode {
   id: number;
   title: string;

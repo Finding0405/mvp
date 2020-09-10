@@ -1,42 +1,20 @@
-import React, { useState } from "react";
-import { Input, InputProps } from "react-native-elements";
-import {
-  StyleSheet,
-  TouchableWithoutFeedback,
-  TouchableOpacity,
-  Text,
-  View,
-} from "react-native";
-import { viewport, colors } from "@styles/theme";
-import { Logger } from "@utils/Logger";
-
+import { colors, viewport } from "@styles/theme";
+import React from "react";
+import { StyleSheet, Text, TouchableWithoutFeedback, View } from "react-native";
+import { InputProps } from "react-native-elements";
+/**
+ * clickable text input component
+ *
+ * @author Pooja Soni
+ */
 interface IProps extends InputProps {
   inputLabel?: string;
-  inputStyle?: Object;
-  placeholder?: string;
 
-  inputConntainerStyle?: Object;
-  containerStyle?: Object;
-
-  errorStyle?: Object;
-  isEditable?: boolean;
   onClick?: () => void;
 }
 
 const ClickableTextInput = (props: IProps) => {
-  const {
-    inputConntainerStyle,
-    inputLabel,
-
-    value,
-    inputStyle,
-    containerStyle,
-    onClick,
-    isEditable = true,
-    ...rest
-  } = props;
-
-  const [inputValue, setInputValue] = useState<string>(!!value ? value : "");
+  const { inputLabel, onClick, ...rest } = props;
 
   return (
     <TouchableWithoutFeedback onPress={onClick}>
@@ -66,16 +44,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderColor: colors.ngray.Gray,
     marginTop: 10,
-  },
-
-  defaultInputLabelStyle: {
-    lineHeight: 22,
-    fontFamily: "OpenSans",
-    fontSize: 20,
-    fontWeight: "300",
-    fontStyle: "normal",
-    letterSpacing: 0.44,
-    color: colors.nblack.almostBlack,
+    width: viewport.width * 0.922,
   },
 
   defaultInputStyle: {

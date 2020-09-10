@@ -4,7 +4,7 @@ import Icon from "react-native-vector-icons/FontAwesome";
 import { StyleSheet, View, TouchableOpacity } from "react-native";
 import { colors, viewport, fontSizes } from "@styles/theme";
 import { googleLogo } from "@assets/images";
-
+import Vote from "@assets/img/vote.svg";
 interface IProps {
   count: string;
   onPress?: () => void;
@@ -16,7 +16,8 @@ const VoteCount = (props: IProps) => {
 
   return (
     <TouchableOpacity style={styles.mainView} onPress={onPress}>
-      <Image source={googleLogo} style={{ width: 20, height: 20 }} />
+      {/* <Image source={googleLogo} style={{ width: 20, height: 20 }} /> */}
+      <Vote />
       <Text style={[styles.countStyle, textStyle]}>{count}</Text>
     </TouchableOpacity>
   );
