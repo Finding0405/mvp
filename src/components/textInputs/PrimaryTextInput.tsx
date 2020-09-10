@@ -1,7 +1,13 @@
 import React, { useState } from "react";
 import { Input, InputProps } from "react-native-elements";
-import { StyleSheet } from "react-native";
+import {
+  StyleSheet,
+  TouchableWithoutFeedback,
+  TouchableOpacity,
+  Text,
+} from "react-native";
 import { viewport, colors } from "@styles/theme";
+import { Logger } from "@utils/Logger";
 
 interface IProps extends InputProps {
   inputLabel?: string;
@@ -12,6 +18,8 @@ interface IProps extends InputProps {
   containerStyle?: Object;
 
   errorStyle?: Object;
+  isEditable?: boolean;
+  onClick?: () => void;
 }
 
 const PrimaryTextInput = (props: IProps) => {
@@ -19,9 +27,12 @@ const PrimaryTextInput = (props: IProps) => {
     inputConntainerStyle,
     inputLabel,
     getFinalValue,
+
     value,
     inputStyle,
     containerStyle,
+    onClick,
+    isEditable = true,
     ...rest
   } = props;
 
@@ -31,6 +42,7 @@ const PrimaryTextInput = (props: IProps) => {
     <Input
       {...rest}
       label={inputLabel}
+      editable={isEditable}
       labelStyle={styles.defaultInputLabelStyle}
       containerStyle={[styles.defaultContainerStyle, containerStyle]}
       inputStyle={[styles.defaultInputStyle, inputStyle]}
