@@ -5,46 +5,42 @@ import SwitchSelector from "react-native-switch-selector";
 import { googleLogo } from '@assets/images';
 
 interface IProps {
+    height?:number
     onChange:(value)=>any
 }
 
 export default function Switch(props: IProps): React.ReactElement {
-  const {onChange} = props;
+  const {onChange,height=20} = props;
+
+  const onValueChange=(value)=>{
+       if(value === 'true'){
+        onChange(true)
+       }else{
+        onChange(false)
+       }
+  }
 
   return (
   <SwitchSelector
     initial={0}
-    onPress={onChange}
+    onPress={onValueChange}
     textColor={colors.purple} //'#7a44cf'
     selectedColor={colors.rizeBlue}
     buttonColor={colors.rizeBlue}
     borderColor={colors.rizeBlue}
-    height={20}
-    style={{width:70,height:10}}
-    imageStyle={{width:10,height:10}}
+    height={height}
+    style={styles.containerStyle}
+    imageStyle={styles.imageStyle}
     hasPadding
     options={[
-      { label: "", value: "single", imageIcon: googleLogo }, //images.feminino = require('./path_to/assets/img/feminino.png')
-      { label: "", value: "list", imageIcon:googleLogo } //images.masculino = require('./path_to/assets/img/masculino.png')
+      { label: "", value: "true", imageIcon: googleLogo }, //images.feminino = require('./path_to/assets/img/feminino.png')
+      { label: "", value: "false", imageIcon:googleLogo } //images.masculino = require('./path_to/assets/img/masculino.png')
     ]}
   />
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    width: viewport.width * 0.84,
-    height: viewport.width * 0.133,
-    backgroundColor: colors.reddishOrange,
-    alignItems: 'center',
-    justifyContent: 'center',
-    elevation: 5,
-  },
-  textStyles: {
-    fontFamily: 'OpenSans-Bold',
-    fontSize: 15,
-    lineHeight: 20,
-    color: colors.white,
-    textAlign: 'center',
-  },
+    containerStyle: {width:70,height:10},
+  imageStyle:{width:10,height:10}
 });
