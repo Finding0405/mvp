@@ -4,10 +4,11 @@ import { viewport, colors, fontSizes } from '@styles/theme';
 import { getDateDifference, getTimeDifference, getDateFormat, getTimestampToDate } from '@utils/DateTimeUtil';
 import Icon from "react-native-vector-icons/Ionicons";
 import CountDown from 'react-native-countdown-component';
-
+import Clock from '../../assets/img/clock_coral.svg'
+import ClockInactive from '../../assets/img/clock_inactive.svg'
 interface IProps {
     deadlineTime: number,
-    onFinish: () => void,
+    onFinish?: () => void,
     digitStyle?: object,
     digitTxtStyle?: object,
     timeLabelStyle?: object,
@@ -41,19 +42,11 @@ export default function ChallengeDeadline(props: IProps): React.ReactElement {
     return <View>
         <View style={styles.counterStyle}>
             {isTimeView ?
-                <Icon
-                    name={"close-outline"}
-                    size={24}
-                    color={colors.coral}
-                /> :
-                <Icon
-                    name={"close-outline"}
-                    size={24}
-                    color={colors.black}
-                />}
+                <Clock/>:
+                <ClockInactive/>}
             {!isTimeView ? <Text style={styles.textStyle}>{displayTime}</Text> :
                 <CountDown
-                    size={15}
+                    size={8}
                     until={parseInt(displayTime)}
                     onFinish={() => { onFinish }}
                     digitStyle={{ ...styles.digitStyle, ...digitStyle }}
@@ -90,7 +83,8 @@ const styles = StyleSheet.create({
         color: colors.black
     },
     digitTxtStyle: {
-        color: colors.coral, padding: 0
+        color: colors.coral, padding: 0,
+        fontSize:fontSizes.f4
     },
     digitStyle: {
         backgroundColor: colors.offWhiteBG
