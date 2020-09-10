@@ -21,6 +21,7 @@ import { ChallengeDummyScreen } from "@screens/ChallengeDummyScreen";
 
 import LeaderboardScreen from "@screens/LeaderboardScreen";
 import { ProfileInformationScreen } from "@screens/ProfileInformationScreen";
+import { UserSearchScreen } from "@screens/SearchScreen";
 const SCREEN_HEIGHT = viewport.height;
 
 const Stack = createStackNavigator();
@@ -36,7 +37,7 @@ const HomeStack = () => {
       {/* <Stack.Screen name={RouteNames.home} component={HomeScreen} /> */}
       <Stack.Screen
         name={RouteNames.home}
-        component={ProfileInformationScreen}
+        component={UserSearchScreen}
       />
       {/* <Stack.Screen name={RouteNames.home} component={DummyTest} /> */}
       {/* <Stack.Screen name={RouteNames.home} component={ChallengeDummyScreen} /> */}
