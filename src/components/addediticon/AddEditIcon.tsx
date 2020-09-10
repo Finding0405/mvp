@@ -9,7 +9,7 @@ import { TouchableOpacity } from "react-native-gesture-handler";
 
 interface IProps {
   isAdd: boolean;
-  onAddPress: () => void;
+  onAddPress?: () => void;
   onEditPress: () => void;
 }
 
