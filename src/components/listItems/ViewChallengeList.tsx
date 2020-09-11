@@ -1,12 +1,12 @@
-import React from "react";
-import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
-
-import { colors } from "@styles/colors";
-import { IChallenge } from "@mocks/ChallengesMock";
-import { viewport } from "@styles/viewport";
-import { VoteCount, PlayCount, CommentCount } from "@components/imagewithcount";
+import { graph } from "@assets/images";
+import { CommentCount, PlayCount, VoteCount } from "@components/imagewithcount";
 import RankCount from "@components/imagewithcount/RankCount";
 import TimerCount from "@components/imagewithcount/TimerCount";
+import { IChallenge } from "@mocks/ChallengesMock";
+import { colors } from "@styles/colors";
+import { viewport } from "@styles/viewport";
+import React from "react";
+import { Image, StyleSheet, Text, View } from "react-native";
 
 /**
  * This component is used to display tag view.
@@ -34,7 +34,7 @@ const ViewChallengeList = (props: IProps) => {
         <View style={styles.columnView}>
           <View style={styles.challengeRow}>
             <Text style={styles.titleView}>{item.challengeName}</Text>
-            <Image source={require("../../assets/img/new/google.png")} />
+            <Image source={graph} />
           </View>
           <View style={styles.subView}>
             <RankCount

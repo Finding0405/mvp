@@ -49,7 +49,7 @@ export default function DatePicker(props: IProps): React.ReactElement {
       maximumDate={maximumDate}
       isVisible={isDatePickerVisible}
       value={value}
-      mode={"datetime"}
+      mode={mode}
       onConfirm={handleConfirm}
       onCancel={hideDatePicker}
     />

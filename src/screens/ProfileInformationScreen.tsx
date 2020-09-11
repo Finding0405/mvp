@@ -1,32 +1,22 @@
+import { ScreenContainer } from "@components/containers";
+import PrimaryButton from "@components/form/PrimaryButton";
+import { ScreenHeader } from "@components/headers";
+import { ChallengeIcon } from "@components/images/ChallengeIcon";
+import { PrimaryTextInput, TextAreaInput } from "@components/textInputs";
+import { Input1Black, Input1Gray } from "@components/texts";
+import { colors, fontSizes, viewport } from "@styles/theme";
+import { getInitials } from "@utils/InitialsUtils";
+import { Logger } from "@utils/Logger";
 import React from "react";
-import {
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  View,
-  Text,
-  TouchableOpacity,
-} from "react-native";
+import { StyleSheet, View } from "react-native";
+import ImagePicker from "react-native-image-picker";
 import { connect } from "react-redux";
 
-import { colors, fontSizes, viewport } from "@styles/theme";
-import { RouteNames } from "@navigation/routes";
-import { ChallengesMock, IChallenge } from "@mocks/ChallengesMock";
-import ViewChallengeList from "@components/listItems/ViewChallengeList";
-import { Logger } from "@utils/Logger";
-import { ModalHeader, ScreenHeader } from "@components/headers";
-import { PrimaryTextInput, TextAreaInput } from "@components/textInputs";
-import { ChallengeIcon } from "@components/images/ChallengeIcon";
-import { getInitials } from "@utils/InitialsUtils";
-import ImagePicker from "react-native-image-picker";
-
-import PrimaryButton from "@components/form/PrimaryButton";
-import { SafeAreaView } from "react-native-safe-area-context";
 interface IProps {
   navigation: any;
 }
 interface IState {
-  avatarSource: any;
+  avatarSource: string;
   bio: string;
   userName: string;
 }
@@ -48,10 +38,21 @@ export class ProfileInformationScreen extends React.Component<IProps, IState> {
     bio: "",
     userName: "",
   };
-  selectFile() {
+  private getUserName = (value) => {
+    this.setState({
+      userName: value,
+    });
+  };
+  private getBio = (value) => {
+    this.setState({
+      bio: value,
+    });
+  };
+  private onCancelClick = () => {};
+  private onAcceptClick = () => {};
+  private selectFile = () => {
     var options = {
       title: "Select Image",
-
       storageOptions: {
         skipBackup: true,
         path: "images",
@@ -64,76 +65,67 @@ export class ProfileInformationScreen extends React.Component<IProps, IState> {
       } else if (res.error) {
         Logger.log("ImagePicker Error: ", res.error);
       } else {
-        let source = res;
+        let source = res.uri;
         this.setState({
           avatarSource: source,
         });
       }
     });
-  }
+  };
   public render() {
     return (
-      <SafeAreaView style={styles.container}>
+      <ScreenContainer>
         <View>
           <ScreenHeader
             headerCenterTitle={"Profile Information"}
-            containerStyle={{
-              paddingTop: 10,
-              backgroundColor: colors.backgroundGray,
-            }}
+            containerStyle={styles.containerStyle}
             centerContainerStyle={styles.headerTextStyle}
             rightComponent={<View />}
           />
           <View style={styles.dividerView} />
-          <View style={{ paddingHorizontal: viewport.width * 0.05 }}>
+          <View style={styles.subView}>
             <PrimaryTextInput
               placeholder={"Username"}
               inputStyle={styles.inputStyle}
               containerStyle={styles.primaryTextInputStyle}
               placeholderTextColor={colors.grey}
-              getFinalValue={(value) => {
-                this.setState({
-                  userName: value,
-                });
-              }}
+              getFinalValue={this.getUserName}
             />
             <TextAreaInput
               placeholder={"Bio"}
               containerStyle={styles.textArea}
-              getFinalValue={(value) => {
-                this.setState({
-                  bio: value,
-                });
-              }}
+              getFinalValue={this.getBio}
             />
-            <Text style={styles.profileText}>Profile picture</Text>
+            <Input1Black style={styles.profileText}>
+              Profile picture
+            </Input1Black>
             <ChallengeIcon
               imageLink={this.state.avatarSource}
-              onImagePicked={() => {}}
+              onImagePicked={this.selectFile}
               imageTitle={getInitials("Pooja Soni")}
               showInitials={false}
             />
-            <Text style={styles.infoView}>
+            <Input1Gray style={styles.infoView}>
               Your profile information will be displayed to other users on your
               profile.
-            </Text>
+            </Input1Gray>
             <View style={styles.btnView}>
               <PrimaryButton
                 title={"Cancel"}
                 textStyles={styles.cancelTextView}
                 customStyles={styles.cancelBtnStyle}
-                onPress={() => {}}
+                onPress={this.onCancelClick}
               />
               <PrimaryButton
                 title={"Accept"}
                 textStyles={styles.acceptTextView}
                 customStyles={styles.acceptBtnStyle}
-                onPress={() => {}}
+                onPress={this.onAcceptClick}
               />
             </View>
           </View>
         </View>
-      </SafeAreaView>
+      </ScreenContainer>
     );
   }
 }
@@ -223,7 +215,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     alignSelf: "center",
 
-    width: 183,
+    width: viewport.width * 0.42,
     height: 56,
   },
   acceptBtnStyle: {
@@ -231,7 +223,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.rizeBlue,
     borderRadius: 15,
     alignSelf: "center",
-    width: 183,
+    width: viewport.width * 0.42,
     height: 56,
   },
   inputStyle: {
@@ -243,7 +235,12 @@ const styles = StyleSheet.create({
   },
   primaryTextInputStyle: {
     width: viewport.width * 0.9,
-    paddingLeft: 10,
+
     backgroundColor: colors.backgroundGray,
   },
+  containerStyle: {
+    paddingTop: 10,
+    backgroundColor: colors.backgroundGray,
+  },
+  subView: { paddingHorizontal: viewport.width * 0.05 },
 });
