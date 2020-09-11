@@ -1,18 +1,14 @@
-import React from "react";
-import { Button, ButtonProps } from "react-native-elements";
-import Icon from "react-native-vector-icons/FontAwesome";
-import { StyleSheet, View, StatusBar } from "react-native";
-import { colors, viewport } from "@styles/theme";
-import { PlayCount, CommentCount, VoteCount } from "@components/imagewithcount";
-import { ProfileWithText } from "@components/profilewithtext";
-import { CommonImage } from "@components/images";
-import { coinLogo } from "@assets/images";
-import { VideoPlayer } from "@components/videoPlayers";
-import GestureRecognizer from "react-native-swipe-gestures";
 import MoreIcon from "@assets/img/More.svg";
+import { CommentCount, PlayCount, VoteCount } from "@components/imagewithcount";
 import OptionsPicker from "@components/modals/OptionsPickerModal";
-import { openShareModal } from "@utils/ShareUtil";
+import { ProfileWithText } from "@components/profilewithtext";
+import { VideoPlayer } from "@components/videoPlayers";
 import { shareData } from "@mocks/ShareModal";
+import { colors, fontSizes } from "@styles/theme";
+import React from "react";
+import { StatusBar, StyleSheet, View } from "react-native";
+import GestureRecognizer from "react-native-swipe-gestures";
+import { BronzeSmall } from "@assets/images";
 /**
  * To display video with vote,play,comments count
  * @author Akshay Ambaliya
@@ -70,9 +66,7 @@ const ViewVideoComponents = (props: IProps) => {
       onSwipeLeft={onSwipeLeft}
       onSwipeRight={onSwipeRight}
       config={config}
-      style={{
-        flex: 1
-      }}
+      style={styles.gestureStyle}
     >
       <View style={styles.mainView}>
         <VideoPlayer
@@ -88,6 +82,9 @@ const ViewVideoComponents = (props: IProps) => {
             onPress={onProfileClick}
           />
           <View style={styles.coinView}>
+            <View style={styles.coinCoiunt}>
+              <BronzeSmall width={20} height={20} />
+            </View>
             <OptionsPicker data={shareData}>
               <MoreIcon />
             </OptionsPicker>
@@ -110,9 +107,13 @@ export const styles = StyleSheet.create({
   mainView: {
     flex: 1
   },
+  gestureStyle: {
+    flex: 1,
+    backgroundColor: "rgba(52, 52, 52, 0.8)"
+  },
   titleStyle: {
     fontFamily: "OpenSans",
-    fontSize: 24,
+    fontSize: fontSizes.f9,
     fontWeight: "normal",
     fontStyle: "normal",
     letterSpacing: 0.53,
@@ -126,7 +127,7 @@ export const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingHorizontal: 20,
     position: "absolute",
-    top: StatusBar.currentHeight
+    top: StatusBar.currentHeight + 10
   },
   bottomViewStyle: {
     width: "100%",
@@ -134,14 +135,18 @@ export const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingHorizontal: 20,
     position: "absolute",
-    bottom: 10
+    bottom: 15
   },
   coinView: {
-    flexDirection: "row"
+    flexDirection: "row",
+    alignItems: "center"
   },
   coinImgStyle: {
     width: 24,
     height: 24,
     borderRadius: 12
+  },
+  coinCoiunt: {
+    marginRight: 20
   }
 });

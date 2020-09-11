@@ -3,7 +3,7 @@ import { ScreenContainer } from "@components/containers";
 import DatePicker from "@components/datetimepicker/DateTimePicker";
 import PrimaryButton from "@components/form/PrimaryButton";
 import { ModalHeader, ScreenHeader } from "@components/headers";
-import TagList from "@components/listItems/TagList";
+
 import TagView from "@components/listItems/TagView";
 import { BottomSheetModal } from "@components/modals";
 import { MobileNumberInput, PrimaryTextInput } from "@components/textInputs";
@@ -17,6 +17,7 @@ import React from "react";
 import { FlatList, StyleSheet, View } from "react-native";
 import { FlatGrid } from "react-native-super-grid";
 import { connect } from "react-redux";
+import TagImageItem from "@components/listItems/TagImageItem";
 /**
  *
  * Account Information Screen
@@ -129,7 +130,11 @@ export class AccountInformationScreen extends React.Component<IProps, IState> {
       isOneSelected: isOneChecked,
     });
   };
-
+  private onDatePickerClose = () => {
+    this.setState({
+      isDatePickerVisible: false,
+    });
+  };
   private selectedItemSeparator = () => <View style={styles.itemSeparator} />;
   public render() {
     const selectedTagData = this.state.taggedData.filter(
@@ -165,6 +170,7 @@ export class AccountInformationScreen extends React.Component<IProps, IState> {
             isVisible={this.state.isDatePickerVisible}
             mode={"date"}
             onChange={this.onChange}
+            onClose={this.onDatePickerClose}
           />
           <PrimaryTextInput
             placeholder={"Location"}
@@ -231,10 +237,13 @@ export class AccountInformationScreen extends React.Component<IProps, IState> {
             horizontal={true}
             style={styles.flatGridStyle}
             showsHorizontalScrollIndicator={false}
-            spacing={20}
             data={this.state.taggedData}
             renderItem={({ index, item }) => (
-              <TagList item={item} index={index} onTagClick={this.onClickTag} />
+              <TagImageItem
+                item={item}
+                index={index}
+                onTagClick={this.onClickTag}
+              />
             )}
           />
           <PrimaryButton
@@ -379,26 +388,21 @@ const styles = StyleSheet.create({
     backgroundColor: colors.backgroundGray,
   },
   headerContainerStyle: {
-    alignItems: "center",
-
-    justifyContent: "space-between",
-    flexDirection: "row",
-    height: viewport.height * 0.02,
+    height: viewport.height * 0.03,
   },
-  flatGridStyle: { marginTop: 10, height: 450 },
+  flatGridStyle: { marginTop: 10, height: viewport.height * 0.6 },
   titleStyle: {
     fontFamily: "OpenSans",
-    fontSize: fontSizes.f7,
+    fontSize: fontSizes.f5,
     fontWeight: "300",
     fontStyle: "normal",
     letterSpacing: 0.44,
     paddingHorizontal: 10,
-
     marginTop: 20,
     color: colors.almostBlack,
   },
   mobileNumberInputStyle: {
-    width: viewport.width * 0.93,
+    width: viewport.width * 0.9,
     backgroundColor: colors.backgroundGray,
     marginBottom: 0,
     paddingLeft: 0,

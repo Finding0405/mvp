@@ -17,7 +17,7 @@ import Colors from "@constants/Colors";
 import { colors } from "@styles/colors";
 import { viewport } from "@styles/viewport";
 import { CreateChallengeScreen } from "@screens/CreateChallengeScreen";
-import { ViewChallengeScreen } from "@screens/ViewChallengeScreen";
+
 import { UserChallengeScreen } from "@screens/UserChallengeScreen";
 
 import LeaderboardScreen from "@screens/LeaderboardScreen";
@@ -42,12 +42,14 @@ const HomeStack = () => {
         headerShown: false
       }}
     >
-      <Stack.Screen name={RouteNames.home} component={ViewProfileContainer} />
+      {/* <Stack.Screen name={RouteNames.home} component={ViewProfileContainer} /> */}
+      <Stack.Screen name={RouteNames.home} component={HomeScreen} />
+      {/* <Stack.Screen name={RouteNames.home} component={DummyTest} /> */}
       {/* <Stack.Screen name={RouteNames.home} component={UserChallengeScreen} /> */}
       {/* <Stack.Screen name={RouteNames.home} component={HomeScreen} /> */}
 
-      {/* <Stack.Screen name={RouteNames.settings} component={SettingsScreen} />
-      <Stack.Screen
+      {/* <Stack.Screen name={RouteNames.settings} component={SettingsScreen} /> */}
+      {/* <Stack.Screen
         name={RouteNames.accountInfo}
         component={AccountInformationScreen}
       /> */}
@@ -80,7 +82,10 @@ const ChallengesStack = () => {
         headerShown: false
       }}
     >
-      <Stack.Screen name={RouteNames.challenges} component={ChallengesScreen} />
+      <Stack.Screen
+        name={RouteNames.challenges}
+        component={ChallengesDetailsScreen}
+      />
       {/* <Stack.Screen
         name={RouteNames.challenges}
         component={ViewChallengeScreen}

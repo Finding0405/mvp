@@ -59,7 +59,7 @@ const ChallengesDetailsItem = (props: IProps) => {
         <View style={styles.lastView}>
           <ChallengeDeadline deadlineTime={deadlineTime} />
           <View style={styles.countMainView}>
-            <PlayCount count={viewCount} />
+            <PlayCount count={viewCount} textStyle={styles.playText}/>
           </View>
         </View>
       </View>
@@ -94,6 +94,9 @@ const styles = StyleSheet.create({
     width: viewport.width * 0.25,
     justifyContent: "flex-start",
     alignItems: "flex-start",
+  },
+  playText:{
+      color:colors.black
   },
   challengeNameStyle: {
     fontFamily: "OpenSans",

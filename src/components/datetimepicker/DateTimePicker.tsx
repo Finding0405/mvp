@@ -18,6 +18,7 @@ interface IProps {
   minimumDate?: Date;
   maximumDate?: Date;
   onChange: (string) => void;
+  onClose:()=>void
 }
 
 export default function DatePicker(props: IProps): React.ReactElement {
@@ -28,12 +29,14 @@ export default function DatePicker(props: IProps): React.ReactElement {
     minimumDate,
     maximumDate,
     onChange,
+    onClose,
   } = props;
 
   const [isDatePickerVisible, setDatePickerVisibility] = useState(isVisible);
 
   const hideDatePicker = () => {
     setDatePickerVisibility(false);
+    onClose()
   };
 
   const handleConfirm = (date) => {
