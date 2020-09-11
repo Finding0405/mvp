@@ -137,7 +137,7 @@ export class HomeScreen extends React.Component<IProps, IState> {
   };
   public render() {
     return (
-      <View style={{ width: viewport.width, height: viewport.height * 0.955 }}>
+      <View style={{ width: viewport.width, height: viewport.height * 0.96 }}>
         <StatusBar translucent />
         <ViewPager
           style={styles.viewPager}
