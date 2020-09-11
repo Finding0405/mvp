@@ -2,11 +2,11 @@ import { Clock, ClockInactive } from "@assets/images";
 import { Input1 } from "@components/texts";
 import {
   DAYS,
+  LABLE_H,
+  LABLE_M,
   MONTHS,
   SINGLE_SPACE,
   WEEKS,
-  LABLE_H,
-  LABLE_M,
 } from "@constants/config";
 import { colors, fontSizes } from "@styles/theme";
 import {
@@ -16,8 +16,7 @@ import {
   getTimestampToDate,
 } from "@utils/DateTimeUtil";
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
+import { StyleSheet, View } from "react-native";
 import CountDown from "react-native-countdown-component";
 
 interface IProps {
@@ -69,7 +68,7 @@ export default function ChallengeDeadline(props: IProps): React.ReactElement {
           <ClockInactive width={16} height={16} />
         )}
         {!isTimeView ? (
-          <Text style={styles.textStyle}>{displayTime}</Text>
+          <Input1 style={styles.textStyle}>{displayTime}</Input1>
         ) : (
           <CountDown
             size={8}
