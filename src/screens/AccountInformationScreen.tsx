@@ -129,7 +129,11 @@ export class AccountInformationScreen extends React.Component<IProps, IState> {
       isOneSelected: isOneChecked,
     });
   };
-
+  private onDatePickerClose = () => {
+    this.setState({
+      isDatePickerVisible: false,
+    });
+  };
   private selectedItemSeparator = () => <View style={styles.itemSeparator} />;
   public render() {
     const selectedTagData = this.state.taggedData.filter(
@@ -165,6 +169,7 @@ export class AccountInformationScreen extends React.Component<IProps, IState> {
             isVisible={this.state.isDatePickerVisible}
             mode={"date"}
             onChange={this.onChange}
+            onClose={this.onDatePickerClose}
           />
           <PrimaryTextInput
             placeholder={"Location"}
@@ -398,7 +403,7 @@ const styles = StyleSheet.create({
     color: colors.almostBlack,
   },
   mobileNumberInputStyle: {
-    width: viewport.width * 0.93,
+    width: viewport.width * 0.9,
     backgroundColor: colors.backgroundGray,
     marginBottom: 0,
     paddingLeft: 0,

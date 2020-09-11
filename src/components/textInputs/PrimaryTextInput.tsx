@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
   defaultContainerStyle: {
     display: "flex",
     flexDirection: "column",
-    width: viewport.width * 0.93,
+    width: viewport.width * 0.9,
     backgroundColor: colors.nWhite.white,
 
     paddingLeft: 0,
