@@ -55,12 +55,12 @@ const ViewVideoComponents = (props: IProps) => {
     onSwipeLeft,
     onSwipeRight,
     onSwipeUp,
-    onSwipeDown,
+    onSwipeDown
   } = props;
 
   const config = {
     velocityThreshold: 0.3,
-    directionalOffsetThreshold: 80,
+    directionalOffsetThreshold: 80
   };
 
   return (
@@ -71,8 +71,7 @@ const ViewVideoComponents = (props: IProps) => {
       onSwipeRight={onSwipeRight}
       config={config}
       style={{
-        flex: 1,
-        backgroundColor: "rgba(52, 52, 52, 0.8)",
+        flex: 1
       }}
     >
       <View style={styles.mainView}>
@@ -109,7 +108,7 @@ export default ViewVideoComponents;
 
 export const styles = StyleSheet.create({
   mainView: {
-    flex: 1,
+    flex: 1
   },
   titleStyle: {
     fontFamily: "OpenSans",
@@ -118,7 +117,7 @@ export const styles = StyleSheet.create({
     fontStyle: "normal",
     letterSpacing: 0.53,
     textAlign: "center",
-    color: colors.nblue.rizeBlue,
+    color: colors.nblue.rizeBlue
   },
   topView: {
     width: "100%",
@@ -127,7 +126,7 @@ export const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingHorizontal: 20,
     position: "absolute",
-    top: StatusBar.currentHeight,
+    top: StatusBar.currentHeight
   },
   bottomViewStyle: {
     width: "100%",
@@ -135,14 +134,14 @@ export const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingHorizontal: 20,
     position: "absolute",
-    bottom: 10,
+    bottom: 10
   },
   coinView: {
-    flexDirection: "row",
+    flexDirection: "row"
   },
   coinImgStyle: {
     width: 24,
     height: 24,
-    borderRadius: 12,
-  },
+    borderRadius: 12
+  }
 });

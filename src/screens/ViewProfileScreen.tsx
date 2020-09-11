@@ -24,23 +24,14 @@ import ProfileHeader from "../components/headers/ProfileHeader";
 import MyProfileHeader from "../components/headers/MyProfileHeader";
 import Comments from "../assets/img/company.svg";
 import ProfileVideo from "./ProfileVideo";
-
-const Tab = createMaterialTopTabNavigator();
+import TopTabNavigation from "@navigation/TopTabNavigator";
 
 interface IProps {
   navigation: any;
 }
 interface IState {}
 
-export const mapStateToProps = (state: any) => {
-  return {};
-};
-
-export const mapDispatchToProps = (dispatch: any) => {
-  return {};
-};
-
-export class ViewProfileScreen extends React.Component<IProps, IState> {
+export default class ViewProfileScreen extends React.Component<IProps, IState> {
   public constructor(props) {
     super(props);
   }
@@ -57,11 +48,14 @@ export class ViewProfileScreen extends React.Component<IProps, IState> {
     return (
       <View style={styles.container}>
         <StatusBar hidden />
-        <ScreenHeader />
+        <ScreenHeader rightIconName={"ellipsis-horizontal-outline"} />
         <ProfileHeader
           profileName={"User XYZ"}
           profileHighlights={
             "This is great spot for a user bio. Share your story, interest, whatever you want. You have 150 characters"
+          }
+          imageURI={
+            "https://upload.wikimedia.org/wikipedia/commons/c/c5/Big_buck_bunny_poster_big.jpg"
           }
           videos={"1.3K"}
           followers={"12.5k"}
@@ -88,21 +82,16 @@ export class ViewProfileScreen extends React.Component<IProps, IState> {
           followersPointsImg={<Comments />}
           followingPointsImg={<Comments />}
         /> */}
-        <MyTabs />
+        <TopTabNavigation
+          firstTabName={"Videos"}
+          secondTabName={"Chellanges"}
+          firstComponent={ProfileVideo}
+          secondComponent={ProfileVideo}
+        />
       </View>
     );
   }
 }
-
-function MyTabs() {
-  return (
-    <Tab.Navigator>
-      <Tab.Screen name="Videos" component={ProfileVideo} />
-      <Tab.Screen name="Chellanges" component={ProfileVideo} />
-    </Tab.Navigator>
-  );
-}
-export default connect(mapStateToProps, mapDispatchToProps)(ViewProfileScreen);
 
 const styles = StyleSheet.create({
   container: {
@@ -110,28 +99,3 @@ const styles = StyleSheet.create({
     backgroundColor: colors.backgroundGray
   }
 });
-
-/**
- * Previous code
- */
-
-// <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
-//   <View>
-//     <Text>Add Video Screen</Text>
-//   </View>
-
-//   {/* <TouchableOpacity onPress={this.onClick}>
-//       <Text>Click here</Text>
-//     </TouchableOpacity> */}
-
-//   <TouchableOpacity onPress={this.navigateTo} style={{ margin: 10 }}>
-//     <Text>Open Get Started Modal</Text>
-//   </TouchableOpacity>
-
-//   <TouchableOpacity onPress={this.signOut} style={{ margin: 10 }}>
-//     <Text>Sign out</Text>
-//   </TouchableOpacity>
-//   <View>
-//     <MyTabs />
-//   </View>
-// </ScrollView>
