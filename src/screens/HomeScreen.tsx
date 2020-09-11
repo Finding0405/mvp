@@ -1,48 +1,33 @@
-import React from "react";
-import {
-  ScrollView,
-  StyleSheet,
-  View,
-  Text,
-  FlatList,
-  TouchableOpacity,
-  RefreshControl,
-  ActivityIndicator,
-  Image,
-  Button,
-  StatusBar,
-} from "react-native";
-import { FlatGrid } from "react-native-super-grid";
-import { connect } from "react-redux";
-
-import { colors, viewport, fontSizes, spaces } from "@styles/theme";
-import { AuthenticationService } from "@services/AuthenticationService";
+import { ModalHeader } from "@components/headers";
+import CommentList from "@components/listItems/CommentList";
+import { BottomSheetModal } from "@components/modals";
+import { PrimaryTextInput } from "@components/textInputs";
+import { Input1 } from "@components/texts";
+import { ViewVideoComponents } from "@components/viewvideocomponent";
+import { PAGE_SIZE } from "@constants/config";
+import { commentModal, IComment, loadMoreList } from "@mocks/CommentModal";
+import { ITag, tagModal } from "@mocks/TagModal";
+import { videoModal } from "@mocks/VideoModal";
+import ViewPager from "@react-native-community/viewpager";
 import { ChallengeRepository } from "@repositories/Challenge";
 import { ProfileRepository } from "@repositories/profile";
+import { AuthenticationService } from "@services/AuthenticationService";
+import { colors, fontSizes, viewport } from "@styles/theme";
+import React from "react";
+import {
+  ActivityIndicator,
+  FlatList,
+  RefreshControl,
+  StatusBar,
+  StyleSheet,
+  View,
+} from "react-native";
+import { connect } from "react-redux";
+import { RouteNames } from "@navigation/routes";
 
-import { ModalHeader } from "@components/headers";
-
-import CommentList from "@components/listItems/CommentList";
-
-import OptionsPicker from "@components/modals/OptionsPickerModal";
-
-import { PrimaryTextInput } from "@components/textInputs";
-import { openShareModal } from "@utils/ShareUtil";
-import Colors from "@constants/Colors";
-import { BottomSheetModal } from "@components/modals";
-import TagList from "@components/listItems/TagList";
-import PrimaryButton from "@components/form/PrimaryButton";
-import TagView from "@components/listItems/TagView";
-import { PAGE_SIZE } from "@constants/config";
-import { videoModal } from "@mocks/VideoModal";
-import { commentModal, IComment, loadMoreList } from "@mocks/CommentModal";
-import { tagModal, ITag } from "@mocks/TagModal";
-
-import { ViewVideoComponents } from "@components/viewvideocomponent";
-import ViewPager from "@react-native-community/viewpager";
-import { ListItem } from "react-native-elements";
-
-interface IProps {}
+interface IProps {
+  navigation: any;
+}
 interface IState {
   isBottomSheetVisible: boolean;
   isShareModalVisible: boolean;
@@ -108,7 +93,39 @@ export class HomeScreen extends React.Component<IProps, IState> {
       }
     );
   };
+  private openCommentSheet = () => {
+    this.setState({ isBottomSheetVisible: true });
+  };
+  private dismissCommentSheet = () => {
+    this.setState({ isBottomSheetVisible: false });
+  };
+  private onRefresh = () => {
+    this.setState({ isRefreshing: true }, () => {
+      commentModal.push({
+        id: 29,
+        userName: "test",
+        profileImage: "f",
+        comment: "abc",
+      });
+    }); // true isRefreshing flag for enable pull to refresh indicator
+    this.setState({ isRefreshing: false, CommentModal: commentModal });
+  };
+  private getComment = () => {};
+  handleLoadMore = () => {
+    var commentArr: Array<IComment> = this.state.CommentModal;
+    loadMoreList.map((item) => {
+      commentArr.push(item);
+    });
+  };
+  private itemSeparator = () => <View style={styles.itemSepatorStyle} />;
 
+  private renderComment = ({ item, index }) => <CommentList item={item} />;
+  private onSwipeRight = () => {
+    this.props.navigation.navigate(RouteNames.viewProfile);
+  };
+  private onSwipeLeft = () => {
+    this.props.navigation.navigate(RouteNames.viewChallenge);
+  };
   public render() {
     console.log(" Redux auth token ", AuthenticationService.getAccessToken());
     const childRef = React.createRef();
@@ -117,58 +134,102 @@ export class HomeScreen extends React.Component<IProps, IState> {
     //   item => item.isSelected === true
     // );
     return (
-      <ViewPager
-        style={styles.viewPager}
-        overScrollMode={"auto"}
-        initialPage={0}
-        orientation={"vertical"}
-        onPageSelected={this.onPageSelected}
-      >
-        {/* <StatusBar translucent /> */}
-        {videoModal.map((item, index) => {
-          return (
-            <View key={index} style={styles.container}>
-              <ViewVideoComponents
-                isPlay={this.state.selectedIndex === index ? true : false}
-                videoUrl={item.videoUrl}
-                posterImage={item.posterImage}
-                userName={item.userName}
-                commentCount={item.commentCount}
-                playCount={item.playCount}
-                voteCount={item.voteCount}
-                profileUrl={item.profileUrl}
-                onCommentCountClick={() => {
-                  console.log("onCommentClick");
-                }}
-                onPlayCountClick={() => {
-                  console.log("onPlayCount");
-                }}
-                onVoteCountClick={() => {
-                  console.log("onVoteCount");
-                }}
-                onProfileClick={() => {
-                  console.log("onProfileClick");
-                }}
-                onVideoEnd={() => {}}
-                onSwipeLeft={() => {
-                  console.log("Swipe Left called");
-                }}
-                onSwipeRight={() => {
-                  console.log("Swipe Right called");
-                }}
-                onSwipeUp={() => {
-                  console.log("Swipe Up called");
-                }}
-                onSwipeDown={() => {
-                  if (this.state.selectedIndex == 0)
-                    console.log("Swipe down called + Api call");
-                  else console.log("Swipe down called");
-                }}
+      <View style={{ width: viewport.width, height: viewport.height * 0.955 }}>
+        <StatusBar translucent />
+        <ViewPager
+          style={styles.viewPager}
+          overScrollMode={"auto"}
+          initialPage={0}
+          orientation={"vertical"}
+          onPageSelected={this.onPageSelected}
+        >
+          {videoModal.map((item, index) => {
+            return (
+              <View key={index} style={styles.container}>
+                <ViewVideoComponents
+                  isPlay={this.state.selectedIndex === index ? true : false}
+                  videoUrl={item.videoUrl}
+                  posterImage={item.posterImage}
+                  userName={item.userName}
+                  commentCount={item.commentCount}
+                  playCount={item.playCount}
+                  voteCount={item.voteCount}
+                  profileUrl={item.profileUrl}
+                  onCommentCountClick={this.openCommentSheet}
+                  onPlayCountClick={() => {
+                    console.log("onPlayCount");
+                  }}
+                  onVoteCountClick={() => {
+                    console.log("onVoteCount");
+                  }}
+                  onProfileClick={() => {
+                    console.log("onProfileClick");
+                  }}
+                  onVideoEnd={() => {}}
+                  onSwipeLeft={this.onSwipeLeft}
+                  onSwipeRight={this.onSwipeRight}
+                  onSwipeUp={() => {
+                    console.log("Swipe Up called");
+                  }}
+                  onSwipeDown={() => {
+                    if (this.state.selectedIndex == 0)
+                      console.log("Swipe down called + Api call");
+                    else console.log("Swipe down called");
+                  }}
+                />
+              </View>
+            );
+          })}
+        </ViewPager>
+
+        <BottomSheetModal
+          maxHeight={viewport.height * 0.66}
+          isModalVisible={this.state.isBottomSheetVisible}
+          dismiss={this.dismissCommentSheet}
+        >
+          <ModalHeader
+            leftComponent={<View />}
+            headerCenterTitle="Comments"
+            containerStyle={[
+              styles.headerContainerStyle,
+              {
+                backgroundColor: colors.sheetBackground,
+              },
+            ]}
+            onRightIconPressed={this.dismissCommentSheet}
+          />
+
+          <View style={styles.bottomView}>
+            <FlatList
+              data={this.state.CommentModal}
+              refreshControl={
+                <RefreshControl
+                  refreshing={this.state.isRefreshing}
+                  onRefresh={this.onRefresh}
+                />
+              }
+              ListFooterComponent={this.renderFooter}
+              contentContainerStyle={styles.contentContainerStyle}
+              ItemSeparatorComponent={this.itemSeparator}
+              onEndReached={this.handleLoadMore}
+              renderItem={this.renderComment}
+            />
+            <View style={styles.commentView}>
+              <PrimaryTextInput
+                placeholderTextColor={colors.grey9}
+                inputStyle={styles.inputStyle}
+                containerStyle={styles.primaryTextInputStyle}
+                placeholder={"Add a comment..."}
+                getFinalValue={this.getComment}
               />
+              <View style={styles.btnView}>
+                <Input1 style={styles.emojiIconStyle}>e</Input1>
+                <Input1 style={styles.tagIconStyle}>@</Input1>
+              </View>
             </View>
-          );
-        })}
-      </ViewPager>
+          </View>
+        </BottomSheetModal>
+      </View>
     );
   }
 }
@@ -214,6 +275,7 @@ const styles = StyleSheet.create({
   primaryTextInputStyle: {
     width: viewport.width * 0.8,
     paddingLeft: 10,
+    height: 50,
   },
   tagIconStyle: {
     paddingEnd: 18,
@@ -228,12 +290,12 @@ const styles = StyleSheet.create({
     letterSpacing: 0.35,
     fontWeight: "300",
   },
-  flatGridStyle: { marginTop: 10, height: 450 },
+
   titleStyle: {
     paddingTop: 30,
     paddingHorizontal: 20,
     fontFamily: "OpenSans",
-    fontSize: 16,
+    fontSize: fontSizes.f5,
     fontWeight: "300",
     fontStyle: "normal",
     lineHeight: 22,

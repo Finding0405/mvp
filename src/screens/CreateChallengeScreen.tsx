@@ -3,7 +3,7 @@ import { AddEditIcon } from "@components/addediticon";
 import PrimaryButton from "@components/form/PrimaryButton";
 import { ModalHeader, ScreenHeader } from "@components/headers";
 import { CommonImage } from "@components/images";
-import TagList from "@components/listItems/TagList";
+import TagList from "@components/listItems/TagImageItem";
 import TagView from "@components/listItems/TagView";
 import { BottomSheetModal } from "@components/modals";
 import Prize from "@components/prize/Prize";
@@ -235,7 +235,6 @@ export class CreateChallengeScreen extends React.Component<IProps, IState> {
                 horizontal={true}
                 style={styles.flatGridStyle}
                 showsHorizontalScrollIndicator={false}
-                spacing={20}
                 data={this.state.taggedData}
                 renderItem={({ index, item }) => (
                   <TagList
@@ -250,15 +249,15 @@ export class CreateChallengeScreen extends React.Component<IProps, IState> {
                 textStyles={{
                   color: this.state.isOneSelected ? colors.white : colors.grey9,
                 }}
-                onPress={this.onTagDoneClick}
-                customStyles={[
-                  styles.buttonStyle,
-                  {
-                    backgroundColor: this.state.isOneSelected
-                      ? colors.rizeBlue
-                      : colors.veryLightPink,
-                  },
-                ]}
+                onPress={this.dismissBottomSheet}
+                customStyles={{
+                  backgroundColor: this.state.isOneSelected
+                    ? colors.rizeBlue
+                    : colors.veryLightPink,
+                  borderRadius: 20,
+                  alignSelf: "center",
+                  marginBottom: 20,
+                }}
               />
             </BottomSheetModal>
           </View>
@@ -311,12 +310,12 @@ const styles = StyleSheet.create({
   },
   titleStyle: {
     fontFamily: "OpenSans",
-    fontSize: 20,
+    fontSize: fontSizes.f5,
     fontWeight: "300",
     fontStyle: "normal",
     letterSpacing: 0.44,
     paddingHorizontal: 10,
-    textAlign: "center",
+
     marginTop: 20,
     color: colors.almostBlack,
   },

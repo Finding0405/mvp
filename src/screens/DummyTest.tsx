@@ -31,7 +31,7 @@ import { PrimaryTextInput } from "@components/textInputs";
 import { openShareModal } from "@utils/ShareUtil";
 import Colors from "@constants/Colors";
 import { BottomSheetModal } from "@components/modals";
-import TagList from "@components/listItems/TagList";
+import TagList from "@components/listItems/TagImageItem";
 import PrimaryButton from "@components/form/PrimaryButton";
 import TagView from "@components/listItems/TagView";
 import { PAGE_SIZE } from "@constants/config";
