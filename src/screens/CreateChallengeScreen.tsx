@@ -96,6 +96,24 @@ export class CreateChallengeScreen extends React.Component<IProps, IState> {
       description: value,
     });
   };
+
+  private renderSelectedTag = ({ index, item }) => (
+    <TagView item={item} onTagRemoveClick={this.onTagRemoveClick} />
+  );
+
+  private onTagRemoveClick = (item) => {
+    const updatedTaggedData = this.state.taggedData;
+    const tempTaggedData = updatedTaggedData.map((tagItem) => {
+      if (tagItem.id === item.id) {
+        tagItem.isSelected = false;
+      }
+      return tagItem;
+    });
+
+    this.setState({
+      taggedData: tempTaggedData,
+    });
+  };
   public render() {
     const filterArr = this.state.taggedData.filter(
       (item) => item.isSelected === true
@@ -178,24 +196,7 @@ export class CreateChallengeScreen extends React.Component<IProps, IState> {
               data={filterArr}
               showsHorizontalScrollIndicator={false}
               ItemSeparatorComponent={this.itemSeparator}
-              renderItem={({ index, item }) => (
-                <TagView
-                  item={item}
-                  onTagRemoveClick={() => {
-                    const updatedTaggedData = this.state.taggedData;
-                    const tempTaggedData = updatedTaggedData.map((tagItem) => {
-                      if (tagItem.id === item.id) {
-                        tagItem.isSelected = false;
-                      }
-                      return tagItem;
-                    });
-
-                    this.setState({
-                      taggedData: tempTaggedData,
-                    });
-                  }}
-                />
-              )}
+              renderItem={this.renderSelectedTag}
             />
           </View>
           <View style={{ marginTop: 20 }}>

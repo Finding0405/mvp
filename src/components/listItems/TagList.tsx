@@ -1,10 +1,9 @@
-import React from "react";
-import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
-
-import { viewport } from "@styles/viewport";
-import { colors } from "@styles/colors";
-import { color } from "react-native-reanimated";
 import { CommonImage } from "@components/images";
+import { colors } from "@styles/colors";
+import { viewport } from "@styles/viewport";
+import React from "react";
+import { StyleSheet, Text, TouchableOpacity } from "react-native";
+
 /**
  * This component is used to display tag view.
  *
