@@ -1,13 +1,13 @@
 import { AddEditIcon } from "@components/addediticon";
-import { ScreenContainer } from "@components/containers";
+import ListContainer from "@components/containers/ListContainer";
 import { ScreenHeader } from "@components/headers";
 import { AccountInfoRow } from "@components/settings/AccountInfoRow";
 import { SettingsRow } from "@components/settings/SettingRow";
 import { Input1 } from "@components/texts";
 import { RouteNames } from "@navigation/routes";
-import { colors, viewport } from "@styles/theme";
+import { colors, viewport, fontSizes } from "@styles/theme";
 import React from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { connect } from "react-redux";
 
 interface IProps {
@@ -32,7 +32,7 @@ export class SettingsScreen extends React.Component<IProps, IState> {
   };
   public render() {
     return (
-      <ScreenContainer>
+      <ListContainer>
         <ScreenHeader
           headerCenterTitle={"Settings"}
           containerStyle={styles.headerStyle}
@@ -40,70 +40,62 @@ export class SettingsScreen extends React.Component<IProps, IState> {
           rightComponent={<View />}
         />
 
-        <ScrollView showsVerticalScrollIndicator={false}>
-          <View style={styles.containerView}>
-            <View style={styles.dividerView} />
-            <SettingsRow
-              title={"ACCOUNT INFORMATION"}
-              onPress={this.onClickAccountInformation}
-            />
-            <AccountInfoRow title={"Email"} info={""} />
-            <AccountInfoRow title={"Phone"} info={""} />
-            <AccountInfoRow title={"Birthday"} info={""} />
-            <AccountInfoRow title={"Location"} info={""} />
-            <View style={styles.rowView}>
-              <Text style={styles.infoStyle}>Interest</Text>
-              <AddEditIcon isAdd={false} />
-            </View>
-            <View style={styles.dividerView} />
-            <SettingsRow
-              title={"PROFILE INFORMATION"}
-              onPress={this.onClickProfileInformation}
-            />
-            <AccountInfoRow title={"Username"} info={""} />
-            <AccountInfoRow title={"Bio"} info={""} />
-            <View style={styles.rowView}>
-              <Text style={styles.infoStyle}>Profile Picture</Text>
-              <AddEditIcon isAdd={false} />
-            </View>
-            <View style={styles.dividerView} />
-            <SettingsRow title={"ABOUT"} />
-            <SettingsRow
-              title={"Terms of Service"}
-              titleStyle={styles.infoStyle}
-            />
-            <SettingsRow
-              title={"Privacy Policy"}
-              titleStyle={styles.infoStyle}
-            />
-            <SettingsRow
-              title={"Community Guidelines"}
-              titleStyle={styles.infoStyle}
-            />
-            <View style={styles.dividerView} />
-            <SettingsRow title={"SUPPORT"} />
-            <SettingsRow
-              title={"Report a Problem"}
-              titleStyle={styles.infoStyle}
-            />
-            <SettingsRow title={"Help Center"} titleStyle={styles.infoStyle} />
-            <SettingsRow
-              title={"Safety Center"}
-              titleStyle={styles.infoStyle}
-            />
-            <SettingsRow
-              title={"Edit Password"}
-              titleStyle={styles.infoStyle}
-            />
-            <View style={styles.dividerView} />
-            <View style={styles.rowView}>
-              <Input1 style={styles.infoStyle}>Clear Cache</Input1>
-              <Input1 style={styles.infoStyle}>0MB</Input1>
-            </View>
-            <Input1 style={styles.versionStyle}>Rize v1.0.0</Input1>
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          style={styles.container}
+        >
+          <View style={styles.dividerView} />
+          <SettingsRow
+            title={"ACCOUNT INFORMATION"}
+            onPress={this.onClickAccountInformation}
+          />
+          <AccountInfoRow title={"Email"} info={""} />
+          <AccountInfoRow title={"Phone"} info={""} />
+          <AccountInfoRow title={"Birthday"} info={""} />
+          <AccountInfoRow title={"Location"} info={""} />
+          <View style={styles.rowView}>
+            <Input1 style={styles.infoStyle}>Interest</Input1>
+            <AddEditIcon isAdd={false} />
           </View>
+          <View style={styles.dividerView} />
+          <SettingsRow
+            title={"PROFILE INFORMATION"}
+            onPress={this.onClickProfileInformation}
+          />
+          <AccountInfoRow title={"Username"} info={""} />
+          <AccountInfoRow title={"Bio"} info={""} />
+          <View style={styles.rowView}>
+            <Input1 style={styles.infoStyle}>Profile Picture</Input1>
+            <AddEditIcon isAdd={false} />
+          </View>
+          <View style={styles.dividerView} />
+          <SettingsRow title={"ABOUT"} />
+          <SettingsRow
+            title={"Terms of Service"}
+            titleStyle={styles.infoStyle}
+          />
+          <SettingsRow title={"Privacy Policy"} titleStyle={styles.infoStyle} />
+          <SettingsRow
+            title={"Community Guidelines"}
+            titleStyle={styles.infoStyle}
+          />
+          <View style={styles.dividerView} />
+          <SettingsRow title={"SUPPORT"} />
+          <SettingsRow
+            title={"Report a Problem"}
+            titleStyle={styles.infoStyle}
+          />
+          <SettingsRow title={"Help Center"} titleStyle={styles.infoStyle} />
+          <SettingsRow title={"Safety Center"} titleStyle={styles.infoStyle} />
+          <SettingsRow title={"Edit Password"} titleStyle={styles.infoStyle} />
+          <View style={styles.dividerView} />
+          <View style={styles.rowView}>
+            <Input1 style={styles.infoStyle}>Clear Cache</Input1>
+            <Input1 style={styles.infoStyle}>0MB</Input1>
+          </View>
+          <Input1 style={styles.versionStyle}>Rize v1.0.0</Input1>
         </ScrollView>
-      </ScreenContainer>
+      </ListContainer>
     );
   }
 }
@@ -112,16 +104,16 @@ export default connect(mapStateToProps, mapDispatchToProps)(SettingsScreen);
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    backgroundColor: colors.backgroundGray,
+    paddingHorizontal: viewport.width * 0.05,
+    backgroundColor: colors.offWhiteBG,
   },
-  containerView: { paddingHorizontal: viewport.width * 0.05 },
+
   headerStyle: {
     backgroundColor: colors.backgroundGray,
   },
   headerTextStyle: {
     fontFamily: "OpenSans",
-    fontSize: 20,
+    fontSize: fontSizes.f7,
     fontWeight: "normal",
     fontStyle: "normal",
     letterSpacing: 0.44,
@@ -136,7 +128,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   infoStyle: {
-    fontSize: 16,
+    fontSize: fontSizes.f5,
     fontWeight: "300",
     fontStyle: "normal",
     lineHeight: 22,
@@ -145,7 +137,7 @@ const styles = StyleSheet.create({
   },
   versionStyle: {
     fontFamily: "OpenSans",
-    fontSize: 12,
+    fontSize: fontSizes.f3,
     fontWeight: "300",
     fontStyle: "normal",
     letterSpacing: 0,

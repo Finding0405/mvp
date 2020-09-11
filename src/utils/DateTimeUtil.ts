@@ -37,7 +37,7 @@ export const getDateDifference = (startdate, enddate) => {
     //to calculate the days, first get the previous month and then subtract it
     startdateMoment.add(years, "years").add(months, "months");
     var days = enddateMoment.diff(startdateMoment, "days");
-    console.log("Dayyssss>>>>>>" + days);
+
     var weeks = days / 7;
     var leftDays = days % 7;
     return {

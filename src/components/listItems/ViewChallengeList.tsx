@@ -1,12 +1,14 @@
 import { graph } from "@assets/images";
+import { ChallengeDeadline } from "@components/challengeDeadline";
+import { CommonImage } from "@components/images";
 import { CommentCount, PlayCount, VoteCount } from "@components/imagewithcount";
 import RankCount from "@components/imagewithcount/RankCount";
-import TimerCount from "@components/imagewithcount/TimerCount";
+import { Input1 } from "@components/texts";
 import { IChallenge } from "@mocks/ChallengesMock";
 import { colors } from "@styles/colors";
 import { viewport } from "@styles/viewport";
 import React from "react";
-import { Image, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 /**
  * This component is used to display tag view.
@@ -20,11 +22,11 @@ interface IProps {
 const ViewChallengeList = (props: IProps) => {
   const { item } = props;
   return (
-    <View style={{ width: viewport.width }}>
-      <Text style={styles.tagStyle}>{item.hashTag}</Text>
+    <View style={styles.container}>
+      <Input1 style={styles.tagStyle}>{item.hashTag}</Input1>
       <View style={styles.mainView}>
         <View style={styles.imageView}>
-          <Image
+          <CommonImage
             style={styles.imageStyle}
             source={{
               uri: item.imageUri,
@@ -33,8 +35,8 @@ const ViewChallengeList = (props: IProps) => {
         </View>
         <View style={styles.columnView}>
           <View style={styles.challengeRow}>
-            <Text style={styles.titleView}>{item.challengeName}</Text>
-            <Image source={graph} />
+            <Input1 style={styles.titleView}>{item.challengeName}</Input1>
+            <CommonImage source={graph} style={styles.imageGraph} />
           </View>
           <View style={styles.subView}>
             <RankCount
@@ -66,7 +68,7 @@ const ViewChallengeList = (props: IProps) => {
               />
             </View>
             <View style={styles.itemView}>
-              <TimerCount count={"1 day"} textStyle={styles.msgView} />
+              <ChallengeDeadline deadlineTime={1599912610000} />
             </View>
           </View>
         </View>
@@ -76,6 +78,7 @@ const ViewChallengeList = (props: IProps) => {
 };
 export default ViewChallengeList;
 const styles = StyleSheet.create({
+  container: { width: viewport.width },
   mainView: {
     flexDirection: "row",
     width: viewport.width * 0.9,
@@ -86,7 +89,8 @@ const styles = StyleSheet.create({
 
     width: viewport.width * 0.6,
   },
-  itemView: { flex: 1 },
+  imageGraph: { width: 20, height: 20 },
+  itemView: { flex: 1, alignItems: "flex-start" },
   tagContainer: { flexDirection: "row", justifyContent: "space-around" },
   titleView: {
     fontFamily: "OpenSans",

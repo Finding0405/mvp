@@ -42,6 +42,8 @@ import { tagModal, ITag } from "@mocks/TagModal";
 import { ViewVideoComponents } from "@components/viewvideocomponent";
 import ViewPager from "@react-native-community/viewpager";
 import DatePicker from "@components/datetimepicker/DateTimePicker";
+import { Input1 } from "@components/texts";
+import { ScreenContainer } from "@components/containers";
 
 interface IProps {}
 interface IState {
@@ -250,6 +252,8 @@ export class HomeScreen extends React.Component<IProps, IState> {
   onOpenSheet = () => {
     this.setState({ isSelectTagModalVisible: true });
   };
+  addVideoClick = () => {};
+  viewChallengeClick = () => {};
   public render() {
     console.log(" Redux auth token ", AuthenticationService.getAccessToken());
 
@@ -260,21 +264,18 @@ export class HomeScreen extends React.Component<IProps, IState> {
     );
 
     return (
-      <View style={{ marginTop: 40, alignSelf: "center" }}>
-        <OptionsPicker data={this.data}>
-          <Text>More Expand</Text>
-        </OptionsPicker>
+      <ScreenContainer>
         <OptionsPicker data={this.visitor}>
-          <Text>Visitors</Text>
+          <Input1>Visitors</Input1>
         </OptionsPicker>
         <OptionsPicker data={this.participant}>
-          <Text>participant</Text>
+          <Input1>participant</Input1>
         </OptionsPicker>
         <OptionsPicker data={this.creator}>
-          <Text>Creator</Text>
+          <Input1>Creator</Input1>
         </OptionsPicker>
         <TouchableOpacity onPress={this.onOpenSheet}>
-          <Text>New Challenge Popup</Text>
+          <Input1>New Challenge Popup</Input1>
         </TouchableOpacity>
 
         <BottomSheetModal
@@ -294,27 +295,29 @@ export class HomeScreen extends React.Component<IProps, IState> {
             onRightIconPressed={this.onCloseSheet}
           />
           <View style={styles.bottomSheetView}>
-            <Text style={styles.infoView}>Your challenge has been posted.</Text>
-            <Text style={styles.msgView}>
+            <Input1 style={styles.infoView}>
+              Your challenge has been posted.
+            </Input1>
+            <Input1 style={styles.msgView}>
               Copy the link below to invite people to view and participate in
               your challenge.
-            </Text>
-            <Text style={styles.copyLinkView}>Copy Link</Text>
+            </Input1>
+            <Input1 style={styles.copyLinkView}>Copy Link</Input1>
             <PrimaryButton
               title={"Add a Video"}
               textStyles={styles.videoBtnView}
               customStyles={styles.videoBtnCustomStyle}
-              onPress={() => {}}
+              onPress={this.addVideoClick}
             />
             <PrimaryButton
               title={"View Challenge"}
               textStyles={styles.viewChallengeBtnStyle}
               customStyles={styles.viewChallengeCustomStyle}
-              onPress={() => {}}
+              onPress={this.viewChallengeClick}
             />
           </View>
         </BottomSheetModal>
-      </View>
+      </ScreenContainer>
       // <View>
       //   <OptionsPicker data={this.data}>
       //     <Text>More Expand</Text>
@@ -605,7 +608,7 @@ const styles = StyleSheet.create({
     paddingTop: 30,
     paddingHorizontal: 20,
     fontFamily: "OpenSans",
-    fontSize: 16,
+    fontSize: fontSizes.f5,
     fontWeight: "300",
     fontStyle: "normal",
     lineHeight: 22,
@@ -621,7 +624,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: viewport.width * 0.05,
   },
   infoView: {
-    fontSize: 16,
+    fontSize: fontSizes.f5,
     fontWeight: "normal",
     fontStyle: "normal",
     letterSpacing: 0.35,
@@ -630,7 +633,7 @@ const styles = StyleSheet.create({
     paddingTop: 40,
   },
   msgView: {
-    fontSize: 16,
+    fontSize: fontSizes.f5,
     fontWeight: "300",
     fontStyle: "normal",
     lineHeight: 22,
@@ -639,7 +642,7 @@ const styles = StyleSheet.create({
     paddingBottom: 20,
   },
   copyLinkView: {
-    fontSize: 16,
+    fontSize: fontSizes.f5,
     fontWeight: "300",
     fontStyle: "normal",
     letterSpacing: 0.35,
@@ -647,7 +650,7 @@ const styles = StyleSheet.create({
     paddingBottom: 20,
   },
   videoBtnView: {
-    fontSize: 24,
+    fontSize: fontSizes.f9,
     fontWeight: "normal",
     fontStyle: "normal",
     letterSpacing: 0.53,
@@ -665,7 +668,7 @@ const styles = StyleSheet.create({
   },
   viewChallengeBtnStyle: {
     fontFamily: "OpenSans",
-    fontSize: 24,
+    fontSize: fontSizes.f9,
     fontWeight: "normal",
     fontStyle: "normal",
     letterSpacing: 0.53,

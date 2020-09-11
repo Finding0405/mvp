@@ -2,18 +2,18 @@ import { Clock, ClockInactive } from "@assets/images";
 import { Input1 } from "@components/texts";
 import {
   DAYS,
+  LABLE_H,
+  LABLE_M,
   MONTHS,
   SINGLE_SPACE,
   WEEKS,
-  LABLE_H,
-  LABLE_M
 } from "@constants/config";
 import { colors, fontSizes } from "@styles/theme";
 import {
   getDateDifference,
   getDateFormat,
   getTimeDifference,
-  getTimestampToDate
+  getTimestampToDate,
 } from "@utils/DateTimeUtil";
 import React from "react";
 import { StyleSheet, View } from "react-native";
@@ -35,7 +35,7 @@ export default function ChallengeDeadline(props: IProps): React.ReactElement {
     digitStyle,
     digitTxtStyle,
     timeLabelStyle,
-    separatorStyle
+    separatorStyle,
   } = props;
   var now = getDateFormat(new Date());
   var then = getTimestampToDate(deadlineTime);
@@ -62,9 +62,13 @@ export default function ChallengeDeadline(props: IProps): React.ReactElement {
   return (
     <View>
       <View style={styles.counterStyle}>
-        {isTimeView ? <Clock /> : <ClockInactive />}
+        {isTimeView ? (
+          <Clock width={16} height={16} />
+        ) : (
+          <ClockInactive width={16} height={16} />
+        )}
         {!isTimeView ? (
-          <Input1>{displayTime}</Input1>
+          <Input1 style={styles.textStyle}>{displayTime}</Input1>
         ) : (
           <CountDown
             size={8}
@@ -89,21 +93,33 @@ export default function ChallengeDeadline(props: IProps): React.ReactElement {
 const styles = StyleSheet.create({
   counterStyle: {
     flexDirection: "row",
-    alignItems: "center"
+    alignItems: "center",
+  },
+  textStyle: {
+    fontFamily: "OpenSans",
+    marginLeft: 8,
+    fontSize: fontSizes.f7,
+    fontWeight: "300",
+    fontStyle: "normal",
+    letterSpacing: 0.44,
+    color: colors.black,
   },
   separatorStyle: {
     color: colors.gray,
-    padding: 0
+    padding: 0,
   },
   timeLabelStyle: {
-    color: colors.black
+    color: colors.black,
+    alignItems: "center",
   },
+
   digitTxtStyle: {
     color: colors.coral,
     padding: 0,
-    fontSize: fontSizes.f4
+    fontSize: fontSizes.f4,
   },
   digitStyle: {
-    backgroundColor: colors.offWhiteBG
-  }
+    backgroundColor: colors.offWhiteBG,
+    fontSize: fontSizes.f4,
+  },
 });

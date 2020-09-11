@@ -5,11 +5,11 @@ import { ChallengeIcon } from "@components/images/ChallengeIcon";
 import { PrimaryTextInput, TextAreaInput } from "@components/textInputs";
 import { Input1Black, Input1Gray } from "@components/texts";
 import { colors, fontSizes, viewport } from "@styles/theme";
+import { openImagePicker } from "@utils/ImagePickerUtils";
 import { getInitials } from "@utils/InitialsUtils";
 import { Logger } from "@utils/Logger";
 import React from "react";
 import { StyleSheet, View } from "react-native";
-import ImagePicker from "react-native-image-picker";
 import { connect } from "react-redux";
 
 interface IProps {
@@ -50,28 +50,19 @@ export class ProfileInformationScreen extends React.Component<IProps, IState> {
   };
   private onCancelClick = () => {};
   private onAcceptClick = () => {};
-  private selectFile = () => {
-    var options = {
-      title: "Select Image",
-      storageOptions: {
-        skipBackup: true,
-        path: "images",
-      },
-    };
 
-    ImagePicker.showImagePicker(options, (res) => {
-      if (res.didCancel) {
-        Logger.log("User cancelled image picker");
-      } else if (res.error) {
-        Logger.log("ImagePicker Error: ", res.error);
-      } else {
-        let source = res.uri;
+  openImageSelector = () => {
+    openImagePicker()
+      .then((result: any) => {
         this.setState({
-          avatarSource: source,
+          avatarSource: result.uri,
         });
-      }
-    });
+      })
+      .catch((err) => {
+        Logger.log("ERROR>>" + err);
+      });
   };
+
   public render() {
     return (
       <ScreenContainer>
@@ -101,7 +92,7 @@ export class ProfileInformationScreen extends React.Component<IProps, IState> {
             </Input1Black>
             <ChallengeIcon
               imageLink={this.state.avatarSource}
-              onImagePicked={this.selectFile}
+              onImagePicked={this.openImageSelector}
               imageTitle={getInitials("Pooja Soni")}
               showInitials={false}
             />
@@ -142,7 +133,7 @@ const styles = StyleSheet.create({
   },
   headerTextStyle: {
     fontFamily: "OpenSans",
-    fontSize: 20,
+    fontSize: fontSizes.f7,
     fontWeight: "normal",
     fontStyle: "normal",
     letterSpacing: 0.44,
@@ -158,7 +149,7 @@ const styles = StyleSheet.create({
   },
   profileText: {
     fontFamily: "OpenSans",
-    fontSize: 16,
+    fontSize: fontSizes.f5,
     fontWeight: "300",
     fontStyle: "normal",
     letterSpacing: 0.35,
@@ -167,7 +158,7 @@ const styles = StyleSheet.create({
   },
   infoView: {
     fontFamily: "OpenSans",
-    fontSize: 16,
+    fontSize: fontSizes.f5,
     fontWeight: "300",
     fontStyle: "normal",
     letterSpacing: 0.35,
@@ -191,7 +182,7 @@ const styles = StyleSheet.create({
   },
   cancelTextView: {
     fontFamily: "OpenSans",
-    fontSize: 24,
+    fontSize: fontSizes.f9,
     fontWeight: "normal",
     fontStyle: "normal",
     letterSpacing: 0.53,
@@ -200,7 +191,7 @@ const styles = StyleSheet.create({
     paddingTop: 5,
   },
   acceptTextView: {
-    fontSize: 24,
+    fontSize: fontSizes.f9,
     fontWeight: "normal",
     fontStyle: "normal",
     letterSpacing: 0.53,

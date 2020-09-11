@@ -1,7 +1,7 @@
 import React, { Component } from "react";
 import { Input, InputProps } from "react-native-elements";
 import { View, Text, StyleSheet } from "react-native";
-import { viewport, colors } from "@styles/theme";
+import { viewport, colors, fontSizes } from "@styles/theme";
 import { CountryCode } from "react-native-country-picker-modal/lib/types";
 import { CountryPickerModal } from "@components/modals";
 
@@ -113,11 +113,13 @@ export default MobileNumberInput;
 const styles = StyleSheet.create({
   defaultStyle: {
     width: viewport.width * 0.922,
+    height: 50,
   },
   defaultInputStyle: {
     height: 22,
+
     fontFamily: "OpenSans",
-    fontSize: 16,
+    fontSize: fontSizes.f5,
     fontWeight: "300",
     fontStyle: "normal",
     letterSpacing: 0.35,

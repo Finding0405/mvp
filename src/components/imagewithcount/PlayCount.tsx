@@ -38,5 +38,5 @@ export const styles = StyleSheet.create({
     color: colors.white,
     marginLeft: 5,
   },
-  imgStyle: { width: 20, height: 20 },
+  imgStyle: { width: 16, height: 16 },
 });
