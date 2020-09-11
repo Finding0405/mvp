@@ -5,7 +5,7 @@ import ImagePicker from "react-native-image-picker";
 import { colors, viewport } from "@styles/theme";
 import { ModalHeader } from "@components/headers";
 import { TouchableOpacity, FlatList } from "react-native-gesture-handler";
-import { ImageView } from "@components/images/ImageView";
+import { ChallengeIcon } from "@components/images/ChallengeIcon";
 import { Avatar } from "react-native-elements";
 import { BottomSheetModal } from "@components/modals";
 import { Logger } from "@utils/Logger";
@@ -86,7 +86,7 @@ export class ChallengesScreen extends React.Component<IProps, IState> {
         <View style={styles.horizontalView}>
           <Text style={styles.challengeIconView}>Challenge Icon</Text>
 
-          <ImageView
+          <ChallengeIcon
             imageLink={this.state.avatarSource}
             imageTitle={getInitials("Pooja Soni")}
             showInitials={true}

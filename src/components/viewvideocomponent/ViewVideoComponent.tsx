@@ -9,7 +9,10 @@ import { CommonImage } from "@components/images";
 import { coinLogo } from "@assets/images";
 import { VideoPlayer } from "@components/videoPlayers";
 import GestureRecognizer from "react-native-swipe-gestures";
-
+import MoreIcon from "@assets/img/More.svg";
+import OptionsPicker from "@components/modals/OptionsPickerModal";
+import { openShareModal } from "@utils/ShareUtil";
+import { shareData } from "@mocks/ShareModal";
 /**
  * To display video with vote,play,comments count
  * @author Akshay Ambaliya
@@ -86,11 +89,9 @@ const ViewVideoComponents = (props: IProps) => {
             onPress={onProfileClick}
           />
           <View style={styles.coinView}>
-            <CommonImage
-              resizeMode={"contain"}
-              source={coinLogo}
-              containerStyle={styles.coinImgStyle}
-            />
+            <OptionsPicker data={shareData}>
+              <MoreIcon />
+            </OptionsPicker>
           </View>
         </View>
 

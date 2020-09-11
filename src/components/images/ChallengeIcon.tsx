@@ -12,7 +12,7 @@ interface IProps extends AvatarProps {
   onImagePicked: () => void;
 }
 //ChallengeIcon
-export const ImageView = (props: IProps) => {
+export const ChallengeIcon = (props: IProps) => {
   const { imageLink, onImagePicked, imageTitle, showInitials } = props;
 
   return (

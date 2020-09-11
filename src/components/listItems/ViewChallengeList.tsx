@@ -6,7 +6,7 @@ import { IChallenge } from "@mocks/ChallengesMock";
 import { viewport } from "@styles/viewport";
 import { VoteCount, PlayCount, CommentCount } from "@components/imagewithcount";
 import RankCount from "@components/imagewithcount/RankCount";
-import { ChallengeDeadline } from "@components/challengeDeadline";
+import TimerCount from "@components/imagewithcount/TimerCount";
 
 /**
  * This component is used to display tag view.
@@ -23,25 +23,16 @@ const ViewChallengeList = (props: IProps) => {
     <View style={{ width: viewport.width }}>
       <Text style={styles.tagStyle}>{item.hashTag}</Text>
       <View style={styles.mainView}>
-        <View style={{ width: viewport.width * 0.2 }}>
+        <View style={styles.imageView}>
           <Image
-            style={{ borderRadius: 10, width: 79, height: 125 }}
+            style={styles.imageStyle}
             source={{
-              uri:
-                "https://www.rd.com/wp-content/uploads/2017/09/01-shutterstock_476340928-Irina-Bg-1024x683.jpg",
+              uri: item.imageUri,
             }}
           />
         </View>
-        <View
-          style={{
-            width: viewport.width * 0.7,
-            justifyContent: "space-around",
-            paddingStart: viewport.width * 0.05,
-          }}
-        >
-          <View
-            style={{ flexDirection: "row", justifyContent: "space-between" }}
-          >
+        <View style={styles.columnView}>
+          <View style={styles.challengeRow}>
             <Text style={styles.titleView}>{item.challengeName}</Text>
             <Image source={require("../../assets/img/new/google.png")} />
           </View>
@@ -75,7 +66,7 @@ const ViewChallengeList = (props: IProps) => {
               />
             </View>
             <View style={styles.itemView}>
-              <CommentCount count={"1 day"} textStyle={styles.msgView} />
+              <TimerCount count={"1 day"} textStyle={styles.msgView} />
             </View>
           </View>
         </View>
@@ -123,4 +114,12 @@ const styles = StyleSheet.create({
     letterSpacing: 0.27,
     color: colors.countColor,
   },
+  imageView: { width: viewport.width * 0.2 },
+  imageStyle: { borderRadius: 10, width: 79, height: 125 },
+  columnView: {
+    width: viewport.width * 0.7,
+    justifyContent: "space-around",
+    paddingStart: viewport.width * 0.05,
+  },
+  challengeRow: { flexDirection: "row", justifyContent: "space-between" },
 });
