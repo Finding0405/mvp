@@ -17,7 +17,7 @@ import { colors } from "@styles/colors";
 import { viewport } from "@styles/viewport";
 import { CreateChallengeScreen } from "@screens/CreateChallengeScreen";
 import { ViewChallengeScreen } from "@screens/ViewChallengeScreen";
-import { ChallengeDummyScreen } from "@screens/ChallengeDummyScreen";
+import { UserChallengeScreen } from "@screens/UserChallengeScreen";
 
 import LeaderboardScreen from "@screens/LeaderboardScreen";
 import { ProfileInformationScreen } from "@screens/ProfileInformationScreen";
@@ -39,7 +39,8 @@ const HomeStack = () => {
         headerShown: false,
       }}
     >
-      <Stack.Screen name={RouteNames.home} component={ChallengeDummyScreen} />
+      <Stack.Screen name={RouteNames.home} component={DummyTest} />
+      {/* <Stack.Screen name={RouteNames.home} component={UserChallengeScreen} /> */}
       {/* <Stack.Screen name={RouteNames.home} component={HomeScreen} /> */}
 
       {/* <Stack.Screen name={RouteNames.settings} component={SettingsScreen} />
@@ -99,7 +100,7 @@ const UserActivitiesStack = () => {
       /> */}
       <Stack.Screen
         name={RouteNames.viewAllUserActivities}
-        component={ChallengeDummyScreen}
+        component={UserChallengeScreen}
       />
     </Stack.Navigator>
   );

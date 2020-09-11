@@ -1,8 +1,8 @@
-import Vote from "@assets/img/vote.svg";
 import { Input1 } from "@components/texts";
 import { colors, fontSizes } from "@styles/theme";
 import React from "react";
 import { StyleSheet, TouchableOpacity } from "react-native";
+import { Vote } from "@assets/images";
 
 interface IProps {
   count: string;
@@ -15,7 +15,7 @@ const VoteCount = (props: IProps) => {
 
   return (
     <TouchableOpacity style={styles.mainView} onPress={onPress}>
-      <Vote />
+      <Vote width={16} height={16} />
       <Input1 style={[styles.countStyle, textStyle]}>{count}</Input1>
     </TouchableOpacity>
   );

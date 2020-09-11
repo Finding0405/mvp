@@ -1,7 +1,11 @@
-import React from "react";
-
-import { View, Text, Image, TouchableOpacity, StyleSheet } from "react-native";
+import { rightArrow } from "@assets/images";
+import { CommonImage } from "@components/images";
+import { Input1 } from "@components/texts";
 import { colors } from "@styles/colors";
+import React from "react";
+import { StyleSheet, TouchableOpacity, View } from "react-native";
+import { fontSizes } from "@styles/theme";
+
 interface IProps {
   title: string;
   titleStyle?: object;
@@ -11,12 +15,9 @@ export const SettingsRow = (props: IProps) => {
   const { title, titleStyle, onPress } = props;
   return (
     <TouchableOpacity style={styles.rowView} onPress={onPress}>
-      <Text style={[styles.defaultTitleStyle, titleStyle]}>{title}</Text>
+      <Input1 style={[styles.defaultTitleStyle, titleStyle]}>{title}</Input1>
       {title != "ABOUT" && title != "SUPPORT" ? (
-        <Image
-          style={{ width: 15, height: 15 }}
-          source={require("../../assets/img/right-arrow.png")}
-        />
+        <CommonImage style={styles.arrowStyle} source={rightArrow} />
       ) : (
         <View />
       )}
@@ -25,7 +26,7 @@ export const SettingsRow = (props: IProps) => {
 };
 const styles = StyleSheet.create({
   defaultTitleStyle: {
-    fontSize: 16,
+    fontSize: fontSizes.f5,
     fontWeight: "300",
     fontStyle: "normal",
     lineHeight: 22,
@@ -37,4 +38,5 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     justifyContent: "space-between",
   },
+  arrowStyle: { width: 15, height: 15 },
 });

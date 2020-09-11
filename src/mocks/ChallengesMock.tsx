@@ -81,3 +81,71 @@ export const ChallengesMock: Array<IChallenge> = [
     postedDay: "1 day",
   },
 ];
+
+export const loadMoreList: Array<IChallenge> = [
+  {
+    id: 6,
+    imageUri:
+      "https://www.rd.com/wp-content/uploads/2017/09/01-shutterstock_476340928-Irina-Bg-1024x683.jpg",
+    hashTag: "#Crossfit6",
+    challengeName: "Ropes Challenge",
+    totalChallenge: 502,
+    completedChallenge: 99,
+    votes: 678,
+    comments: 101,
+    playCount: 100,
+    postedDay: "1 day",
+  },
+  {
+    id: 7,
+    imageUri:
+      "https://www.rd.com/wp-content/uploads/2017/09/01-shutterstock_476340928-Irina-Bg-1024x683.jpg",
+    hashTag: "#Dancing7",
+    challengeName: "Brooklyn Shuffle",
+    totalChallenge: 502,
+    completedChallenge: 99,
+    votes: 678,
+    comments: 101,
+    playCount: 100,
+    postedDay: "1 day",
+  },
+  {
+    id: 8,
+    imageUri:
+      "https://www.rd.com/wp-content/uploads/2017/09/01-shutterstock_476340928-Irina-Bg-1024x683.jpg",
+    hashTag: "#Crossfit8",
+    challengeName: "Ropes Challenge",
+    totalChallenge: 502,
+    completedChallenge: 99,
+    votes: 678,
+    comments: 101,
+    playCount: 100,
+    postedDay: "1 day",
+  },
+  {
+    id: 9,
+    imageUri:
+      "https://www.rd.com/wp-content/uploads/2017/09/01-shutterstock_476340928-Irina-Bg-1024x683.jpg",
+    hashTag: "#Crossfit9",
+    challengeName: "Ropes Challenge",
+    totalChallenge: 502,
+    completedChallenge: 99,
+    votes: 678,
+    comments: 101,
+    playCount: 100,
+    postedDay: "1 day",
+  },
+  {
+    id: 10,
+    imageUri:
+      "https://www.rd.com/wp-content/uploads/2017/09/01-shutterstock_476340928-Irina-Bg-1024x683.jpg",
+    hashTag: "#Crossfit10",
+    challengeName: "Ropes Challenge",
+    totalChallenge: 502,
+    completedChallenge: 99,
+    votes: 678,
+    comments: 101,
+    playCount: 100,
+    postedDay: "1 day",
+  },
+];

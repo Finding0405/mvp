@@ -1,10 +1,8 @@
+import { Input1 } from "@components/texts";
+import { colors, fontSizes } from "@styles/theme";
 import React from "react";
-import { Button, ButtonProps, Image, Text } from "react-native-elements";
-import Icon from "react-native-vector-icons/FontAwesome";
-import { StyleSheet, View, TouchableOpacity } from "react-native";
-import { colors, viewport, fontSizes } from "@styles/theme";
-import { googleLogo } from "@assets/images";
-import Rank from "@assets/img/rank.svg";
+import { StyleSheet, TouchableOpacity } from "react-native";
+import { Rank } from "@assets/images";
 /**
  * @author Pooja Soni
  */
@@ -21,11 +19,10 @@ const RankCount = (props: IProps) => {
 
   return (
     <TouchableOpacity style={styles.mainView} onPress={onPress}>
-      {/* <Image source={googleLogo} style={{ width: 20, height: 20 }} /> */}
-      <Rank />
-      <Text style={[styles.countStyle, textStyle]}>
-        {pendingCount}/{totalCount}
-      </Text>
+      <Rank width={16} height={16} />
+      <Input1 style={[styles.countStyle, textStyle]}>
+        {pendingCount + "/" + totalCount}
+      </Input1>
     </TouchableOpacity>
   );
 };

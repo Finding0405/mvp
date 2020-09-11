@@ -270,7 +270,7 @@ const styles = StyleSheet.create({
   },
   headerTextStyle: {
     fontFamily: "OpenSans",
-    fontSize: 20,
+    fontSize: fontSizes.f7,
     fontWeight: "normal",
     fontStyle: "normal",
     letterSpacing: 0.44,
@@ -286,7 +286,7 @@ const styles = StyleSheet.create({
   },
   interestText: {
     fontFamily: "OpenSans",
-    fontSize: 16,
+    fontSize: fontSizes.f5,
     fontWeight: "300",
     fontStyle: "normal",
     letterSpacing: 0.35,
@@ -294,7 +294,7 @@ const styles = StyleSheet.create({
   },
   infoView: {
     fontFamily: "OpenSans",
-    fontSize: 16,
+    fontSize: fontSizes.f5,
     fontWeight: "300",
     fontStyle: "normal",
     letterSpacing: 0.35,
@@ -317,7 +317,7 @@ const styles = StyleSheet.create({
   },
   cancelTextView: {
     fontFamily: "OpenSans",
-    fontSize: 24,
+    fontSize: fontSizes.f9,
     fontWeight: "normal",
     fontStyle: "normal",
     letterSpacing: 0.53,
@@ -326,7 +326,7 @@ const styles = StyleSheet.create({
     paddingTop: 5,
   },
   acceptTextView: {
-    fontSize: 24,
+    fontSize: fontSizes.f9,
     fontWeight: "normal",
     fontStyle: "normal",
     letterSpacing: 0.53,
@@ -388,7 +388,7 @@ const styles = StyleSheet.create({
   flatGridStyle: { marginTop: 10, height: 450 },
   titleStyle: {
     fontFamily: "OpenSans",
-    fontSize: 20,
+    fontSize: fontSizes.f7,
     fontWeight: "300",
     fontStyle: "normal",
     letterSpacing: 0.44,

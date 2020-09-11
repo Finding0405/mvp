@@ -1,8 +1,8 @@
-import Comment from "@assets/img/comment.svg";
 import { Input1 } from "@components/texts";
 import { colors, fontSizes } from "@styles/theme";
 import React from "react";
 import { StyleSheet, TouchableOpacity } from "react-native";
+import { Comment } from "@assets/images";
 
 interface IProps {
   count: string;
@@ -15,11 +15,11 @@ const CommentCount = (props: IProps) => {
 
   return (
     <TouchableOpacity style={styles.mainView} onPress={onPress}>
-     <Comment fill={{ color: colors.grey }} />
+      <Comment width={16} height={16} />
       <Input1 style={[styles.countStyle, textStyle]}>{count}</Input1>
-      </TouchableOpacity>
-      )
-}
+    </TouchableOpacity>
+  );
+};
 
 export default CommentCount;
 
