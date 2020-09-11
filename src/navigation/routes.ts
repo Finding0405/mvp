@@ -30,4 +30,5 @@ export const RouteNames = {
   pickUserInterests: "PickUserInterests", // user
   settings: "Settings",
   accountInfo: "accountInfo",
+  profileInfo: "profileInfo",
 };

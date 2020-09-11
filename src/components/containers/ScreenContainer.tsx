@@ -34,7 +34,5 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.backgroundGray,
   },
-  defaultContentContainerStyle: {
-    alignItems: "center",
-  },
+  defaultContentContainerStyle: {},
 });

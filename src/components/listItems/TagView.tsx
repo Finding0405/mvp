@@ -1,10 +1,8 @@
-import React from "react";
-import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
-
-import { viewport } from "@styles/viewport";
 import { colors } from "@styles/colors";
-import { color } from "react-native-reanimated";
 import { fontSizes } from "@styles/theme";
+import React from "react";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+
 /**
  * This component is used to display tag view.
  *
@@ -18,7 +16,7 @@ interface ITag {
 }
 interface IProps {
   item: ITag;
-  onTagRemoveClick: () => void;
+  onTagRemoveClick: (item) => void;
 }
 const TagView = (props: IProps) => {
   const { item, onTagRemoveClick } = props;
@@ -26,7 +24,7 @@ const TagView = (props: IProps) => {
     <View style={styles.mainView}>
       <View style={styles.tagContainer}>
         <Text style={styles.tagView}>#{item.tag}</Text>
-        <TouchableOpacity onPress={() => onTagRemoveClick()}>
+        <TouchableOpacity onPress={() => onTagRemoveClick(item)}>
           <Text style={styles.closeIcon}>x</Text>
         </TouchableOpacity>
       </View>
@@ -40,8 +38,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 16,
     paddingHorizontal: 10,
+    paddingVertical: 5,
+    justifyContent: "center",
+    alignItems: "center",
   },
-  imageView: { width: 88, height: 88, borderRadius: 44 },
+
   tagContainer: { flexDirection: "row", justifyContent: "space-around" },
   tagView: {
     fontFamily: "OpenSans",

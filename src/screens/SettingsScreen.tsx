@@ -1,22 +1,18 @@
+import { AddEditIcon } from "@components/addediticon";
+import { ScreenContainer } from "@components/containers";
+import { ScreenHeader } from "@components/headers";
+import { AccountInfoRow } from "@components/settings/AccountInfoRow";
+import { SettingsRow } from "@components/settings/SettingRow";
+import { Input1 } from "@components/texts";
+import { RouteNames } from "@navigation/routes";
+import { colors, viewport } from "@styles/theme";
 import React from "react";
-import {
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  View,
-  Text,
-} from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { connect } from "react-redux";
 
-import { colors, viewport } from "@styles/theme";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { ScreenHeader } from "@components/headers";
-import { SettingsRow } from "@components/settings/SettingRow";
-import { AccountInfoRow } from "@components/settings/AccountInfoRow";
-import { AddEditIcon } from "@components/addediticon";
-import { RouteNames } from "@navigation/routes";
-import { Logger } from "@utils/Logger";
-interface IProps {}
+interface IProps {
+  navigation: any;
+}
 interface IState {}
 
 export const mapStateToProps = (state: any) => {
@@ -29,26 +25,24 @@ export const mapDispatchToProps = (dispatch: any) => {
 
 export class SettingsScreen extends React.Component<IProps, IState> {
   onClickAccountInformation = () => {
-    Logger.log("Test");
     this.props.navigation.navigate(RouteNames.accountInfo);
   };
-  onClickProfileInformation = () => {};
+  onClickProfileInformation = () => {
+    this.props.navigation.navigate(RouteNames.profileInfo);
+  };
   public render() {
     return (
-      <SafeAreaView style={styles.container}>
+      <ScreenContainer>
         <ScreenHeader
           headerCenterTitle={"Settings"}
-          containerStyle={{
-            paddingTop: 10,
-            backgroundColor: colors.backgroundGray,
-          }}
+          containerStyle={styles.headerStyle}
           centerContainerStyle={styles.headerTextStyle}
           rightComponent={<View />}
         />
 
-        <View style={styles.dividerView} />
         <ScrollView showsVerticalScrollIndicator={false}>
-          <View style={{ paddingHorizontal: viewport.width * 0.05 }}>
+          <View style={styles.containerView}>
+            <View style={styles.dividerView} />
             <SettingsRow
               title={"ACCOUNT INFORMATION"}
               onPress={this.onClickAccountInformation}
@@ -59,7 +53,7 @@ export class SettingsScreen extends React.Component<IProps, IState> {
             <AccountInfoRow title={"Location"} info={""} />
             <View style={styles.rowView}>
               <Text style={styles.infoStyle}>Interest</Text>
-              <AddEditIcon isAdd={false} onEditPress={() => {}} />
+              <AddEditIcon isAdd={false} />
             </View>
             <View style={styles.dividerView} />
             <SettingsRow
@@ -70,7 +64,7 @@ export class SettingsScreen extends React.Component<IProps, IState> {
             <AccountInfoRow title={"Bio"} info={""} />
             <View style={styles.rowView}>
               <Text style={styles.infoStyle}>Profile Picture</Text>
-              <AddEditIcon isAdd={false} onEditPress={() => {}} />
+              <AddEditIcon isAdd={false} />
             </View>
             <View style={styles.dividerView} />
             <SettingsRow title={"ABOUT"} />
@@ -103,13 +97,13 @@ export class SettingsScreen extends React.Component<IProps, IState> {
             />
             <View style={styles.dividerView} />
             <View style={styles.rowView}>
-              <Text style={styles.infoStyle}>Clear Cache</Text>
-              <Text style={styles.infoStyle}>0MB</Text>
+              <Input1 style={styles.infoStyle}>Clear Cache</Input1>
+              <Input1 style={styles.infoStyle}>0MB</Input1>
             </View>
-            <Text style={styles.versionStyle}>Rize v1.0.0</Text>
+            <Input1 style={styles.versionStyle}>Rize v1.0.0</Input1>
           </View>
         </ScrollView>
-      </SafeAreaView>
+      </ScreenContainer>
     );
   }
 }
@@ -119,6 +113,10 @@ export default connect(mapStateToProps, mapDispatchToProps)(SettingsScreen);
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: colors.backgroundGray,
+  },
+  containerView: { paddingHorizontal: viewport.width * 0.05 },
+  headerStyle: {
     backgroundColor: colors.backgroundGray,
   },
   headerTextStyle: {

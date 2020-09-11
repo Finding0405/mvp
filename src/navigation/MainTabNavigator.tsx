@@ -41,7 +41,8 @@ const HomeStack = () => {
         headerShown: false
       }}
     >
-      {/* <Stack.Screen name={RouteNames.home} component={HomeScreen} /> */}
+      {/* <Stack.Screen name={RouteNames.home} component={ChallengeDummyScreen} /> */}
+      <Stack.Screen name={RouteNames.home} component={HomeScreen} />
       {/* <Stack.Screen
         name={RouteNames.home}
         component={ProfileInformationScreen}
@@ -51,6 +52,19 @@ const HomeStack = () => {
         name={RouteNames.accountInfo}
         component={AccountInformationScreen}
       /> */}
+
+      {/* <Stack.Screen name={RouteNames.settings} component={SettingsScreen} />
+      <Stack.Screen
+        name={RouteNames.accountInfo}
+        component={AccountInformationScreen}
+      />
+      <Stack.Screen
+        name={RouteNames.profileInfo}
+        component={ProfileInformationScreen}
+      /> */}
+      {/* <Stack.Screen name={RouteNames.home} component={SettingsScreen} /> */}
+      {/* <Stack.Screen name={RouteNames.home} component={SettingsScreen} /> */}
+
       {/* <Stack.Screen name={RouteNames.home} component={ChallengesDetailsScreen} /> */}
 
       {/* <Stack.Screen name={RouteNames.home} component={DummyTest} /> */}
@@ -59,7 +73,7 @@ const HomeStack = () => {
 
       {/* <Stack.Screen name={RouteNames.home} component={ChallengesDetailsScreen} /> */}
       {/* <Stack.Screen name={RouteNames.home} component={UserSearchScreen} /> */}
-      <Stack.Screen name={RouteNames.home} component={ViewChallengeContainer} />
+      {/* <Stack.Screen name={RouteNames.home} component={ViewChallengeContainer} /> */}
     </Stack.Navigator>
   );
 };

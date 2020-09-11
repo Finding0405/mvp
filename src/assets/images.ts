@@ -19,6 +19,7 @@ export const editIcon = require("./img/edit/edit.png");
 export const googleLogo = require("./img/new/google.png");
 export const goldRibbon = require("./img/goldRibbon/goldRibbon.png");
 export const videoPlay = require("./img/video-play.png");
+export const graph = require("./img/new/graph.png");
 
 import BronzeSmall from "./img/BronzeSmall.svg";
 import SilverSmall from "./img/SilverSmall.svg";

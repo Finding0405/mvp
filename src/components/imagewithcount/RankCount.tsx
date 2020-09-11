@@ -4,6 +4,7 @@ import Icon from "react-native-vector-icons/FontAwesome";
 import { StyleSheet, View, TouchableOpacity } from "react-native";
 import { colors, viewport, fontSizes } from "@styles/theme";
 import { googleLogo } from "@assets/images";
+import Rank from "@assets/img/rank.svg";
 /**
  * @author Pooja Soni
  */
@@ -20,7 +21,8 @@ const RankCount = (props: IProps) => {
 
   return (
     <TouchableOpacity style={styles.mainView} onPress={onPress}>
-      <Image source={googleLogo} style={{ width: 20, height: 20 }} />
+      {/* <Image source={googleLogo} style={{ width: 20, height: 20 }} /> */}
+      <Rank />
       <Text style={[styles.countStyle, textStyle]}>
         {pendingCount}/{totalCount}
       </Text>
