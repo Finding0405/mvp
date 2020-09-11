@@ -112,7 +112,7 @@ export default MobileNumberInput;
 
 const styles = StyleSheet.create({
   defaultStyle: {
-    width: viewport.width * 0.922,
+    width: viewport.width * 0.9,
     height: 50,
   },
   defaultInputStyle: {
