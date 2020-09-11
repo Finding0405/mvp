@@ -64,7 +64,7 @@ const HomeStack = () => {
 
       {/* <Stack.Screen name={RouteNames.home} component={ChallengesDetailsScreen} /> */}
 
-      <Stack.Screen name={RouteNames.home} component={CreateChallengeScreen} />
+      {/* <Stack.Screen name={RouteNames.home} component={CreateChallengeScreen} /> */}
       {/* <Stack.Screen name={RouteNames.home} component={ChallengeDummyScreen} /> */}
       {/* <Stack.Screen name={RouteNames.home} component={LeaderboardScreen} /> */}
 
