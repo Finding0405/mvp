@@ -1,18 +1,13 @@
-import React from "react";
-import { Button, ButtonProps } from "react-native-elements";
-import Icon from "react-native-vector-icons/FontAwesome";
-import { StyleSheet, View, StatusBar } from "react-native";
-import { colors, viewport } from "@styles/theme";
-import { PlayCount, CommentCount, VoteCount } from "@components/imagewithcount";
-import { ProfileWithText } from "@components/profilewithtext";
-import { CommonImage } from "@components/images";
-import { coinLogo } from "@assets/images";
-import { VideoPlayer } from "@components/videoPlayers";
-import GestureRecognizer from "react-native-swipe-gestures";
 import MoreIcon from "@assets/img/More.svg";
+import { CommentCount, PlayCount, VoteCount } from "@components/imagewithcount";
 import OptionsPicker from "@components/modals/OptionsPickerModal";
-import { openShareModal } from "@utils/ShareUtil";
+import { ProfileWithText } from "@components/profilewithtext";
+import { VideoPlayer } from "@components/videoPlayers";
 import { shareData } from "@mocks/ShareModal";
+import { colors } from "@styles/theme";
+import React from "react";
+import { StatusBar, StyleSheet, View } from "react-native";
+import GestureRecognizer from "react-native-swipe-gestures";
 /**
  * To display video with vote,play,comments count
  * @author Akshay Ambaliya

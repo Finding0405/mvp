@@ -1,8 +1,11 @@
-import React from "react";
-import { View, Text, Image, StyleSheet } from "react-native";
-
-import { viewport } from "@styles/viewport";
+import { CommonImage } from "@components/images";
+import { Input1 } from "@components/texts";
 import { colors } from "@styles/colors";
+import { fontSizes } from "@styles/theme";
+import { viewport } from "@styles/viewport";
+import React from "react";
+import { StyleSheet, View } from "react-native";
+
 /**
  * This component is used to display comment view.
  *
@@ -15,14 +18,13 @@ const CommentList = (props: IProps) => {
   const { item } = props;
   return (
     <View style={styles.mainView}>
-      <Image
-        defaultSource={require("../../assets/img/new/google.png")}
+      <CommonImage
         style={styles.imageView}
         source={{ uri: item.profileImage }}
       />
       <View style={styles.columnView}>
-        <Text style={styles.userView}>{item.userName}</Text>
-        <Text style={styles.commentView}>{item.comment}</Text>
+        <Input1 style={styles.userView}>{item.userName}</Input1>
+        <Input1 style={styles.commentView}>{item.comment}</Input1>
       </View>
     </View>
   );
@@ -36,7 +38,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: viewport.width * 0.03,
   },
   userView: {
-    fontSize: 12,
+    fontSize: fontSizes.f3,
     fontWeight: "300",
     fontStyle: "normal",
     letterSpacing: 0.27,
@@ -44,7 +46,7 @@ const styles = StyleSheet.create({
   },
   commentView: {
     width: viewport.width * 0.7,
-    fontSize: 12,
+    fontSize: fontSizes.f3,
     fontWeight: "normal",
     fontStyle: "normal",
     lineHeight: 16,
