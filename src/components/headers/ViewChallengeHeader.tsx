@@ -1,216 +1,99 @@
-// import React, { Children } from "react";
-// import { Button, ButtonProps } from "react-native-elements";
-// import Icon from "react-native-vector-icons/FontAwesome";
-// import { StyleSheet, TouchableOpacity, View, Text } from "react-native";
-// import { colors, viewport } from "@styles/theme";
-// import { CommonImage } from "@components/images";
-// import { googleLogo } from "@assets/images";
-// import { SmallText1, SmallText1Black } from "@components/texts";
-// import { Avatar } from "react-native-elements";
+import { Participants } from "@assets/images";
+import { ChallengeDeadline } from "@components/challengeDeadline";
+import { CommonImage } from "@components/images";
+import { Input1 } from "@components/texts";
+import { colors, viewport } from "@styles/theme";
+import React from "react";
+import { StyleSheet, View } from "react-native";
 
-// interface IProps {
-//   onFollowClick: () => void;
-//   profileName: String;
-//   profileHighlights: String;
-//   videos: String;
-//   followers: String;
-//   following: String;
-//   videosPoints: String;
-//   followersPoints: String;
-//   followingPoints: String;
-//   imageURI: String;
-//   videosPointsImg: any;
-//   followersPointsImg: any;
-//   followingPointsImg: any;
-// }
+interface IProps {
+  chellangeHighlights?: String;
+  chellangeEndTime?: number;
+  imageURI?: String;
+  userViews?: String;
+  userLikes?: String;
+}
 
-// const ProfileHeader = (props: IProps) => {
-//   const {
-//     onFollowClick,
-//     profileName,
-//     profileHighlights,
-//     videos,
-//     followers,
-//     following,
-//     videosPoints,
-//     followersPoints,
-//     followingPoints,
-//     videosPointsImg,
-//     followersPointsImg,
-//     followingPointsImg
-//   } = props;
-//   return (
-//     <View style={styles.defaultContainerStyle}>
-//       <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-//         <View style={{ flexDirection: "row", alignItems: "center" }}>
-//           <Avatar
-//             rounded
-//             size={"large"}
-//             source={{
-//               uri:
-//                 "https://s3.amazonaws.com/uifaces/faces/twitter/ladylexy/128.jpg"
-//             }}
-//           />
-//           <Text style={{ marginLeft: 10, fontSize: 15 }}>{profileName}</Text>
-//         </View>
-//         <View>
-//           <Button
-//             icon={<Icon name="arrow-right" size={10} color="white" />}
-//             iconRight
-//             title="Follow"
-//           />
-//         </View>
-//       </View>
-//       <View style={{ flexShrink: 1, marginTop: 8, margin: 5 }}>
-//         <Text>{profileHighlights}</Text>
-//       </View>
-//       <View
-//         style={{
-//           //   width: "80%",
-//           flexDirection: "row",
-//           alignSelf: "center",
-//           justifyContent: "space-evenly"
-//         }}
-//       >
-//         <View style={{ flex: 1, alignItems: "center" }}>
-//           <Text>{videos}</Text>
-//           <Text>Videos</Text>
-//         </View>
-//         <View style={{ flex: 1, alignItems: "center" }}>
-//           <Text>{followers}</Text>
-//           <Text>Followers</Text>
-//         </View>
-//         <View style={{ flex: 1, alignItems: "center" }}>
-//           <Text>{following}</Text>
-//           <Text>Following</Text>
-//         </View>
-//       </View>
-//       <View
-//         style={{
-//           //   width: "80%",
-//           flexDirection: "row",
-//           alignSelf: "center",
-//           marginTop: 5,
-//           justifyContent: "space-between"
-//         }}
-//       >
-//         <View
-//           style={{
-//             flex: 1,
-//             flexDirection: "row",
-//             justifyContent: "center",
-//             alignItems: "center"
-//           }}
-//         >
-//           {props.videosPointsImg}
-//           <Text style={{ marginLeft: 5 }}>{videosPoints}</Text>
-//         </View>
-//         <View
-//           style={{
-//             flex: 1,
-//             flexDirection: "row",
-//             alignItems: "center",
-//             justifyContent: "center"
-//           }}
-//         >
-//           {props.followersPointsImg}
-//           <Text style={{ marginLeft: 5 }}>{followersPoints}</Text>
-//         </View>
-//         <View
-//           style={{
-//             flex: 1,
-//             flexDirection: "row",
-//             alignItems: "center",
-//             justifyContent: "center"
-//           }}
-//         >
-//           {props.followingPointsImg}
-//           <Text style={{ marginLeft: 5 }}>{followingPoints}</Text>
-//         </View>
-//       </View>
-//     </View>
-//   );
-// };
+const VideoChallengeHeader = (props: IProps) => {
+  const {
+    chellangeHighlights,
+    chellangeEndTime,
+    imageURI,
+    userViews,
+    userLikes
+  } = props;
+  const imgURI = { uri: imageURI };
+  return (
+    <View style={styles.defaultContainerStyle}>
+      <View style={styles.header}>
+        <View style={styles.directionRow}>
+          <View style={styles.profileContainer}>
+            <CommonImage containerStyle={styles.profileImg} source={imgURI} />
+          </View>
+          <View style={styles.challengeRoot}>
+            <View style={styles.challengeRow1}>
+              <View style={styles.row1Container}>
+                <View style={styles.directionRow}>
+                  <Participants />
+                  <Input1 style={{ marginLeft: 10 }}>{userLikes}</Input1>
+                </View>
 
-// export default ProfileHeader;
+                <View style={styles.directionRow}>
+                  <ChallengeDeadline deadlineTime={chellangeEndTime} />
+                </View>
+              </View>
+              <View style={styles.userViewsContainer}>
+                <View style={styles.directionRow}>
+                  <Participants />
+                  <Input1 style={{ marginLeft: 10 }}>{userViews}</Input1>
+                </View>
+              </View>
+            </View>
+            <View style={styles.challengeRow2}></View>
+          </View>
+        </View>
+        <View style={styles.challangeHighlight}>
+          <Input1 style={styles.textStyle}>{chellangeHighlights}</Input1>
+        </View>
+      </View>
+    </View>
+  );
+};
 
-// export const styles = StyleSheet.create({
-//   defaultContainerStyle: {
-//     width: viewport.width,
-//     display: "flex",
-//     padding: 15
-//   }
-// });
+export default VideoChallengeHeader;
 
-// <View style={styles.header}>
-// <View style={{ flexDirection: "row" }}>
-//   <View style={{ flex: 0.25, marginBottom: 5 }}>
-//     <Avatar
-//       rounded
-//       size="large"
-//       source={{
-//         uri:
-//           "https://s3.amazonaws.com/uifaces/faces/twitter/ladylexy/128.jpg"
-//       }}
-//     ></Avatar>
-//   </View>
-//   <View
-//     style={{
-//       flex: 0.75,
-
-//       marginBottom: 5,
-//       marginRight: 15
-//     }}
-//   >
-//     <View style={{ width: "80%", marginTop: 10 }}>
-//       <View
-//         style={{
-//           flexDirection: "row",
-//           justifyContent: "space-between"
-//         }}
-//       >
-//         <View
-//           style={{
-//             flexDirection: "row"
-//           }}
-//         >
-//           <Comments />
-//           <Text style={{ marginLeft: 10 }}>0</Text>
-//         </View>
-
-//         <View
-//           style={{
-//             flexDirection: "row"
-//           }}
-//         >
-//           <Comments />
-//           <Text style={{ marginLeft: 10 }}>0</Text>
-//         </View>
-//       </View>
-//       <View
-//         style={{
-//           flexDirection: "row",
-//           justifyContent: "space-between",
-//           marginTop: 10
-//         }}
-//       >
-//         <View
-//           style={{
-//             flexDirection: "row"
-//           }}
-//         >
-//           <Comments />
-//           <Text style={{ marginLeft: 10 }}>0</Text>
-//         </View>
-//       </View>
-//     </View>
-//     <View style={{ flexDirection: "row" }}></View>
-//   </View>
-// </View>
-// <View style={{ flex: 1, marginRight: 10 }}>
-//   <Text style={{ flexShrink: 1 }}>
-//     Welcome to #Crossfit challenge! Submit your best workout clipfor a
-//     chance to win! Don't forget to tag your post and have fun
-//   </Text>
-// </View>
-// </View>
+export const styles = StyleSheet.create({
+  defaultContainerStyle: {
+    width: viewport.width,
+    display: "flex",
+    padding: 15
+  },
+  header: {
+    height: viewport.height * 0.21,
+    width: viewport.width,
+    marginLeft: 10,
+    marginRight: 10
+  },
+  directionRow: { flexDirection: "row" },
+  profileContainer: { flex: 0.25, marginBottom: 5 },
+  challengeRoot: { flex: 0.75, marginBottom: 5, marginRight: 15 },
+  challengeRow1: { width: "80%", marginTop: 10 },
+  challengeRow2: { flexDirection: "row" },
+  row1Container: { flexDirection: "row", justifyContent: "space-between" },
+  challangeHighlight: { flex: 1, marginRight: 10 },
+  textStyle: { flexShrink: 1 },
+  userViewsContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginTop: 10
+  },
+  profileImg: {
+    alignItems: "center",
+    justifyContent: "center",
+    height: 80,
+    width: 80,
+    borderRadius: 40,
+    borderWidth: 1,
+    borderColor: colors.blue
+  }
+});

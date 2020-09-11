@@ -28,6 +28,7 @@ import { UserSearchScreen } from "@screens/SearchScreen";
 
 import { ChallengeDetails } from "@mocks/ChallengesDetailsModal";
 import { ChallengesDetailsScreen } from "@screens/ChallengesDetailsScreen";
+import ViewChallengeContainer from "@modules/challenge/ViewChallengeContainer";
 const SCREEN_HEIGHT = viewport.height;
 
 const Stack = createStackNavigator();
@@ -37,7 +38,7 @@ const HomeStack = () => {
   return (
     <Stack.Navigator
       screenOptions={{
-        headerShown: false,
+        headerShown: false
       }}
     >
       {/* <Stack.Screen name={RouteNames.home} component={HomeScreen} /> */}
@@ -45,20 +46,20 @@ const HomeStack = () => {
         name={RouteNames.home}
         component={ProfileInformationScreen}
       /> */}
-      <Stack.Screen name={RouteNames.settings} component={SettingsScreen} />
-      <Stack.Screen
+      {/* <Stack.Screen name={RouteNames.settings} component={SettingsScreen} /> */}
+      {/* <Stack.Screen
         name={RouteNames.accountInfo}
         component={AccountInformationScreen}
-      />
-          {/* <Stack.Screen name={RouteNames.home} component={ChallengesDetailsScreen} /> */}
+      /> */}
+      {/* <Stack.Screen name={RouteNames.home} component={ChallengesDetailsScreen} /> */}
 
       {/* <Stack.Screen name={RouteNames.home} component={DummyTest} /> */}
       {/* <Stack.Screen name={RouteNames.home} component={ChallengeDummyScreen} /> */}
       {/* <Stack.Screen name={RouteNames.home} component={LeaderboardScreen} /> */}
-      
+
       {/* <Stack.Screen name={RouteNames.home} component={ChallengesDetailsScreen} /> */}
-            {/* <Stack.Screen name={RouteNames.home} component={UserSearchScreen} /> */}
-   
+      {/* <Stack.Screen name={RouteNames.home} component={UserSearchScreen} /> */}
+      <Stack.Screen name={RouteNames.home} component={ViewChallengeContainer} />
     </Stack.Navigator>
   );
 };
@@ -67,7 +68,7 @@ const ChallengesStack = () => {
   return (
     <Stack.Navigator
       screenOptions={{
-        headerShown: false,
+        headerShown: false
       }}
     >
       <Stack.Screen name={RouteNames.challenges} component={ChallengesScreen} />
@@ -106,7 +107,7 @@ const ProfileStack = () => {
   return (
     <Stack.Navigator
       screenOptions={{
-        headerShown: false,
+        headerShown: false
       }}
     >
       <Stack.Screen
@@ -127,19 +128,19 @@ const bottomTabNavigatorConfig = {
       paddingTop: SCREEN_HEIGHT * 0.01,
       backgroundColor: colors.white,
       height: SCREEN_HEIGHT * 0.1,
-      borderTopWidth: 1,
+      borderTopWidth: 1
     },
     labelStyle: {
       paddingBottom: SCREEN_HEIGHT * 0.015,
       fontSize: 12,
-      fontFamily: "OpenSans-Semibold",
-    },
-  },
+      fontFamily: "OpenSans-Semibold"
+    }
+  }
 };
 
 const getScreenOptions = (route: any) => {
   const options: any = {
-    headerShown: false,
+    headerShown: false
   };
 
   switch (route.name) {

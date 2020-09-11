@@ -1,26 +1,20 @@
+import { Participants } from "@assets/images";
+import { ViewChallengeHeader } from "@components/headers";
+import { IVideo, videoModal } from "@mocks/VideoModal";
+import { colors } from "@styles/theme";
+import { viewport } from "@styles/viewport";
 import React from "react";
 import {
+  FlatList,
   RefreshControl,
-  ScrollView,
-  StyleSheet,
-  View,
-  Text,
   StatusBar,
-  Image,
-  TouchableOpacity,
-  FlatList
+  StyleSheet,
+  View
 } from "react-native";
-import { Avatar } from "react-native-elements";
-import { connect } from "react-redux";
-
-import { colors } from "@styles/theme";
-import ScreenHeader from "../components/headers/ScreenHeader";
-import { viewport } from "@styles/viewport";
+import { PodiumIcon } from "@assets/images";
 import EmptyList from "../components/emptyList/EmptyList";
-import ImgPlaceHolder from "../assets/img/PodiumIcon.svg";
-import Comments from "../assets/img/company.svg";
+import ScreenHeader from "../components/headers/ScreenHeader";
 import VideoItem from "../components/listItems/VideoItem";
-import { videoModal, IVideo } from "@mocks/VideoModal";
 
 interface IProps {}
 interface IState {
@@ -30,15 +24,10 @@ interface IState {
   videoData: Array<IVideo>;
 }
 
-export const mapStateToProps = (state: any) => {
-  return {};
-};
-
-export const mapDispatchToProps = (dispatch: any) => {
-  return {};
-};
-
-export class ViewChallengeScreen extends React.Component<IProps, IState> {
+export default class ViewChallengeScreen extends React.Component<
+  IProps,
+  IState
+> {
   public componentDidMount = async () => {};
 
   state = {
@@ -47,7 +36,7 @@ export class ViewChallengeScreen extends React.Component<IProps, IState> {
     videoData: videoModal
   };
 
-  onRefresh = () => {
+  private onRefresh = () => {
     this.setState({ isRefreshing: true }, () => {
       videoModal.push({
         videoUrl:
@@ -68,8 +57,7 @@ export class ViewChallengeScreen extends React.Component<IProps, IState> {
     });
   };
 
-  handleLoadMore = () => {
-    console.log("AddMore");
+  private handleLoadMore = () => {
     var items: Array<IVideo> = this.state.videoData;
     items.map(item => {
       items.push(item);
@@ -85,87 +73,23 @@ export class ViewChallengeScreen extends React.Component<IProps, IState> {
       <View style={styles.container}>
         <StatusBar hidden />
         <ScreenHeader headerCenterTitle={"#Crossfit"} />
-        <View style={styles.header}>
-          <View style={{ flexDirection: "row" }}>
-            <View style={{ flex: 0.25, marginBottom: 5 }}>
-              <Avatar
-                rounded
-                size="large"
-                source={{
-                  uri:
-                    "https://s3.amazonaws.com/uifaces/faces/twitter/ladylexy/128.jpg"
-                }}
-              ></Avatar>
-            </View>
-            <View
-              style={{
-                flex: 0.75,
 
-                marginBottom: 5,
-                marginRight: 15
-              }}
-            >
-              <View style={{ width: "80%", marginTop: 10 }}>
-                <View
-                  style={{
-                    flexDirection: "row",
-                    justifyContent: "space-between"
-                  }}
-                >
-                  <View
-                    style={{
-                      flexDirection: "row"
-                    }}
-                  >
-                    <Comments />
-                    <Text style={{ marginLeft: 10 }}>0</Text>
-                  </View>
-
-                  <View
-                    style={{
-                      flexDirection: "row"
-                    }}
-                  >
-                    <Comments />
-                    <Text style={{ marginLeft: 10 }}>0</Text>
-                  </View>
-                </View>
-                <View
-                  style={{
-                    flexDirection: "row",
-                    justifyContent: "space-between",
-                    marginTop: 10
-                  }}
-                >
-                  <View
-                    style={{
-                      flexDirection: "row"
-                    }}
-                  >
-                    <Comments />
-                    <Text style={{ marginLeft: 10 }}>0</Text>
-                  </View>
-                </View>
-              </View>
-              <View style={{ flexDirection: "row" }}></View>
-            </View>
-          </View>
-          <View style={{ flex: 1, marginRight: 10 }}>
-            <Text style={{ flexShrink: 1 }}>
-              Welcome to #Crossfit challenge! Submit your best workout clipfor a
-              chance to win! Don't forget to tag your post and have fun
-            </Text>
-          </View>
-        </View>
-
+        <ViewChallengeHeader
+          imageURI={
+            "https://upload.wikimedia.org/wikipedia/commons/c/c5/Big_buck_bunny_poster_big.jpg"
+          }
+          chellangeEndTime={1600164610000}
+          userLikes={"10K"}
+          userViews={"12K"}
+          chellangeHighlights={
+            "Welcome to #Crossfit challenge! Submit your best workout clip for a chance to win! Don't forget to tag your post and have fun"
+          }
+        />
         <View style={styles.seprator}></View>
         <View style={styles.detailView}>
           <FlatList
-            data={videoModal}
-            contentContainerStyle={{
-              flexGrow: 1,
-              paddingBottom: 100
-            }}
+            data={this.state.videoModal}
+            contentContainerStyle={styles.listContainer}
             refreshControl={
               <RefreshControl
                 refreshing={this.state.isRefreshing}
@@ -177,8 +101,8 @@ export class ViewChallengeScreen extends React.Component<IProps, IState> {
             renderItem={({ item }) => (
               <VideoItem
                 item={item}
-                bottomLeftImg={<Comments />}
-                bottomRightImg={<Comments />}
+                bottomLeftImg={<Participants />}
+                bottomRightImg={<Participants />}
               />
             )}
             ListEmptyComponent={
@@ -186,7 +110,7 @@ export class ViewChallengeScreen extends React.Component<IProps, IState> {
                 textInfo={
                   "Be  the first to submit a video to \n this chellange!"
                 }
-                placeholder={<ImgPlaceHolder />}
+                placeholder={<PodiumIcon />}
               />
             }
           />
@@ -196,11 +120,6 @@ export class ViewChallengeScreen extends React.Component<IProps, IState> {
   }
 }
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps
-)(ViewChallengeScreen);
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -208,10 +127,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.backgroundGray
   },
   header: {
-    height: viewport.height * 0.2,
-    width: viewport.width,
-    marginLeft: 10,
-    marginRight: 10
+    height: viewport.height * 0.25,
+    width: viewport.width
   },
   detailView: {
     height: viewport.height * 0.7,
@@ -222,10 +139,8 @@ const styles = StyleSheet.create({
     width: viewport.width,
     backgroundColor: colors.darkGrey
   },
-  profileImage: {
-    width: 80,
-    height: 80,
-    borderRadius: 50,
-    marginLeft: 10
+  listContainer: {
+    flexGrow: 1,
+    paddingBottom: 100
   }
 });
