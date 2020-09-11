@@ -1,3 +1,4 @@
+import ListContainer from "@components/containers/ListContainer";
 import { ScreenHeader } from "@components/headers";
 import LeaderboardCardItem from "@components/leaderboarditem/LeaderboardCardItem";
 import LeaderboardListItem from "@components/leaderboarditem/LeaderboardListItem";
@@ -5,15 +6,7 @@ import Switch from "@components/switch/switch";
 import { ILeaderboardItem, leaderBoardModel } from "@mocks/LeaderBoardModel";
 import { colors, fontSizes, viewport } from "@styles/theme";
 import React from "react";
-import {
-  FlatList,
-  RefreshControl,
-  StatusBar,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
-import { SafeAreaView } from "react-navigation";
+import { FlatList, RefreshControl, StyleSheet, Text, View } from "react-native";
 import { connect } from "react-redux";
 interface IProps {}
 interface IState {
@@ -117,8 +110,7 @@ export class LeaderboardScreen extends React.Component<IProps, IState> {
 
   public render() {
     return (
-      <SafeAreaView style={styles.container}>
-        <StatusBar backgroundColor={colors.offWhiteBG} />
+      <ListContainer containerStyle={styles.container}>
         <ScreenHeader
           headerCenterTitle="Today's Leaders"
           rightComponent={<View />}
@@ -145,7 +137,7 @@ export class LeaderboardScreen extends React.Component<IProps, IState> {
           renderItem={this.renderListItem}
           keyExtractor={this.keyExtractor}
         />
-      </SafeAreaView>
+      </ListContainer>
     );
   }
 }

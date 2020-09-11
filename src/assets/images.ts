@@ -23,5 +23,6 @@ export const videoPlay = require("./img/video-play.png");
 import BronzeSmall from './img/BronzeSmall.svg'
 import SilverSmall from './img/SilverSmall.svg'
 import GoldSmall from './img/GoldSmall.svg'
+import Back from "../assets/img/back.svg";
 
-export {BronzeSmall,SilverSmall,GoldSmall}
+export {BronzeSmall,SilverSmall,GoldSmall,Back}

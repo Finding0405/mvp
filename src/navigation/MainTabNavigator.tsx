@@ -44,14 +44,14 @@ const HomeStack = () => {
         name={RouteNames.home}
         component={ProfileInformationScreen}
       /> */}
-      <Stack.Screen name={RouteNames.settings} component={SettingsScreen} />
+      {/* <Stack.Screen name={RouteNames.settings} component={SettingsScreen} />
       <Stack.Screen
         name={RouteNames.accountInfo}
         component={AccountInformationScreen}
-      />
+      /> */}
           {/* <Stack.Screen name={RouteNames.home} component={ChallengesDetailsScreen} /> */}
 
-      {/* <Stack.Screen name={RouteNames.home} component={DummyTest} /> */}
+      <Stack.Screen name={RouteNames.home} component={CreateChallengeScreen} />
       {/* <Stack.Screen name={RouteNames.home} component={ChallengeDummyScreen} /> */}
       {/* <Stack.Screen name={RouteNames.home} component={LeaderboardScreen} /> */}
       
