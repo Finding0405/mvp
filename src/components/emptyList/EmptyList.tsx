@@ -1,11 +1,6 @@
-import React, { Children } from "react";
-import { Button, ButtonProps } from "react-native-elements";
-import Icon from "react-native-vector-icons/FontAwesome";
-import { StyleSheet, TouchableOpacity, View, Text } from "react-native";
-import { colors, viewport } from "@styles/theme";
-import { CommonImage } from "@components/images";
-import { googleLogo } from "@assets/images";
-import { SmallText1, SmallText1Black } from "@components/texts";
+import { viewport } from "@styles/theme";
+import React from "react";
+import { StyleSheet, Text, View } from "react-native";
 
 interface IProps {
   placeholder: any;
@@ -17,8 +12,8 @@ const EmptyList = (props: IProps) => {
   return (
     <View style={styles.defaultContainerStyle}>
       <View>{props.placeholder}</View>
-      <View style={{ marginTop: 10 }}>
-        <Text style={{ textAlign: "center" }}>{textInfo}</Text>
+      <View style={styles.marginTop}>
+        <Text style={styles.textStyle}>{textInfo}</Text>
       </View>
     </View>
   );
@@ -34,5 +29,11 @@ export const styles = StyleSheet.create({
     display: "flex",
     alignItems: "center",
     justifyContent: "center"
+  },
+  marginTop: {
+    marginTop: 10
+  },
+  textStyle: {
+    textAlign: "center"
   }
 });

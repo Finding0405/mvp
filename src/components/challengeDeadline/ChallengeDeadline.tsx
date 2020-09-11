@@ -1,4 +1,13 @@
 import { Clock, ClockInactive } from "@assets/images";
+import { Input1 } from "@components/texts";
+import {
+  DAYS,
+  MONTHS,
+  SINGLE_SPACE,
+  WEEKS,
+  LABLE_H,
+  LABLE_M,
+} from "@constants/config";
 import { colors, fontSizes } from "@styles/theme";
 import {
   getDateDifference,
@@ -8,6 +17,7 @@ import {
 } from "@utils/DateTimeUtil";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
+
 import CountDown from "react-native-countdown-component";
 
 interface IProps {
@@ -31,18 +41,18 @@ export default function ChallengeDeadline(props: IProps): React.ReactElement {
   var now = getDateFormat(new Date());
   var then = getTimestampToDate(deadlineTime);
   var dateDiffrent = getDateDifference(now, then);
-  var displayTime = "";
+  var displayTime = SINGLE_SPACE;
   var isTimeView = false;
   if (dateDiffrent !== undefined) {
     if (dateDiffrent.days > 1) {
       if (dateDiffrent.months > 0) {
-        displayTime = displayTime + dateDiffrent.months + "Months ";
+        displayTime = displayTime + dateDiffrent.months + SINGLE_SPACE + MONTHS;
       }
       if (dateDiffrent.weeks > 0) {
-        displayTime = displayTime + dateDiffrent.weeks + "Weeks ";
+        displayTime = displayTime + dateDiffrent.weeks + SINGLE_SPACE + WEEKS;
       }
       if (dateDiffrent.days > 0) {
-        displayTime = displayTime + dateDiffrent.days + "Days";
+        displayTime = displayTime + dateDiffrent.days + SINGLE_SPACE + DAYS;
       }
     } else {
       isTimeView = true;
@@ -71,7 +81,7 @@ export default function ChallengeDeadline(props: IProps): React.ReactElement {
             digitTxtStyle={{ ...styles.digitTxtStyle, ...digitTxtStyle }}
             timeLabelStyle={{ ...timeLabelStyle, ...timeLabelStyle }}
             separatorStyle={{ ...styles.separatorStyle, ...separatorStyle }}
-            timeToShow={["H", "M"]}
+            timeToShow={[LABLE_H, LABLE_M]}
             timeLabels={{ m: null, s: null }}
             showSeparator
           />
@@ -101,7 +111,9 @@ const styles = StyleSheet.create({
   },
   timeLabelStyle: {
     color: colors.black,
+    alignItems: "center",
   },
+
   digitTxtStyle: {
     color: colors.coral,
     padding: 0,
@@ -109,5 +121,6 @@ const styles = StyleSheet.create({
   },
   digitStyle: {
     backgroundColor: colors.offWhiteBG,
+    fontSize: fontSizes.f4,
   },
 });

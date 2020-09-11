@@ -1,29 +1,22 @@
-import React from "react";
-import {
-  RefreshControl,
-  ScrollView,
-  StatusBar,
-  StyleSheet,
-  View,
-  Text,
-} from "react-native";
-import { connect } from "react-redux";
-import { tagModal, ITag } from "@mocks/TagModal";
-import { colors, fontSizes, viewport } from "@styles/theme";
-import { ScreenHeader, ModalHeader } from "@components/headers";
-import { ScreenContainer } from "@components/containers";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { PrimaryTextInput, TextAreaInput } from "@components/textInputs";
-import { CommonImage } from "@components/images";
-import { addIcon, editIcon, coinLogo } from "@assets/images";
+import { addIcon, coinLogo, editIcon } from "@assets/images";
 import { AddEditIcon } from "@components/addediticon";
-import Prize from "@components/prize/Prize";
-import { TouchableOpacity, FlatList } from "react-native-gesture-handler";
 import PrimaryButton from "@components/form/PrimaryButton";
-import { BottomSheetModal } from "@components/modals";
-import { FlatGrid } from "react-native-super-grid";
+import { ModalHeader, ScreenHeader } from "@components/headers";
+import { CommonImage } from "@components/images";
 import TagList from "@components/listItems/TagList";
 import TagView from "@components/listItems/TagView";
+import { BottomSheetModal } from "@components/modals";
+import Prize from "@components/prize/Prize";
+import { PrimaryTextInput, TextAreaInput } from "@components/textInputs";
+import { Input1 } from "@components/texts";
+import { ITag, tagModal } from "@mocks/TagModal";
+import { colors, fontSizes, viewport } from "@styles/theme";
+import React from "react";
+import { ScrollView, StatusBar, StyleSheet, Text, View } from "react-native";
+import { FlatList, TouchableOpacity } from "react-native-gesture-handler";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { FlatGrid } from "react-native-super-grid";
+import { connect } from "react-redux";
 
 interface IProps {}
 interface IState {
@@ -52,8 +45,56 @@ export class CreateChallengeScreen extends React.Component<IProps, IState> {
     taggedData: tagModal,
     isOneSelected: false,
   };
-  openTagModal = () => {
+  private openTagModal = () => {
     this.setState({ isSelectTagModalVisible: true });
+  };
+
+  private challengeName = (value) => {
+    this.setState({
+      title: value,
+    });
+  };
+
+  private itemSeparator = () => <View style={{ paddingHorizontal: 5 }} />;
+
+  private dismissBottomSheet = () =>
+    this.setState({ isSelectTagModalVisible: false });
+
+  private onTagDoneClick = () => {
+    this.setState({
+      isSelectTagModalVisible: false,
+    });
+  };
+
+  private onTagClick = (index) => {
+    const updatedTaggedData = this.state.taggedData;
+
+    updatedTaggedData[index].isSelected = !updatedTaggedData[index].isSelected;
+    var isOneChecked = false;
+    for (var i = 0; i < updatedTaggedData.length; i++) {
+      if (updatedTaggedData[i].isSelected === true) {
+        isOneChecked = true;
+        break;
+      }
+    }
+    this.setState({
+      taggedData: updatedTaggedData,
+      isOneSelected: isOneChecked,
+    });
+  };
+
+  private onModelRightIconClick = () => {
+    this.setState({
+      isSelectTagModalVisible: false,
+    });
+  };
+
+  private onNextClick = () => {};
+
+  private getDescription = (value) => {
+    this.setState({
+      description: value,
+    });
   };
   public render() {
     const filterArr = this.state.taggedData.filter(
@@ -70,22 +111,18 @@ export class CreateChallengeScreen extends React.Component<IProps, IState> {
         <ScrollView style={styles.scrollViewStyle}>
           <View>
             <PrimaryTextInput
-              getFinalValue={(value) => {
-                this.setState({
-                  title: value,
-                });
-              }}
+              getFinalValue={this.challengeName}
               inputLabel={"Title"}
               placeholder={"Name your Challenge"}
-              containerStyle={{ backgroundColor: colors.backgroundGray }}
+              containerStyle={styles.challengeText}
             />
           </View>
 
           <View>
             <View style={styles.videoMainView}>
-              <Text style={styles.instructionalTextStyle}>
+              <Input1 style={styles.instructionalTextStyle}>
                 Instructional Video
-              </Text>
+              </Input1>
               {!this.state.isVideoUploaded ? (
                 <TouchableOpacity onPress={() => {}}>
                   <CommonImage
@@ -108,35 +145,28 @@ export class CreateChallengeScreen extends React.Component<IProps, IState> {
                 </View>
               )}
             </View>
-            <Text
-              style={[
-                styles.addAVideoThatDem,
-                { width: viewport.width * 0.65 },
-              ]}
-            >
-              Add a video that demonstrates the Challenge to other competitors.{" "}
-            </Text>
+            <Input1 style={styles.addAVideoThatDem}>
+              Add a video that demonstrates the Challenge to other competitors.
+            </Input1>
           </View>
 
           <View style={styles.descriptionMain}>
-            <Text style={[styles.instructionalTextStyle, { marginBottom: 8 }]}>
+            <Input1
+              style={[styles.instructionalTextStyle, { marginBottom: 8 }]}
+            >
               Description
-            </Text>
+            </Input1>
             <TextAreaInput
               placeholder={
                 "Add a description so your competitors know the rules."
               }
               containerStyle={styles.textArea}
-              getFinalValue={(value) => {
-                this.setState({
-                  description: value,
-                });
-              }}
+              getFinalValue={this.getDescription}
             />
           </View>
           <View>
             <View style={styles.tagMainView}>
-              <Text style={styles.instructionalTextStyle}>Tag</Text>
+              <Input1 style={styles.instructionalTextStyle}>Tag</Input1>
               <AddEditIcon
                 isAdd={filterArr.length > 0 ? false : true}
                 onAddPress={this.openTagModal}
@@ -147,9 +177,7 @@ export class CreateChallengeScreen extends React.Component<IProps, IState> {
               horizontal={true}
               data={filterArr}
               showsHorizontalScrollIndicator={false}
-              ItemSeparatorComponent={() => (
-                <View style={{ paddingHorizontal: 5 }} />
-              )}
+              ItemSeparatorComponent={this.itemSeparator}
               renderItem={({ index, item }) => (
                 <TagView
                   item={item}
@@ -171,7 +199,7 @@ export class CreateChallengeScreen extends React.Component<IProps, IState> {
             />
           </View>
           <View style={{ marginTop: 20 }}>
-            <Text style={styles.instructionalTextStyle}>Prizes</Text>
+            <Input1 style={styles.instructionalTextStyle}>Prizes</Input1>
 
             <View style={styles.prizeView}>
               <Prize number={"1st"} prize={"200k"} />
@@ -183,36 +211,26 @@ export class CreateChallengeScreen extends React.Component<IProps, IState> {
           <View style={styles.btnView}>
             <PrimaryButton
               title={"Next"}
-              textStyles={{
-                color: true ? colors.white : colors.grey9,
-              }}
-              onPress={() => {}}
+              textStyles={{ color: colors.white }}
+              onPress={this.onNextClick}
               customStyles={styles.btnCustomStyle}
             />
             <BottomSheetModal
               maxHeight={viewport.height * 0.86}
               isModalVisible={this.state.isSelectTagModalVisible}
-              dismiss={() => this.setState({ isSelectTagModalVisible: false })}
+              dismiss={this.dismissBottomSheet}
             >
               <ModalHeader
                 headerCenterTitle="Select Tags"
                 rightComponent={<View />}
-                containerStyle={[
-                  styles.headerContainerStyle,
-                  {
-                    backgroundColor: colors.sheetBackground,
-                  },
-                ]}
-                onRightIconPressed={() => {
-                  this.setState({
-                    isSelectTagModalVisible: false,
-                  });
-                }}
+                containerStyle={[styles.headerContainerStyle]}
+                onRightIconPressed={this.onModelRightIconClick}
               />
 
-              <Text style={styles.titleStyle}>
+              <Input1 style={styles.titleStyle}>
                 Choose up to 10 tags to categorize your Challenge.
-              </Text>
+              </Input1>
+
               <FlatGrid
                 horizontal={true}
                 style={styles.flatGridStyle}
@@ -222,24 +240,8 @@ export class CreateChallengeScreen extends React.Component<IProps, IState> {
                 renderItem={({ index, item }) => (
                   <TagList
                     item={item}
-                    onTagClick={() => {
-                      const updatedTaggedData = this.state.taggedData;
-
-                      updatedTaggedData[index].isSelected = !updatedTaggedData[
-                        index
-                      ].isSelected;
-                      var isOneChecked = false;
-                      for (var i = 0; i < updatedTaggedData.length; i++) {
-                        if (updatedTaggedData[i].isSelected === true) {
-                          isOneChecked = true;
-                          break;
-                        }
-                      }
-                      this.setState({
-                        taggedData: updatedTaggedData,
-                        isOneSelected: isOneChecked,
-                      });
-                    }}
+                    index={index}
+                    onTagClick={this.onTagClick}
                   />
                 )}
               />
@@ -248,19 +250,15 @@ export class CreateChallengeScreen extends React.Component<IProps, IState> {
                 textStyles={{
                   color: this.state.isOneSelected ? colors.white : colors.grey9,
                 }}
-                onPress={() => {
-                  this.setState({
-                    isSelectTagModalVisible: false,
-                  });
-                }}
-                customStyles={{
-                  backgroundColor: this.state.isOneSelected
-                    ? colors.rizeBlue
-                    : colors.veryLightPink,
-                  borderRadius: 20,
-                  alignSelf: "center",
-                  marginBottom: 20,
-                }}
+                onPress={this.onTagDoneClick}
+                customStyles={[
+                  styles.buttonStyle,
+                  {
+                    backgroundColor: this.state.isOneSelected
+                      ? colors.rizeBlue
+                      : colors.veryLightPink,
+                  },
+                ]}
               />
             </BottomSheetModal>
           </View>
@@ -340,6 +338,7 @@ const styles = StyleSheet.create({
     fontStyle: "normal",
     letterSpacing: 0.35,
     color: colors.black,
+    width: viewport.width * 0.65,
   },
   btnCustomStyle: {
     backgroundColor: colors.softBlue,
@@ -359,10 +358,16 @@ const styles = StyleSheet.create({
   },
   headerContainerStyle: {
     alignItems: "center",
-
+    backgroundColor: colors.sheetBackground,
     justifyContent: "space-between",
     flexDirection: "row",
     height: viewport.height * 0.02,
   },
   flatGridStyle: { marginTop: 10, height: 450 },
+  challengeText: { backgroundColor: colors.backgroundGray },
+  buttonStyle: {
+    borderRadius: 20,
+    alignSelf: "center",
+    marginBottom: 20,
+  },
 });

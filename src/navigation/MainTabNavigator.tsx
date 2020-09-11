@@ -11,6 +11,7 @@ import AddVideoScreen from "@screens/AddVideoScreen";
 import ChallengesScreen from "@screens/ChallengesScreen";
 import AllUserActivitiesScreen from "@screens/AllUserActivitiesScreen";
 import DummyTest from "@screens/DummyTest";
+import ProfileVideo from "@screens/ProfileVideo";
 
 import Colors from "@constants/Colors";
 import { colors } from "@styles/colors";
@@ -27,6 +28,7 @@ import { UserSearchScreen } from "@screens/SearchScreen";
 
 import { ChallengeDetails } from "@mocks/ChallengesDetailsModal";
 import { ChallengesDetailsScreen } from "@screens/ChallengesDetailsScreen";
+import ViewChallengeContainer from "@modules/challenge/ViewChallengeContainer";
 const SCREEN_HEIGHT = viewport.height;
 
 const Stack = createStackNavigator();
@@ -47,22 +49,25 @@ const HomeStack = () => {
       <Stack.Screen
         name={RouteNames.accountInfo}
         component={AccountInformationScreen}
-      />
-      <Stack.Screen
+      /> */}
+      {/* <Stack.Screen name={RouteNames.home} component={ChallengesDetailsScreen} /> */}
+
+      {/* <Stack.Screen
         name={RouteNames.profileInfo}
         component={ProfileInformationScreen}
-      /> */}
+      />  */}
       {/* <Stack.Screen name={RouteNames.home} component={SettingsScreen} /> */}
       {/* <Stack.Screen name={RouteNames.home} component={SettingsScreen} /> */}
 
       {/* <Stack.Screen name={RouteNames.home} component={ChallengesDetailsScreen} /> */}
 
-      {/* <Stack.Screen name={RouteNames.home} component={DummyTest} /> */}
+      <Stack.Screen name={RouteNames.home} component={CreateChallengeScreen} />
       {/* <Stack.Screen name={RouteNames.home} component={ChallengeDummyScreen} /> */}
       {/* <Stack.Screen name={RouteNames.home} component={LeaderboardScreen} /> */}
 
       {/* <Stack.Screen name={RouteNames.home} component={ChallengesDetailsScreen} /> */}
       {/* <Stack.Screen name={RouteNames.home} component={UserSearchScreen} /> */}
+      {/* <Stack.Screen name={RouteNames.home} component={ViewChallengeContainer} /> */}
     </Stack.Navigator>
   );
 };

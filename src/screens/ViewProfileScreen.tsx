@@ -23,6 +23,7 @@ import ScreenHeader from "../components/headers/ScreenHeader";
 import ProfileHeader from "../components/headers/ProfileHeader";
 import MyProfileHeader from "../components/headers/MyProfileHeader";
 import Comments from "../assets/img/company.svg";
+import ProfileVideo from "./ProfileVideo";
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -96,15 +97,12 @@ export class ViewProfileScreen extends React.Component<IProps, IState> {
 function MyTabs() {
   return (
     <Tab.Navigator>
-      <Tab.Screen name="Videos" component={ViewChallengeScreen} />
-      <Tab.Screen name="Chellanges" component={ViewChallengeScreen} />
+      <Tab.Screen name="Videos" component={ProfileVideo} />
+      <Tab.Screen name="Chellanges" component={ProfileVideo} />
     </Tab.Navigator>
   );
 }
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps
-)(ViewProfileScreen);
+export default connect(mapStateToProps, mapDispatchToProps)(ViewProfileScreen);
 
 const styles = StyleSheet.create({
   container: {
