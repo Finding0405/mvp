@@ -1,10 +1,9 @@
-import React from "react";
-import { Button, ButtonProps, Image, Text } from "react-native-elements";
-import Icon from "react-native-vector-icons/FontAwesome";
-import { StyleSheet, View, TouchableOpacity } from "react-native";
-import { colors, viewport, fontSizes } from "@styles/theme";
-import { googleLogo } from "@assets/images";
 import Vote from "@assets/img/vote.svg";
+import { Input1 } from "@components/texts";
+import { colors, fontSizes } from "@styles/theme";
+import React from "react";
+import { StyleSheet, TouchableOpacity } from "react-native";
+
 interface IProps {
   count: string;
   onPress?: () => void;
@@ -16,9 +15,8 @@ const VoteCount = (props: IProps) => {
 
   return (
     <TouchableOpacity style={styles.mainView} onPress={onPress}>
-      {/* <Image source={googleLogo} style={{ width: 20, height: 20 }} /> */}
       <Vote />
-      <Text style={[styles.countStyle, textStyle]}>{count}</Text>
+      <Input1 style={[styles.countStyle, textStyle]}>{count}</Input1>
     </TouchableOpacity>
   );
 };
@@ -28,7 +26,7 @@ export default VoteCount;
 export const styles = StyleSheet.create({
   mainView: {
     flexDirection: "row",
-
+    justifyContent: "center",
     alignItems: "center",
   },
   countStyle: {
@@ -39,4 +37,5 @@ export const styles = StyleSheet.create({
     color: colors.white,
     marginLeft: 5,
   },
+  imgStyle: { width: 20, height: 20 },
 });

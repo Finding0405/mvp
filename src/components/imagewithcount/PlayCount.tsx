@@ -1,10 +1,9 @@
-import React from "react";
-import { Button, ButtonProps, Image, Text } from "react-native-elements";
-import Icon from "react-native-vector-icons/FontAwesome";
-import { StyleSheet, View, TouchableOpacity } from "react-native";
-import { colors, viewport, fontSizes } from "@styles/theme";
 import { googleLogo } from "@assets/images";
-import { videoPlay } from "@assets/images";
+import { CommonImage } from "@components/images";
+import { Input1 } from "@components/texts";
+import { colors, fontSizes } from "@styles/theme";
+import React from "react";
+import { StyleSheet, TouchableOpacity } from "react-native";
 
 interface IProps {
   count: string;
@@ -17,8 +16,8 @@ const PlayCount = (props: IProps) => {
 
   return (
     <TouchableOpacity style={styles.mainView} onPress={onPress}>
-      <Image source={videoPlay} style={{ width: 20, height: 20 }} />
-      <Text style={[styles.countStyle, textStyle]}>{count}</Text>
+      <CommonImage source={googleLogo} style={styles.imgStyle} />
+      <Input1 style={[styles.countStyle, textStyle]}>{count}</Input1>
     </TouchableOpacity>
   );
 };
@@ -28,7 +27,7 @@ export default PlayCount;
 export const styles = StyleSheet.create({
   mainView: {
     flexDirection: "row",
-
+    justifyContent: "center",
     alignItems: "center",
   },
   countStyle: {
@@ -39,4 +38,5 @@ export const styles = StyleSheet.create({
     color: colors.white,
     marginLeft: 5,
   },
+  imgStyle: { width: 20, height: 20 },
 });

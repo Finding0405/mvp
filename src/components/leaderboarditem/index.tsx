@@ -1,6 +1,6 @@
 import LeaderboardListItem from "./LeaderboardListItem";
-import LeaderboardSingleItemView from "./LeaderboardSingleItemView";
+import LeaderboardCardItem from "./LeaderboardCardItem";
 
 export{
-    LeaderboardListItem,LeaderboardSingleItemView
+    LeaderboardListItem,LeaderboardCardItem
 }
