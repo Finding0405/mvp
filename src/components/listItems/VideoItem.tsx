@@ -1,18 +1,6 @@
-import React from "react";
-import {
-  View,
-  Text,
-  Image,
-  StyleSheet,
-  Dimensions,
-  ScrollView,
-  ImageBackground
-} from "react-native";
-
-import { viewport } from "@styles/viewport";
 import { colors } from "@styles/colors";
-import { black } from "color-name";
-import Company from "../../assets/img/company.svg";
+import React from "react";
+import { ImageBackground, StyleSheet, Text, View } from "react-native";
 
 /**
  * This component is used to display comment view.
@@ -37,17 +25,7 @@ const VideoItem = (props: IProps) => {
         resizeMode={"cover"}
         source={{ uri: item.posterImage }}
       >
-        <View
-          style={{
-            alignItems: "flex-end",
-            justifyContent: "space-between",
-            flexDirection: "row",
-            marginBottom: 10,
-            marginLeft: 3,
-            marginRight: 3,
-            flex: 1
-          }}
-        >
+        <View style={styles.bottomViewContainer}>
           <View>
             {props.bottomLeftImg}
             <Text>{item.playCount}</Text>
@@ -79,5 +57,14 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
     borderLeftColor: colors.black,
     borderBottomWidth: 1
+  },
+  bottomViewContainer: {
+    alignItems: "flex-end",
+    justifyContent: "space-between",
+    flexDirection: "row",
+    marginBottom: 10,
+    marginLeft: 3,
+    marginRight: 3,
+    flex: 1
   }
 });

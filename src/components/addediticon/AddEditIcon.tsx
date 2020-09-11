@@ -10,7 +10,7 @@ import { TouchableOpacity } from "react-native-gesture-handler";
 interface IProps {
   isAdd: boolean;
   onAddPress?: () => void;
-  onEditPress: () => void;
+  onEditPress?: () => void;
 }
 
 const AddEditIcon = (props: IProps) => {

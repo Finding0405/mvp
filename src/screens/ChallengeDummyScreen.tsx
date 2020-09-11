@@ -1,25 +1,14 @@
-import React from "react";
-import {
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  View,
-  Text,
-  TouchableOpacity,
-} from "react-native";
-import { connect } from "react-redux";
-import {
-  VESDK,
-  VideoEditorModal,
-  Configuration,
-} from "react-native-videoeditorsdk";
-import auth, { FirebaseAuthTypes } from "@react-native-firebase/auth";
-import { colors } from "@styles/theme";
-import { RouteNames } from "@navigation/routes";
-import { ChallengesMock, IChallenge } from "@mocks/ChallengesMock";
 import ViewChallengeList from "@components/listItems/ViewChallengeList";
+import { ChallengesMock, IChallenge } from "@mocks/ChallengesMock";
+import { RouteNames } from "@navigation/routes";
+import auth from "@react-native-firebase/auth";
+import { colors } from "@styles/theme";
 import { Logger } from "@utils/Logger";
+import React from "react";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { FlatList } from "react-native-gesture-handler";
+import { connect } from "react-redux";
+import { ScreenContainer } from "@components/containers";
 
 export const loadMoreList: Array<IChallenge> = [
   {
@@ -128,19 +117,20 @@ export class ChallengeDummyScreen extends React.Component<IProps, IState> {
   state = {
     data: ChallengesMock,
   };
+  private itemSeparator = () => <View style={styles.dividerView} />;
+  private renderChallenges = ({ index, item }) => (
+    <ViewChallengeList item={item} />
+  );
   public render() {
     return (
-      <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
-        <View>
-          <FlatList
-            keyExtractor={this.keyExtractor}
-            data={this.state.data}
-            ItemSeparatorComponent={() => <View style={styles.dividerView} />}
-            renderItem={({ index, item }) => <ViewChallengeList item={item} />}
-            onEndReached={this.handleLoadMore}
-          />
-        </View>
-      </ScrollView>
+      <FlatList
+        keyExtractor={this.keyExtractor}
+        data={this.state.data}
+        ItemSeparatorComponent={this.itemSeparator}
+        renderItem={this.renderChallenges}
+        onEndReachedThreshold={0.5}
+        onEndReached={this.handleLoadMore}
+      />
     );
   }
 }

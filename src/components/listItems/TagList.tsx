@@ -4,6 +4,7 @@ import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
 import { viewport } from "@styles/viewport";
 import { colors } from "@styles/colors";
 import { color } from "react-native-reanimated";
+import { CommonImage } from "@components/images";
 /**
  * This component is used to display tag view.
  *
@@ -11,16 +12,17 @@ import { color } from "react-native-reanimated";
  */
 interface IProps {
   item: any;
-  onTagClick: (item) => void;
+  index?: number;
+  onTagClick: (index) => void;
 }
 const TagList = (props: IProps) => {
-  const { item, onTagClick } = props;
+  const { item, index, onTagClick } = props;
   return (
     <TouchableOpacity
       style={{ height: 100, alignItems: "center" }}
-      onPress={() => onTagClick(item)}
+      onPress={() => onTagClick(index)}
     >
-      <Image
+      <CommonImage
         defaultSource={require("../../assets/img/new/google.png")}
         style={[
           styles.imageView,

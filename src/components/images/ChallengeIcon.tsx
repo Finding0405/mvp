@@ -1,12 +1,13 @@
-import React from "react";
-import { StyleSheet, TouchableOpacity, Text, View } from "react-native";
-import { Image, ImageProps, Avatar, AvatarProps } from "react-native-elements";
-import { colors } from "@styles/colors";
-import { editIcon } from "@assets/images";
 import { AddEditIcon } from "@components/addediticon";
-
+import { colors } from "@styles/colors";
+import React from "react";
+import { StyleSheet, TouchableOpacity, View } from "react-native";
+import { Avatar, AvatarProps } from "react-native-elements";
+/**
+ * @auther Pooja Soni
+ */
 interface IProps extends AvatarProps {
-  imageLink?: any;
+  imageLink?: string;
   imageTitle?: string;
   showInitials?: boolean;
   onImagePicked: () => void;
@@ -16,31 +17,29 @@ export const ChallengeIcon = (props: IProps) => {
   const { imageLink, onImagePicked, imageTitle, showInitials } = props;
 
   return (
-    <TouchableOpacity style={{ width: 88 }} onPress={() => onImagePicked()}>
+    <TouchableOpacity
+      style={styles.defaultContainerStyle}
+      onPress={onImagePicked}
+    >
       <Avatar
         rounded
         overlayContainerStyle={{
           backgroundColor: colors.placeholderBackground,
         }}
-        // containerStyle={styles.uploadAvatar}
         size="large"
-        source={imageLink}
+        source={{ uri: imageLink }}
         title={showInitials ? imageTitle : ""}
       />
 
       <View style={styles.iconView}>
-        <AddEditIcon
-          isAdd={imageLink.uri === undefined ? true : false}
-          onAddPress={() => {}}
-          onEditPress={() => {}}
-        />
+        <AddEditIcon isAdd={imageLink === "" ? true : false} />
       </View>
     </TouchableOpacity>
   );
 };
 
 export const styles = StyleSheet.create({
-  defaultContainerStyle: {},
+  defaultContainerStyle: { width: 88 },
   uploadAvatar: {
     width: 88,
     height: 88,

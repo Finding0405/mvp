@@ -19,10 +19,24 @@ export const editIcon = require("./img/edit/edit.png");
 export const googleLogo = require("./img/new/google.png");
 export const goldRibbon = require("./img/goldRibbon/goldRibbon.png");
 export const videoPlay = require("./img/video-play.png");
-
-import BronzeSmall from './img/BronzeSmall.svg'
-import SilverSmall from './img/SilverSmall.svg'
-import GoldSmall from './img/GoldSmall.svg'
+export const graph = require("./img/new/graph.png");
 import Back from "../assets/img/back.svg";
 
-export {BronzeSmall,SilverSmall,GoldSmall,Back}
+import BronzeSmall from "./img/BronzeSmall.svg";
+import SilverSmall from "./img/SilverSmall.svg";
+import GoldSmall from "./img/GoldSmall.svg";
+import Participants from "./img/participants.svg";
+import Clock from "./img/clock_coral.svg";
+import ClockInactive from "./img/clock_inactive.svg";
+import PodiumIcon from "./img/PodiumIcon.svg";
+
+export {
+  BronzeSmall,
+  SilverSmall,
+  GoldSmall,
+  Participants,
+  Clock,
+  ClockInactive,
+  PodiumIcon,
+  Back
+};
