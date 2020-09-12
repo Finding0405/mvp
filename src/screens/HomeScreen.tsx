@@ -8,6 +8,7 @@ import { PAGE_SIZE } from "@constants/config";
 import { commentModal, IComment, loadMoreList } from "@mocks/CommentModal";
 import { ITag, tagModal } from "@mocks/TagModal";
 import { videoModal } from "@mocks/VideoModal";
+import { RouteNames } from "@navigation/routes";
 import ViewPager from "@react-native-community/viewpager";
 import { ChallengeRepository } from "@repositories/Challenge";
 import { ProfileRepository } from "@repositories/profile";
@@ -23,7 +24,6 @@ import {
   View,
 } from "react-native";
 import { connect } from "react-redux";
-import { RouteNames } from "@navigation/routes";
 
 interface IProps {
   navigation: any;
@@ -126,15 +126,18 @@ export class HomeScreen extends React.Component<IProps, IState> {
   private onSwipeLeft = () => {
     this.props.navigation.navigate(RouteNames.viewChallenge);
   };
+
+  private onSwipeUp = () => {};
+  private onViewcountClick = () => {};
+  private onVotecountClick = () => {};
+  private onProfileClick = () => {};
+  private onVideoEnd = () => {};
+  private onSwipeDown = () => {
+    if (this.state.selectedIndex == 0){}
+  };
   public render() {
-    console.log(" Redux auth token ", AuthenticationService.getAccessToken());
-    const childRef = React.createRef();
-    //console.log(" Redux auth token ", AuthenticationService.getAccessToken());
-    // const filterArr = this.state.taggedData.filter(
-    //   item => item.isSelected === true
-    // );
     return (
-      <View style={{ width: viewport.width, height: viewport.height * 0.955 }}>
+      <View style={{ width: viewport.width, height: viewport.height * 0.96 }}>
         <StatusBar translucent />
         <ViewPager
           style={styles.viewPager}
@@ -156,26 +159,14 @@ export class HomeScreen extends React.Component<IProps, IState> {
                   voteCount={item.voteCount}
                   profileUrl={item.profileUrl}
                   onCommentCountClick={this.openCommentSheet}
-                  onPlayCountClick={() => {
-                    console.log("onPlayCount");
-                  }}
-                  onVoteCountClick={() => {
-                    console.log("onVoteCount");
-                  }}
-                  onProfileClick={() => {
-                    console.log("onProfileClick");
-                  }}
-                  onVideoEnd={() => {}}
+                  onPlayCountClick={this.onViewcountClick}
+                  onVoteCountClick={this.onVotecountClick}
+                  onProfileClick={this.onProfileClick}
+                  onVideoEnd={this.onVideoEnd}
                   onSwipeLeft={this.onSwipeLeft}
                   onSwipeRight={this.onSwipeRight}
-                  onSwipeUp={() => {
-                    console.log("Swipe Up called");
-                  }}
-                  onSwipeDown={() => {
-                    if (this.state.selectedIndex == 0)
-                      console.log("Swipe down called + Api call");
-                    else console.log("Swipe down called");
-                  }}
+                  onSwipeUp={this.onSwipeUp}
+                  onSwipeDown={this.onSwipeDown}
                 />
               </View>
             );

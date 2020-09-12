@@ -1,12 +1,9 @@
-import React, { Children } from "react";
-import { Button, ButtonProps } from "react-native-elements";
-import Icon from "react-native-vector-icons/FontAwesome";
-import { StyleSheet, TouchableOpacity, View, Text } from "react-native";
-import { colors, viewport } from "@styles/theme";
+import { FollowButton } from "@components/buttons";
 import { CommonImage } from "@components/images";
-import { googleLogo } from "@assets/images";
-import { SmallText1, SmallText1Black } from "@components/texts";
-import { Avatar } from "react-native-elements";
+import { Input1 } from "@components/texts";
+import { colors, viewport } from "@styles/theme";
+import React from "react";
+import { StyleSheet, View } from "react-native";
 
 interface IProps {
   onFollowClick: () => void;
@@ -37,95 +34,50 @@ const ProfileHeader = (props: IProps) => {
     followingPoints,
     videosPointsImg,
     followersPointsImg,
-    followingPointsImg
+    followingPointsImg,
+    imageURI
   } = props;
+  const imgURI = { uri: imageURI };
   return (
     <View style={styles.defaultContainerStyle}>
-      <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-        <View style={{ flexDirection: "row", alignItems: "center" }}>
-          <Avatar
-            rounded
-            size={"large"}
-            source={{
-              uri:
-                "https://s3.amazonaws.com/uifaces/faces/twitter/ladylexy/128.jpg"
-            }}
-          />
-          <Text style={{ marginLeft: 10, fontSize: 15 }}>{profileName}</Text>
+      <View style={styles.profileRow}>
+        <View style={styles.profileContainer}>
+          <CommonImage containerStyle={styles.profileImg} source={imgURI} />
+          <Input1 style={styles.profileNameStyle}>{profileName}</Input1>
         </View>
         <View>
-          <Button
-            icon={<Icon name="arrow-right" size={10} color="white" />}
-            iconRight
-            title="Follow"
-          />
+          <FollowButton onPress={onFollowClick} title="Follow" />
         </View>
       </View>
-      <View style={{ flexShrink: 1, marginTop: 8, margin: 5 }}>
-        <Text>{profileHighlights}</Text>
+      <View style={styles.profileHeighlight}>
+        <Input1>{profileHighlights}</Input1>
       </View>
-      <View
-        style={{
-          //   width: "80%",
-          flexDirection: "row",
-          alignSelf: "center",
-          justifyContent: "space-evenly"
-        }}
-      >
-        <View style={{ flex: 1, alignItems: "center" }}>
-          <Text>{videos}</Text>
-          <Text>Videos</Text>
+      <View style={styles.viewsRow}>
+        <View style={styles.viewsItm}>
+          <Input1>{videos}</Input1>
+          <Input1>Videos</Input1>
         </View>
-        <View style={{ flex: 1, alignItems: "center" }}>
-          <Text>{followers}</Text>
-          <Text>Followers</Text>
+        <View style={styles.viewsItm}>
+          <Input1>{followers}</Input1>
+          <Input1>Followers</Input1>
         </View>
-        <View style={{ flex: 1, alignItems: "center" }}>
-          <Text>{following}</Text>
-          <Text>Following</Text>
+        <View style={styles.viewsItm}>
+          <Input1>{following}</Input1>
+          <Input1>Following</Input1>
         </View>
       </View>
-      <View
-        style={{
-          //   width: "80%",
-          flexDirection: "row",
-          alignSelf: "center",
-          marginTop: 5,
-          justifyContent: "space-between"
-        }}
-      >
-        <View
-          style={{
-            flex: 1,
-            flexDirection: "row",
-            justifyContent: "center",
-            alignItems: "center"
-          }}
-        >
+      <View style={styles.pointsContainer}>
+        <View style={styles.pointStyles}>
           {props.videosPointsImg}
-          <Text style={{ marginLeft: 5 }}>{videosPoints}</Text>
+          <Input1 style={styles.margin}>{videosPoints}</Input1>
         </View>
-        <View
-          style={{
-            flex: 1,
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "center"
-          }}
-        >
+        <View style={styles.pointStyles}>
           {props.followersPointsImg}
-          <Text style={{ marginLeft: 5 }}>{followersPoints}</Text>
+          <Input1 style={styles.margin}>{followersPoints}</Input1>
         </View>
-        <View
-          style={{
-            flex: 1,
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "center"
-          }}
-        >
+        <View style={styles.pointStyles}>
           {props.followingPointsImg}
-          <Text style={{ marginLeft: 5 }}>{followingPoints}</Text>
+          <Input1 style={styles.margin}>{followingPoints}</Input1>
         </View>
       </View>
     </View>
@@ -139,5 +91,55 @@ export const styles = StyleSheet.create({
     width: viewport.width,
     display: "flex",
     padding: 15
+  },
+  viewsItm: {
+    flex: 1,
+    alignItems: "center"
+  },
+  profileNameStyle: {
+    marginLeft: 10,
+    fontSize: 15
+  },
+  profileImg: {
+    alignItems: "center",
+    justifyContent: "center",
+    height: 80,
+    width: 80,
+    borderRadius: 40,
+    borderWidth: 1,
+    borderColor: colors.blue
+  },
+  profileContainer: {
+    flexDirection: "row",
+    alignItems: "center"
+  },
+  profileRow: {
+    flexDirection: "row",
+    justifyContent: "space-between"
+  },
+  profileHeighlight: {
+    flexShrink: 1,
+    marginTop: 8,
+    margin: 5
+  },
+  viewsRow: {
+    flexDirection: "row",
+    alignSelf: "center",
+    justifyContent: "space-evenly"
+  },
+  pointsContainer: {
+    flexDirection: "row",
+    alignSelf: "center",
+    marginTop: 5,
+    justifyContent: "space-between"
+  },
+  pointStyles: {
+    flex: 1,
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center"
+  },
+  margin: {
+    marginLeft: 5
   }
 });

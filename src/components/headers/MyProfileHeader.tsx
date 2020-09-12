@@ -1,13 +1,8 @@
-import React, { Children } from "react";
-import { Button, ButtonProps } from "react-native-elements";
-import Icon from "react-native-vector-icons/FontAwesome";
-import { StyleSheet, TouchableOpacity, View, Text, Image } from "react-native";
-import { colors, viewport } from "@styles/theme";
-import { CommonImage } from "@components/images";
-import { googleLogo, editIcon } from "@assets/images";
-import { SmallText1, SmallText1Black } from "@components/texts";
-import { Avatar } from "react-native-elements";
-import { ImageView } from "../images/ImageView";
+import { editIcon } from "@assets/images";
+import { ChallengeIcon } from "@components/images/ChallengeIcon";
+import { viewport } from "@styles/theme";
+import React from "react";
+import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 interface IProps {
   onEditClick: () => void;
@@ -32,9 +27,9 @@ const ProfileHeader = (props: IProps) => {
   } = props;
   return (
     <View style={styles.defaultContainerStyle}>
-      <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+      <View style={styles.profilePicContainer}>
         <View style={{ flexDirection: "row", alignItems: "center" }}>
-          <ImageView
+          <ChallengeIcon
             imageLink={""}
             imageTitle={"Demo Test"}
             showInitials={false}
@@ -48,25 +43,19 @@ const ProfileHeader = (props: IProps) => {
           </TouchableOpacity>
         </View>
       </View>
-      <View style={{ flexShrink: 1, marginTop: 8, margin: 5 }}>
+      <View style={styles.highlightContiner}>
         <Text>{profileHighlights}</Text>
       </View>
-      <View
-        style={{
-          flexDirection: "row",
-          alignSelf: "center",
-          justifyContent: "space-evenly"
-        }}
-      >
-        <View style={{ flex: 1, alignItems: "center" }}>
+      <View style={styles.viewsContainer}>
+        <View style={styles.viewsItm}>
           <Text>{videos}</Text>
           <Text>Videos</Text>
         </View>
-        <View style={{ flex: 1, alignItems: "center" }}>
+        <View style={styles.viewsItm}>
           <Text>{followers}</Text>
           <Text>Followers</Text>
         </View>
-        <View style={{ flex: 1, alignItems: "center" }}>
+        <View style={styles.viewsItm}>
           <Text>{following}</Text>
           <Text>Following</Text>
         </View>
@@ -82,5 +71,23 @@ export const styles = StyleSheet.create({
     width: viewport.width,
     display: "flex",
     padding: 15
+  },
+  profilePicContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between"
+  },
+  highlightContiner: {
+    flexShrink: 1,
+    marginTop: 8,
+    margin: 5
+  },
+  viewsContainer: {
+    flexDirection: "row",
+    alignSelf: "center",
+    justifyContent: "space-evenly"
+  },
+  viewsItm: {
+    flex: 1,
+    alignItems: "center"
   }
 });

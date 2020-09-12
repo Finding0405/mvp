@@ -12,11 +12,12 @@ import { Input1 } from "@components/texts";
 import { ITag, tagModal } from "@mocks/TagModal";
 import { colors, fontSizes, viewport } from "@styles/theme";
 import React from "react";
-import { ScrollView, StatusBar, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StatusBar, StyleSheet, View } from "react-native";
 import { FlatList, TouchableOpacity } from "react-native-gesture-handler";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { FlatGrid } from "react-native-super-grid";
 import { connect } from "react-redux";
+import ListContainer from "@components/containers/ListContainer";
 
 interface IProps {}
 interface IState {
@@ -55,7 +56,7 @@ export class CreateChallengeScreen extends React.Component<IProps, IState> {
     });
   };
 
-  private itemSeparator = () => <View style={{ paddingHorizontal: 5 }} />;
+  private itemSeparator = () => <View style={styles.sepator} />;
 
   private dismissBottomSheet = () =>
     this.setState({ isSelectTagModalVisible: false });
@@ -96,12 +97,30 @@ export class CreateChallengeScreen extends React.Component<IProps, IState> {
       description: value,
     });
   };
+
+  private renderSelectedTag = ({ index, item }) => (
+    <TagView item={item} onTagRemoveClick={this.onTagRemoveClick} />
+  );
+
+  private onTagRemoveClick = (item) => {
+    const updatedTaggedData = this.state.taggedData;
+    const tempTaggedData = updatedTaggedData.map((tagItem) => {
+      if (tagItem.id === item.id) {
+        tagItem.isSelected = false;
+      }
+      return tagItem;
+    });
+
+    this.setState({
+      taggedData: tempTaggedData,
+    });
+  };
   public render() {
     const filterArr = this.state.taggedData.filter(
       (item) => item.isSelected === true
     );
     return (
-      <SafeAreaView style={styles.container}>
+      <ListContainer containerStyle={styles.container}>
         <StatusBar backgroundColor={colors.backgroundGray} />
         <ScreenHeader
           headerCenterTitle=" Create a Challenge"
@@ -178,27 +197,10 @@ export class CreateChallengeScreen extends React.Component<IProps, IState> {
               data={filterArr}
               showsHorizontalScrollIndicator={false}
               ItemSeparatorComponent={this.itemSeparator}
-              renderItem={({ index, item }) => (
-                <TagView
-                  item={item}
-                  onTagRemoveClick={() => {
-                    const updatedTaggedData = this.state.taggedData;
-                    const tempTaggedData = updatedTaggedData.map((tagItem) => {
-                      if (tagItem.id === item.id) {
-                        tagItem.isSelected = false;
-                      }
-                      return tagItem;
-                    });
-
-                    this.setState({
-                      taggedData: tempTaggedData,
-                    });
-                  }}
-                />
-              )}
+              renderItem={this.renderSelectedTag}
             />
           </View>
-          <View style={{ marginTop: 20 }}>
+          <View style={styles.prizeMainView}>
             <Input1 style={styles.instructionalTextStyle}>Prizes</Input1>
 
             <View style={styles.prizeView}>
@@ -216,7 +218,7 @@ export class CreateChallengeScreen extends React.Component<IProps, IState> {
               customStyles={styles.btnCustomStyle}
             />
             <BottomSheetModal
-              maxHeight={viewport.height * 0.86}
+              maxHeight={viewport.height * 0.88}
               isModalVisible={this.state.isSelectTagModalVisible}
               dismiss={this.dismissBottomSheet}
             >
@@ -262,7 +264,7 @@ export class CreateChallengeScreen extends React.Component<IProps, IState> {
             </BottomSheetModal>
           </View>
         </ScrollView>
-      </SafeAreaView>
+      </ListContainer>
     );
   }
 }
@@ -277,6 +279,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.backgroundGray,
   },
+  sepator:{ paddingHorizontal: 5 },
   header: {
     backgroundColor: colors.backgroundGray,
     width: "100%",
@@ -292,6 +295,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     marginVertical: 10,
   },
+  prizeMainView:{ marginTop: 20 },
   videoMainView: {
     justifyContent: "space-between",
     flexDirection: "row",

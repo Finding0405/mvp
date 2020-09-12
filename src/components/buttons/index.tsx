@@ -1,9 +1,5 @@
+import PrimaryButton from "./PrimaryButton";
+import GoogleLoginButton from "./GoogleLoginButton";
+import FollowButton from "./FollowButton";
 
-import PrimaryButton from './PrimaryButton';
-import GoogleLoginButton from './GoogleLoginButton';
-
-
-export {
-    PrimaryButton,
-    GoogleLoginButton
-};
+export { PrimaryButton, GoogleLoginButton, FollowButton };

@@ -29,6 +29,7 @@ import { UserSearchScreen } from "@screens/SearchScreen";
 import { ChallengeDetails } from "@mocks/ChallengesDetailsModal";
 import { ChallengesDetailsScreen } from "@screens/ChallengesDetailsScreen";
 import ViewChallengeContainer from "@modules/challenge/ViewChallengeContainer";
+import ViewProfileContainer from "@modules/profile/ViewProfileConnainer";
 const SCREEN_HEIGHT = viewport.height;
 
 const Stack = createStackNavigator();
@@ -38,11 +39,17 @@ const HomeStack = () => {
   return (
     <Stack.Navigator
       screenOptions={{
-        headerShown: false,
+        headerShown: false
       }}
     >
+<<<<<<< HEAD
       {/* <Stack.Screen name={RouteNames.home} component={HomeScreen} /> */}
       <Stack.Screen name={RouteNames.home} component={DummyTest} />
+=======
+      {/* <Stack.Screen name={RouteNames.home} component={ViewProfileContainer} /> */}
+      <Stack.Screen name={RouteNames.home} component={HomeScreen} />
+      {/* <Stack.Screen name={RouteNames.home} component={DummyTest} /> */}
+>>>>>>> 5e9ab8698b476d7786913cee07be77baaa39687e
       {/* <Stack.Screen name={RouteNames.home} component={UserChallengeScreen} /> */}
       {/* <Stack.Screen name={RouteNames.home} component={HomeScreen} /> */}
 
@@ -77,10 +84,13 @@ const ChallengesStack = () => {
   return (
     <Stack.Navigator
       screenOptions={{
-        headerShown: false,
+        headerShown: false
       }}
     >
-      <Stack.Screen name={RouteNames.challenges} component={ChallengesScreen} />
+      <Stack.Screen
+        name={RouteNames.challenges}
+        component={ChallengesDetailsScreen}
+      />
       {/* <Stack.Screen
         name={RouteNames.challenges}
         component={ViewChallengeScreen}
@@ -116,7 +126,7 @@ const ProfileStack = () => {
   return (
     <Stack.Navigator
       screenOptions={{
-        headerShown: false,
+        headerShown: false
       }}
     >
       <Stack.Screen
@@ -137,19 +147,19 @@ const bottomTabNavigatorConfig = {
       paddingTop: SCREEN_HEIGHT * 0.01,
       backgroundColor: colors.white,
       height: SCREEN_HEIGHT * 0.1,
-      borderTopWidth: 1,
+      borderTopWidth: 1
     },
     labelStyle: {
       paddingBottom: SCREEN_HEIGHT * 0.015,
       fontSize: 12,
-      fontFamily: "OpenSans-Semibold",
-    },
-  },
+      fontFamily: "OpenSans-Semibold"
+    }
+  }
 };
 
 const getScreenOptions = (route: any) => {
   const options: any = {
-    headerShown: false,
+    headerShown: false
   };
 
   switch (route.name) {

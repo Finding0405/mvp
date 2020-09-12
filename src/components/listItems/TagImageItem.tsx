@@ -1,10 +1,10 @@
 import { CommonImage } from "@components/images";
 import { Input1 } from "@components/texts";
 import { colors } from "@styles/colors";
+import { fontSizes } from "@styles/theme";
 import { viewport } from "@styles/viewport";
 import React from "react";
 import { StyleSheet, TouchableOpacity } from "react-native";
-import { fontSizes } from "@styles/theme";
 
 /**
  * This component is used to display tag view.
