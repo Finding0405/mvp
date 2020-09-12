@@ -1,20 +1,27 @@
-import React from "react";
-import { ScrollView, StyleSheet, View, Text } from "react-native";
-import { connect } from "react-redux";
-import ImagePicker from "react-native-image-picker";
-import { colors, viewport } from "@styles/theme";
-import { ModalHeader } from "@components/headers";
-import { TouchableOpacity, FlatList } from "react-native-gesture-handler";
+import { ScreenContainer } from "@components/containers";
+import { ModalHeader, ScreenHeader } from "@components/headers";
 import { ChallengeIcon } from "@components/images/ChallengeIcon";
-import { Avatar } from "react-native-elements";
-import { BottomSheetModal } from "@components/modals";
-import { Logger } from "@utils/Logger";
-import { ChallengeModeModal } from "@mocks/ChallengeModeModal";
 import ChallengeModeList from "@components/listItems/ChallengeModeList";
+import { BottomSheetModal } from "@components/modals";
+import { Input1 } from "@components/texts";
+import { ChallengeModeModal } from "@mocks/ChallengeModeModal";
+import { colors, viewport, fontSizes } from "@styles/theme";
+import { openImagePicker } from "@utils/ImagePickerUtils";
 import { getInitials } from "@utils/InitialsUtils";
+import { Logger } from "@utils/Logger";
+import React from "react";
+import { StyleSheet, View, FlatList, TouchableOpacity } from "react-native";
+
+import { connect } from "react-redux";
+
+/**
+ * Create challenge screen
+ *
+ * @author Pooja Soni
+ */
 interface IProps {}
 interface IState {
-  avatarSource: any;
+  avatarSource: string;
   isBottomSheetVisible: boolean;
   ChallengeModeModal?: any[];
   selectedItem?: any;
@@ -35,69 +42,61 @@ export class ChallengesScreen extends React.Component<IProps, IState> {
     ChallengeModeModal: ChallengeModeModal,
     selectedItem: ChallengeModeModal[0],
   };
-  selectedMode = (item: any) => {
+  private selectedMode = (item: any) => {
     this.setState({
       selectedItem: item,
       isBottomSheetVisible: false,
     });
   };
-  onCloseSheet = () => {
+  private onCloseSheet = () => {
     this.setState({
       isBottomSheetVisible: false,
     });
   };
-  onOpenSheet = () => {
+  private onOpenSheet = () => {
     this.setState({ isBottomSheetVisible: true });
   };
-  selectFile() {
-    var options = {
-      title: "Select Image",
-
-      storageOptions: {
-        skipBackup: true,
-        path: "images",
-      },
-    };
-
-    ImagePicker.showImagePicker(options, (res) => {
-      if (res.didCancel) {
-        Logger.log("User cancelled image picker");
-      } else if (res.error) {
-        Logger.log("ImagePicker Error: ", res.error);
-      } else {
-        let source = res;
+  private openImageSelector = () => {
+    openImagePicker()
+      .then((result: any) => {
         this.setState({
-          avatarSource: source,
+          avatarSource: result.uri,
         });
-      }
-    });
-  }
+      })
+      .catch((err) => {
+        Logger.log("ERROR>>" + err);
+      });
+  };
+  private renderItem = ({ index, item }) => (
+    <ChallengeModeList
+      item={item}
+      isSelected={item.id === this.state.selectedItem.id ? true : false}
+      onModeClick={this.selectedMode}
+    />
+  );
   public render() {
     return (
-      <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
-        <ModalHeader
+      <ScreenContainer>
+        <ScreenHeader
           headerCenterTitle={"IsolationHydration"}
-          containerStyle={{
-            height: viewport.height * 0.01,
-            backgroundColor: colors.backgroundGray,
-          }}
+          containerStyle={styles.header}
           rightComponent={<View />}
         />
         <View style={styles.horizontalView}>
-          <Text style={styles.challengeIconView}>Challenge Icon</Text>
+          <Input1 style={styles.challengeIconView}>Challenge Icon</Input1>
 
           <ChallengeIcon
             imageLink={this.state.avatarSource}
             imageTitle={getInitials("Pooja Soni")}
             showInitials={true}
-            onImagePicked={() => this.selectFile()}
+            onImagePicked={this.openImageSelector}
           />
           <View style={styles.challengeModeView}>
-            <Text style={styles.challengeModeTextView}>Challenge Mode</Text>
+            <Input1 style={styles.challengeModeTextView}>Challenge Mode</Input1>
             <TouchableOpacity onPress={this.onOpenSheet}>
-              <Text style={styles.selectedModeView}>
+              <Input1 style={styles.selectedModeView}>
                 {this.state.selectedItem.title}
-              </Text>
+              </Input1>
             </TouchableOpacity>
           </View>
           <BottomSheetModal
@@ -120,19 +119,11 @@ export class ChallengesScreen extends React.Component<IProps, IState> {
             <FlatList
               data={ChallengeModeModal}
               contentContainerStyle={styles.contentContainerStyle}
-              renderItem={({ index, item }) => (
-                <ChallengeModeList
-                  item={item}
-                  isSelected={
-                    item.id === this.state.selectedItem.id ? true : false
-                  }
-                  onModeClick={this.selectedMode}
-                />
-              )}
+              renderItem={this.renderItem}
             />
           </BottomSheetModal>
         </View>
-      </ScrollView>
+      </ScreenContainer>
     );
   }
 }
@@ -140,12 +131,13 @@ export class ChallengesScreen extends React.Component<IProps, IState> {
 export default connect(mapStateToProps, mapDispatchToProps)(ChallengesScreen);
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.backgroundGray,
+  header: {
+    backgroundColor: colors.offWhiteBG,
   },
+
   headerContainerStyle: {
-    height: viewport.height * 0.08,
+    paddingTop: 0,
+    height: viewport.height * 0.06,
   },
   dividerView: {
     height: 2,
@@ -160,13 +152,13 @@ const styles = StyleSheet.create({
   },
   challengeModeTextView: {
     fontFamily: "OpenSans",
-    fontSize: 20,
+    fontSize: fontSizes.f7,
     fontWeight: "300",
     fontStyle: "normal",
     letterSpacing: 0.44,
   },
   selectedModeView: {
-    fontSize: 16,
+    fontSize: fontSizes.f5,
     fontWeight: "normal",
     fontStyle: "normal",
     letterSpacing: 0.35,
@@ -175,7 +167,7 @@ const styles = StyleSheet.create({
   },
   contentContainerStyle: { paddingBottom: 40 },
   challengeIconView: {
-    fontSize: 20,
+    fontSize: fontSizes.f7,
     fontWeight: "300",
     fontStyle: "normal",
     letterSpacing: 0.44,
@@ -183,5 +175,5 @@ const styles = StyleSheet.create({
     paddingTop: 30,
     paddingBottom: 20,
   },
-  horizontalView: { paddingHorizontal: 10 },
+  horizontalView: { paddingHorizontal: viewport.width * 0.05 },
 });

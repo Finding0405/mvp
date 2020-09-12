@@ -1,9 +1,6 @@
-import React, { Component, useState, useEffect } from "react";
-import { View, ScrollView, StyleSheet } from "react-native";
-
-import * as Animatable from "react-native-reanimated";
-
-import { colors, viewport, fontSizes } from "@styles/theme";
+import { colors, viewport } from "@styles/theme";
+import React from "react";
+import { ScrollView, StyleSheet, View } from "react-native";
 import Modal from "react-native-modal";
 
 /**
@@ -19,9 +16,7 @@ interface IProps {
   maxHeight?: number;
   children: any;
 }
-interface IState {
-  showModal: boolean;
-}
+interface IState {}
 
 const BottomSheetModal = (props: IProps) => {
   const {
@@ -42,9 +37,7 @@ const BottomSheetModal = (props: IProps) => {
       hideModalContentWhileAnimating={true}
       backdropTransitionInTiming={800}
       backdropTransitionOutTiming={1000}
-      onBackdropPress={() => {
-        dismiss();
-      }}
+      onBackdropPress={() => dismiss}
     >
       <View style={[styles.animatableView, { maxHeight: maxHeight }]}>
         <ScrollView>{children}</ScrollView>

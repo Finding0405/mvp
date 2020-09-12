@@ -1,7 +1,7 @@
-import React from "react";
-import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
-
+import { Input1 } from "@components/texts";
 import { colors } from "@styles/colors";
+import React from "react";
+import { StyleSheet, TouchableOpacity, View } from "react-native";
 
 /**
  * This component is used to display tag view.
@@ -19,7 +19,7 @@ const ChallengeModeList = (props: IProps) => {
   return (
     <TouchableOpacity style={styles.mainView} onPress={() => onModeClick(item)}>
       <View style={styles.subView}>
-        <Text
+        <Input1
           style={[
             styles.titleView,
             {
@@ -28,8 +28,8 @@ const ChallengeModeList = (props: IProps) => {
           ]}
         >
           {item.title}
-        </Text>
-        <Text style={styles.msgView}>{item.message}</Text>
+        </Input1>
+        <Input1 style={styles.msgView}>{item.message}</Input1>
       </View>
       <View style={styles.dividerView}></View>
     </TouchableOpacity>
