@@ -42,14 +42,11 @@ const HomeStack = () => {
         headerShown: false
       }}
     >
-<<<<<<< HEAD
       {/* <Stack.Screen name={RouteNames.home} component={HomeScreen} /> */}
-      <Stack.Screen name={RouteNames.home} component={DummyTest} />
-=======
+      {/* <Stack.Screen name={RouteNames.home} component={DummyTest} /> */}
       {/* <Stack.Screen name={RouteNames.home} component={ViewProfileContainer} /> */}
       <Stack.Screen name={RouteNames.home} component={HomeScreen} />
       {/* <Stack.Screen name={RouteNames.home} component={DummyTest} /> */}
->>>>>>> 5e9ab8698b476d7786913cee07be77baaa39687e
       {/* <Stack.Screen name={RouteNames.home} component={UserChallengeScreen} /> */}
       {/* <Stack.Screen name={RouteNames.home} component={HomeScreen} /> */}
 
