@@ -11,7 +11,7 @@ import {
   Image,
   Button,
   StatusBar,
-  Alert,
+  Alert
 } from "react-native";
 import { FlatGrid } from "react-native-super-grid";
 import { connect } from "react-redux";
@@ -83,7 +83,7 @@ export class HomeScreen extends React.Component<IProps, IState> {
     taggedData: tagModal,
     isOneSelected: false,
     isSelectTagModalVisible: false,
-    selectedIndex: 0,
+    selectedIndex: 0
   };
   renderFooter = () => {
     //it will show indicator at the bottom of the list when data is loading otherwise it returns null
@@ -97,7 +97,7 @@ export class HomeScreen extends React.Component<IProps, IState> {
         id: 29,
         userName: "test",
         profileImage: "f",
-        comment: "abc",
+        comment: "abc"
       });
     }); // true isRefreshing flag for enable pull to refresh indicator
     this.setState({ isRefreshing: false, CommentModal: commentModal });
@@ -105,22 +105,22 @@ export class HomeScreen extends React.Component<IProps, IState> {
 
   handleLoadMore = () => {
     var commentArr: Array<IComment> = this.state.CommentModal;
-    loadMoreList.map((item) => {
+    loadMoreList.map(item => {
       commentArr.push(item);
     });
 
     this.setState({
-      CommentModal: commentArr,
+      CommentModal: commentArr
     });
   };
 
   /**
    *For the pagination
    */
-  onPageSelected = (e) => {
+  onPageSelected = e => {
     this.setState(
       {
-        selectedIndex: e.nativeEvent.position,
+        selectedIndex: e.nativeEvent.position
       },
       () => {
         if (
@@ -143,8 +143,8 @@ export class HomeScreen extends React.Component<IProps, IState> {
         openShareModal({
           title: "Share",
           message: "Test",
-          url: "https://awesome.contents.com/",
-        }),
+          url: "https://awesome.contents.com/"
+        })
     },
     {
       key: 2,
@@ -153,9 +153,9 @@ export class HomeScreen extends React.Component<IProps, IState> {
         openShareModal({
           title: "Report",
           message: "Test",
-          url: "https://awesome.contents.com/",
-        }),
-    },
+          url: "https://awesome.contents.com/"
+        })
+    }
   ];
 
   joinChallengeClick = () => {
@@ -187,63 +187,63 @@ export class HomeScreen extends React.Component<IProps, IState> {
     {
       key: 1,
       label: "Join Challenge",
-      onPressHandler: this.joinChallengeClick,
+      onPressHandler: this.joinChallengeClick
     },
     {
       key: 2,
       label: "Share Challenge",
-      onPressHandler: this.shareChallengeClick,
+      onPressHandler: this.shareChallengeClick
     },
     {
       key: 3,
       label: "Report Challenge",
-      onPressHandler: this.reportChallengeClick,
-    },
+      onPressHandler: this.reportChallengeClick
+    }
   ];
 
   participant = [
     {
       key: 1,
       label: "Create Video",
-      onPressHandler: this.createVideoClick,
+      onPressHandler: this.createVideoClick
     },
     {
       key: 2,
       label: "Upload Video",
-      onPressHandler: this.uploadVideoClick,
+      onPressHandler: this.uploadVideoClick
     },
     {
       key: 3,
       label: "Share Challenge",
-      onPressHandler: this.shareChallengeClick,
+      onPressHandler: this.shareChallengeClick
     },
     {
       key: 4,
       label: " Leave Challenge",
-      onPressHandler: this.leaveChallengeClick,
-    },
+      onPressHandler: this.leaveChallengeClick
+    }
   ];
   creator = [
     {
       key: 1,
       label: "Edit Challenge",
-      onPressHandler: this.editChallengeClick,
+      onPressHandler: this.editChallengeClick
     },
     {
       key: 2,
       label: "Create Video",
-      onPressHandler: this.createVideoClick,
+      onPressHandler: this.createVideoClick
     },
     {
       key: 3,
       label: "Upload Video",
-      onPressHandler: this.uploadVideoClick,
+      onPressHandler: this.uploadVideoClick
     },
     {
       key: 4,
       label: "Delete Challenge",
-      onPressHandler: this.deleteChallengeClick,
-    },
+      onPressHandler: this.deleteChallengeClick
+    }
   ];
 
   onCloseSheet = () => {
@@ -260,7 +260,7 @@ export class HomeScreen extends React.Component<IProps, IState> {
     const childRef = React.createRef();
     //console.log(" Redux auth token ", AuthenticationService.getAccessToken());
     const filterArr = this.state.taggedData.filter(
-      (item) => item.isSelected === true
+      item => item.isSelected === true
     );
 
     return (
@@ -289,8 +289,8 @@ export class HomeScreen extends React.Component<IProps, IState> {
             containerStyle={[
               styles.headerContainerStyle,
               {
-                backgroundColor: colors.sheetBackground,
-              },
+                backgroundColor: colors.sheetBackground
+              }
             ]}
             onRightIconPressed={this.onCloseSheet}
           />
@@ -554,21 +554,21 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: "center",
-    alignItems: "center",
+    alignItems: "center"
   },
   viewPager: {
-    flex: 1,
+    flex: 1
   },
   headerContainerStyle: {
     alignItems: "center",
 
     justifyContent: "space-between",
     flexDirection: "row",
-    height: viewport.height * 0.01,
+    height: viewport.height * 0.01
   },
   contentContainerStyle: {
     paddingVertical: viewport.height * 0.03,
-    paddingHorizontal: 15,
+    paddingHorizontal: 15
   },
   bottomView: { height: viewport.height * 0.5, paddingTop: 10 },
   itemSepatorStyle: { height: viewport.height * 0.01 },
@@ -577,31 +577,31 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
     alignItems: "center",
 
-    justifyContent: "space-between",
+    justifyContent: "space-between"
   },
   emojiIconStyle: {
     paddingStart: 20,
     paddingEnd: 5,
     fontSize: fontSizes.f5,
     letterSpacing: 0.35,
-    color: colors.almostBlack,
+    color: colors.almostBlack
   },
   primaryTextInputStyle: {
     width: viewport.width * 0.8,
-    paddingLeft: 10,
+    paddingLeft: 10
   },
   tagIconStyle: {
     paddingEnd: 18,
     fontSize: fontSizes.f5,
     letterSpacing: 0.35,
-    color: colors.almostBlack,
+    color: colors.almostBlack
   },
   btnView: { flexDirection: "row" },
   inputStyle: {
     fontSize: fontSizes.f5,
     fontFamily: "OpenSans",
     letterSpacing: 0.35,
-    fontWeight: "300",
+    fontWeight: "300"
   },
   flatGridStyle: { marginTop: 10, height: 450 },
   titleStyle: {
@@ -613,7 +613,7 @@ const styles = StyleSheet.create({
     fontStyle: "normal",
     lineHeight: 22,
     letterSpacing: 0.35,
-    color: colors.almostBlack,
+    color: colors.almostBlack
   },
   doneBtnStyle: { borderRadius: 20, alignSelf: "center", marginBottom: 20 },
   bottomSheetView: {
@@ -621,7 +621,7 @@ const styles = StyleSheet.create({
 
     justifyContent: "center",
     alignContent: "center",
-    paddingHorizontal: viewport.width * 0.05,
+    paddingHorizontal: viewport.width * 0.05
   },
   infoView: {
     fontSize: fontSizes.f5,
@@ -630,7 +630,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.35,
     color: colors.black,
     paddingBottom: 20,
-    paddingTop: 40,
+    paddingTop: 40
   },
   msgView: {
     fontSize: fontSizes.f5,
@@ -639,7 +639,7 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     letterSpacing: 0.35,
     color: colors.black,
-    paddingBottom: 20,
+    paddingBottom: 20
   },
   copyLinkView: {
     fontSize: fontSizes.f5,
@@ -647,7 +647,7 @@ const styles = StyleSheet.create({
     fontStyle: "normal",
     letterSpacing: 0.35,
     color: colors.rizeBlue,
-    paddingBottom: 20,
+    paddingBottom: 20
   },
   videoBtnView: {
     fontSize: fontSizes.f9,
@@ -656,7 +656,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.53,
     textAlign: "center",
     paddingTop: 5,
-    color: colors.white,
+    color: colors.white
   },
   videoBtnCustomStyle: {
     borderColor: colors.rizeBlue,
@@ -664,7 +664,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     alignSelf: "center",
     width: viewport.width * 0.9,
-    height: 64,
+    height: 64
   },
   viewChallengeBtnStyle: {
     fontFamily: "OpenSans",
@@ -674,7 +674,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.53,
     paddingTop: 5,
 
-    color: colors.rizeBlue,
+    color: colors.rizeBlue
   },
   viewChallengeCustomStyle: {
     backgroundColor: colors.offWhiteBG,
@@ -685,6 +685,6 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     marginTop: 20,
     width: viewport.width * 0.9,
-    height: 64,
-  },
+    height: 64
+  }
 });

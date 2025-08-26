@@ -7,7 +7,7 @@ import { ViewVideoComponents } from "@components/viewvideocomponent";
 import { PAGE_SIZE } from "@constants/config";
 import { commentModal, IComment, loadMoreList } from "@mocks/CommentModal";
 import { ITag, tagModal } from "@mocks/TagModal";
-import { videoModal } from "@mocks/VideoModal";
+// import { videoModal } from "@mocks/VideoModal";
 import { RouteNames } from "@navigation/routes";
 import ViewPager from "@react-native-community/viewpager";
 import { ChallengeRepository } from "@repositories/Challenge";
@@ -21,12 +21,24 @@ import {
   RefreshControl,
   StatusBar,
   StyleSheet,
-  View,
+  View
 } from "react-native";
 import { connect } from "react-redux";
+import { VideosRepository } from "@repositories/video";
+import {
+  getVideosSuccess,
+  getVideosFailure,
+  getVideos
+} from "@redux/videos/actions";
+import {
+  IGetVideoSuccessPayload,
+  IGetVideoFailurePayload,
+  IGetVideo
+} from "@redux/videos/interfaces";
 
 interface IProps {
   navigation: any;
+  getVideosSuccess: (payload: IGetVideo) => any;
 }
 interface IState {
   isBottomSheetVisible: boolean;
@@ -39,6 +51,7 @@ interface IState {
   isOneSelected: boolean;
   isSelectTagModalVisible: boolean;
   selectedIndex: number;
+  videoModal: Array<IGetVideo>;
 }
 
 export const mapStateToProps = (state: any) => {
@@ -46,13 +59,24 @@ export const mapStateToProps = (state: any) => {
 };
 
 export const mapDispatchToProps = (dispatch: any) => {
-  return {};
+  return {
+    getVideosSuccess: (payload: IGetVideo) =>
+      dispatch(getVideosSuccess(payload))
+  };
 };
 
 export class HomeScreen extends React.Component<IProps, IState> {
   public componentDidMount = async () => {
-    await ChallengeRepository.getChallenges();
-    await ProfileRepository.getMyProfile();
+    await VideosRepository.getVideos().then(payload => {
+      this.setState({
+        ...this.state,
+        videoModal: payload
+      });
+    });
+    // console.log(payload);
+    // this.props.getVideosSuccess(payload);
+    // await ChallengeRepository.getChallenges();
+    // await ProfileRepository.getMyProfile();
     // await ProfileRepository.createProfile();
   };
   state = {
@@ -66,6 +90,7 @@ export class HomeScreen extends React.Component<IProps, IState> {
     isOneSelected: false,
     isSelectTagModalVisible: false,
     selectedIndex: 0,
+    videoModal: []
   };
   renderFooter = () => {
     //it will show indicator at the bottom of the list when data is loading otherwise it returns null
@@ -76,10 +101,10 @@ export class HomeScreen extends React.Component<IProps, IState> {
   /**
    *For the pagination
    */
-  onPageSelected = (e) => {
+  onPageSelected = e => {
     this.setState(
       {
-        selectedIndex: e.nativeEvent.position,
+        selectedIndex: e.nativeEvent.position
       },
       () => {
         if (
@@ -105,7 +130,7 @@ export class HomeScreen extends React.Component<IProps, IState> {
         id: 29,
         userName: "test",
         profileImage: "f",
-        comment: "abc",
+        comment: "abc"
       });
     }); // true isRefreshing flag for enable pull to refresh indicator
     this.setState({ isRefreshing: false, CommentModal: commentModal });
@@ -113,7 +138,7 @@ export class HomeScreen extends React.Component<IProps, IState> {
   private getComment = () => {};
   handleLoadMore = () => {
     var commentArr: Array<IComment> = this.state.CommentModal;
-    loadMoreList.map((item) => {
+    loadMoreList.map(item => {
       commentArr.push(item);
     });
   };
@@ -133,9 +158,11 @@ export class HomeScreen extends React.Component<IProps, IState> {
   private onProfileClick = () => {};
   private onVideoEnd = () => {};
   private onSwipeDown = () => {
-    if (this.state.selectedIndex == 0){}
+    if (this.state.selectedIndex == 0) {
+    }
   };
   public render() {
+    let videoModal = this.state.videoModal;
     return (
       <View style={{ width: viewport.width, height: viewport.height * 0.96 }}>
         <StatusBar translucent />
@@ -146,10 +173,10 @@ export class HomeScreen extends React.Component<IProps, IState> {
           orientation={"vertical"}
           onPageSelected={this.onPageSelected}
         >
-          {videoModal.map((item, index) => {
+          {/* {videoModal.map((item, index) => {
             return (
               <View key={index} style={styles.container}>
-                <ViewVideoComponents
+                {/* <ViewVideoComponents
                   isPlay={this.state.selectedIndex === index ? true : false}
                   videoUrl={item.videoUrl}
                   posterImage={item.posterImage}
@@ -167,10 +194,10 @@ export class HomeScreen extends React.Component<IProps, IState> {
                   onSwipeRight={this.onSwipeRight}
                   onSwipeUp={this.onSwipeUp}
                   onSwipeDown={this.onSwipeDown}
-                />
+                /> */}
               </View>
             );
-          })}
+          })} */}
         </ViewPager>
 
         <BottomSheetModal
@@ -184,8 +211,8 @@ export class HomeScreen extends React.Component<IProps, IState> {
             containerStyle={[
               styles.headerContainerStyle,
               {
-                backgroundColor: colors.sheetBackground,
-              },
+                backgroundColor: colors.sheetBackground
+              }
             ]}
             onRightIconPressed={this.dismissCommentSheet}
           />
@@ -231,21 +258,21 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: "center",
-    alignItems: "center",
+    alignItems: "center"
   },
   viewPager: {
-    flex: 1,
+    flex: 1
   },
   headerContainerStyle: {
     alignItems: "center",
 
     justifyContent: "space-between",
     flexDirection: "row",
-    height: viewport.height * 0.01,
+    height: viewport.height * 0.01
   },
   contentContainerStyle: {
     paddingVertical: viewport.height * 0.03,
-    paddingHorizontal: 15,
+    paddingHorizontal: 15
   },
   bottomView: { height: viewport.height * 0.5, paddingTop: 10 },
   itemSepatorStyle: { height: viewport.height * 0.01 },
@@ -254,32 +281,32 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
     alignItems: "center",
 
-    justifyContent: "space-between",
+    justifyContent: "space-between"
   },
   emojiIconStyle: {
     paddingStart: 20,
     paddingEnd: 5,
     fontSize: fontSizes.f5,
     letterSpacing: 0.35,
-    color: colors.almostBlack,
+    color: colors.almostBlack
   },
   primaryTextInputStyle: {
     width: viewport.width * 0.8,
     paddingLeft: 10,
-    height: 50,
+    height: 50
   },
   tagIconStyle: {
     paddingEnd: 18,
     fontSize: fontSizes.f5,
     letterSpacing: 0.35,
-    color: colors.almostBlack,
+    color: colors.almostBlack
   },
   btnView: { flexDirection: "row" },
   inputStyle: {
     fontSize: fontSizes.f5,
     fontFamily: "OpenSans",
     letterSpacing: 0.35,
-    fontWeight: "300",
+    fontWeight: "300"
   },
 
   titleStyle: {
@@ -291,7 +318,7 @@ const styles = StyleSheet.create({
     fontStyle: "normal",
     lineHeight: 22,
     letterSpacing: 0.35,
-    color: colors.almostBlack,
+    color: colors.almostBlack
   },
-  doneBtnStyle: { borderRadius: 20, alignSelf: "center", marginBottom: 20 },
+  doneBtnStyle: { borderRadius: 20, alignSelf: "center", marginBottom: 20 }
 });

@@ -1,11 +1,10 @@
 // import { IUserModel, IUserRole, IUserToken } from '@models/User';
-import { IAuthHelper } from '@network/interfaces';
-import { StoreProviderService } from './StoreProviderService';
-import { ApiClient } from '@network/client';
+import { IAuthHelper } from "@network/interfaces";
+import { StoreProviderService } from "./StoreProviderService";
+import { ApiClient } from "@network/client";
 // import { IUserRepository } from '@repositories/interfaces';
 // import { UserRepository } from '@repositories/UserRepository';
 // import { LocalStorage, StorageKeys } from '@utils/LocalStorage';
-
 
 class AuthenticationService implements IAuthHelper {
   // private userRepository: IUserRepository;
@@ -54,10 +53,10 @@ class AuthenticationService implements IAuthHelper {
     const state = StoreProviderService.getStore().getState();
     console.log("Redux State ", state.auth.authToken);
 
-    if(!state.auth.authToken) {
+    if (!state.auth.authToken) {
       return undefined;
     }
-  
+
     return state.auth.authToken.token;
     // use getAccessToken Selector to retrieve access Token
   };
@@ -65,7 +64,6 @@ class AuthenticationService implements IAuthHelper {
   public refreshTokens = async (): Promise<void> => {
     // StoreProviderService.getStore().dispatch(/* dispatch refresh token action */)
   };
-
 }
 
 // const authenticationService = new AuthenticationService(UserRepository);
